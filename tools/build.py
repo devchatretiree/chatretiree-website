@@ -5,7 +5,7 @@ import pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "48"
+VERSION = "49"
 
 def ico(body, fill=False):
     if fill:
@@ -81,6 +81,7 @@ I = {
   "alerts": ico('<path fill-rule="evenodd" d="M12 2.6c4.5 0 7.8 3.3 7.8 8v3.8c0 4-3.5 6.9-7.8 6.9s-7.8-2.9-7.8-6.9v-3.8c0-4.7 3.3-8 7.8-8z M7.4 8.4h9.2a2.1 2.1 0 0 1 0 4.2H7.4a2.1 2.1 0 0 1 0-4.2z M12 14.8c1.6 0 2.7.8 2.7 1.8s-1.1 1.8-2.7 1.8-2.7-.8-2.7-1.8 1.1-1.8 2.7-1.8z"/><circle cx="9" cy="10.5" r="1.2"/><circle cx="15" cy="10.5" r="1.2"/>', fill=True),
   "trusted": ico('<circle cx="9" cy="8" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="16.5" cy="9" r="2.5"/><path d="M15.5 14.2a4.5 4.5 0 0 1 5.5 4.3"/>'),
   "lifering": ico('<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4"/><path d="m4.9 4.9 4.3 4.3M14.8 14.8l4.3 4.3M14.8 9.2l4.3-4.3M4.9 19.1l4.3-4.3"/>'),
+  "send": ico('<path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>'),
   "tick": ico('<circle cx="12" cy="12" r="9.5"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/>'),
   "mail": ico('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>'),
   "phone": ico('<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/>'),
@@ -316,20 +317,56 @@ TRUSTED_EX = [
            '<p class="cite" style="margin-top:16px">The people you trust are kept only on your phone. Their names, mobile numbers and email addresses are never sent to us.</p>')),
 ]
 
-PARTNER = f"""
-<section id="partner" aria-labelledby="partner-h"><div class="wrap split">
-  <div>
-    <h2 id="partner-h">Partner with us</h2>
-    <p class="lead">Do you look after retirees or older adults? We’d love to talk about helping the people you serve stay a step ahead of scams.</p>
-  </div>
-  <div class="card">
-    <div class="icon t-teal">{I["handshake"]}</div>
-    <h3>For organizations</h3>
-    <p>School districts, retiree associations, insurers, credit unions, and community and public groups. Tell us a little about your organization and the people you serve.</p>
-    <p style="margin-top:20px"><a class="btn btn-primary" href="mailto:support@chatretiree.com?subject=Partnering%20with%20ChatRetiree">{I["mail"]}Email us about partnering</a></p>
-  </div>
-</div></section>
-"""
+# ---------- Contact forms (Kevin, 2026-11-29) ----------
+# "Email us" links opened an email app that often isn't set up, so these are short forms instead.
+# They post to the app's `website-contact` server function (only this site may call it), which emails the
+# team and stores nothing. Without JavaScript the button stays a plain email link.
+CONTACT_FN = "https://rahhpabymieevpdliehz.supabase.co/functions/v1/website-contact"
+_FORM_FIELDS = {
+    "general": [("name", "Your name", "text", "name", False, "optional"), ("email", "Your email", "email", "email", True, ""), ("message", "Your message", "textarea", "off", True, "")],
+    "partner": [("name", "Your name", "text", "name", True, ""), ("organization", "Your organization", "text", "organization", True, ""), ("email", "Your work email", "email", "email", True, ""), ("message", "Tell us a little about your organization and the people you serve", "textarea", "off", True, "")],
+    "notify": [("email", "Your email", "email", "email", True, "")],
+}
+_FORM_SEND = {"general": "Send message", "partner": "Send to our team", "notify": "Tell me when it’s ready"}
+_FORM_DONE = {
+    "general": ("Thank you. Your message is on its way.", "A real person reads every message. We’ll write back to you by email soon."),
+    "partner": ("Thank you for reaching out.", "Your note is with our team. We’ll write back to you by email soon."),
+    "notify": ("You’re on the list.", "We’ll email you when ChatRetiree is in the app stores, and only for that."),
+}
+_FORM_SUBJECT = {"general": "", "partner": "?subject=Partnering%20with%20ChatRetiree", "notify": "?subject=Tell%20me%20when%20the%20ChatRetiree%20app%20is%20ready"}
+_form_n = [0]
+
+def contact_form(kind, label, btn_class="btn btn-primary", icon="mail", open_=False):
+    _form_n[0] += 1
+    fid = f"cf{_form_n[0]}"
+    rows = []
+    for name, text, typ, auto, req, hint in _FORM_FIELDS[kind]:
+        iid = f"{fid}-{name}"
+        opt = ' <span class="cf-opt">(optional)</span>' if hint == "optional" else ""
+        attrs = f'id="{iid}" name="{name}" autocomplete="{auto}"' + (' required aria-required="true"' if req else "")
+        attrs += f' aria-describedby="{iid}-err"'
+        if typ == "textarea":
+            field = f'<textarea {attrs} rows="5" maxlength="2000"></textarea>'
+        else:
+            mx = 254 if typ == "email" else (150 if name == "organization" else 100)
+            extra = ' inputmode="email" autocapitalize="off" spellcheck="false"' if typ == "email" else ""
+            field = f'<input {attrs} type="{typ}" maxlength="{mx}"{extra}>'
+        rows.append(f'<div class="cf-row"><label for="{iid}">{text}{opt}</label>{field}<p class="cf-err" id="{iid}-err" hidden></p></div>')
+    head, body = _FORM_DONE[kind]
+    note = ("" if kind == "notify" else '<p class="cf-note">Please don’t include passwords, account numbers, or your Social Security or Medicare number.</p>')
+    open_attr = " data-open" if open_ else ""
+    return (f'<div class="cf" data-cf="{kind}"{open_attr}>'
+            f'<a class="{btn_class} cf-open" href="mailto:support@chatretiree.com{_FORM_SUBJECT[kind]}" aria-controls="{fid}" aria-expanded="false">{I[icon]}{label}</a>'
+            f'<form class="cf-form" id="{fid}" action="{CONTACT_FN}" method="post" novalidate hidden>'
+            f'<div class="cf-hp" aria-hidden="true"><label for="{fid}-website">Leave this empty</label><input id="{fid}-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>'
+            + "".join(rows) + note +
+            f'<button class="btn btn-primary cf-send" type="submit">{I["send"]}{_FORM_SEND[kind]}</button>'
+            '<p class="cf-status" role="status" aria-live="polite"></p>'
+            '</form>'
+            f'<div class="cf-done" hidden tabindex="-1"><span class="cf-tick">{I["tick"]}</span><div><p class="cf-done-h">{head}</p><p>{body}</p></div></div>'
+            '</div>')
+
+
 
 
 HOME = f'''
@@ -530,13 +567,13 @@ HOME = f'''
       <p class="h-eyebrow">Coming Soon</p>
       <h2>On iPhone and Android</h2>
       <p>We’re trying ChatRetiree with a small group of people first. Have a question in the meantime? We’d love to hear from you.</p>
-      <a class="btn h-btn-light" href="mailto:support@chatretiree.com">{I["mail"]}Email us</a>
+      {contact_form("general", "Write to us", "btn h-btn-light")}
     </div>
     <div class="h-end-card" id="partner">
       <p class="h-eyebrow">Partner with Us</p>
       <h2>For organizations</h2>
       <p>School districts, retiree associations, insurers, credit unions, and community and public groups: let’s talk about helping the people you serve stay a step ahead of scams.</p>
-      <a class="btn btn-primary" href="mailto:support@chatretiree.com?subject=Partnering%20with%20ChatRetiree">{I["handshake"]}Email us about partnering</a>
+      {contact_form("partner", "Talk with us about partnering", icon="handshake")}
     </div>
   </div>
 </section>
@@ -608,13 +645,13 @@ ABOUT = f'''
       <p class="h-eyebrow">Get in Touch</p>
       <h2>We’d love to hear from you</h2>
       <p>Questions, ideas, or a story about a scam you spotted? Write to us any time.</p>
-      <a class="btn h-btn-light" href="mailto:support@chatretiree.com">{I["mail"]}Email us</a>
+      {contact_form("general", "Write to us", "btn h-btn-light")}
     </div>
     <div class="h-end-card">
       <p class="h-eyebrow">Partner with Us</p>
       <h2>For organizations</h2>
       <p>School districts, retiree associations, insurers, credit unions, and community and public groups: let’s talk about helping the people you serve.</p>
-      <a class="btn btn-primary" href="mailto:support@chatretiree.com?subject=Partnering%20with%20ChatRetiree">{I["handshake"]}Email us about partnering</a>
+      {contact_form("partner", "Talk with us about partnering", icon="handshake")}
     </div>
   </div>
 </section>
@@ -639,8 +676,8 @@ GETAPP = f'''
     <div class="h-end-card h-end-soon notify">
       <p class="h-eyebrow">Be the First to Know</p>
       <h2>Want us to tell you when it’s ready?</h2>
-      <p>Send us a quick email and we’ll write back when ChatRetiree is in the app stores. We’ll only use your address for that.</p>
-      <a class="btn h-btn-light" href="mailto:support@chatretiree.com?subject=Tell%20me%20when%20the%20ChatRetiree%20app%20is%20ready">{I["mail"]}Email us</a>
+      <p>Leave your email and we’ll write when ChatRetiree is in the app stores. We’ll only use your address for that.</p>
+      {contact_form("notify", "Tell me when it’s ready", "btn h-btn-light")}
     </div>
     <p class="app-more">Until then, you can <a href="../#help">see what the app does</a> with real screens from the app.</p>
   </div>
@@ -652,7 +689,7 @@ CONTACT = f'''
   <div class="wrap">
     <p class="h-eyebrow">Contact Us</p>
     <h1 id="contact-h">We’d love to hear from you.</h1>
-    <p class="a-lead">Questions, ideas, or something not working? Write to us any time. A real person reads every email.</p>
+    <p class="a-lead">Questions, ideas, or something not working? Write to us any time. A real person reads every message.</p>
   </div>
 </section>
 
@@ -660,15 +697,15 @@ CONTACT = f'''
   <div class="wrap c-grid">
     <div class="c-card c-main">
       <span class="store-ic">{I["mail"]}</span>
-      <h2>Email us</h2>
-      <p class="c-addr">support@chatretiree.com</p>
-      <a class="btn btn-primary" href="mailto:support@chatretiree.com">{I["mail"]}Write an email</a>
+      <h2>Send us a message</h2>
+      {contact_form("general", "Write to us", open_=True)}
+      <p class="c-alt">Prefer email? Write to <span class="c-addr-sm">support@chatretiree.com</span>.</p>
     </div>
     <div class="c-card">
       <span class="store-ic">{I["handshake"]}</span>
       <h2>Partnering with us</h2>
       <p>If your organization looks after retirees or older adults and you’d like to work with us, we’d be glad to talk.</p>
-      <a class="h-link" href="mailto:support@chatretiree.com?subject=Partnering%20with%20ChatRetiree">Email us about partnering{I["arrow"]}</a>
+      {contact_form("partner", "Talk with us about partnering", icon="handshake")}
     </div>
     <div class="c-card">
       <span class="store-ic">{I["info"]}</span>
@@ -707,7 +744,7 @@ def privacy_body():
         sid = re.sub(r"[^a-z]+", "-", title.lower()).strip("-")
         toc.append(f'<li><a href="#{sid}">{title}</a></li>')
         secs.append(f'<section class="pv-sec" id="{sid}" aria-labelledby="{sid}-h"><h3 id="{sid}-h">{title}</h3>{body}</section>')
-    secs.append('<section class="pv-sec" id="this-website" aria-labelledby="this-website-h"><h3 id="this-website-h">About this website</h3><p>This policy is for the ChatRetiree app. This website, chatretiree.com, uses no cookies. We count visits anonymously with Cloudflare Web Analytics, which uses no cookies and ties nothing to a person. The site is hosted by GitHub Pages, which keeps short technical logs, such as your internet (IP) address, to keep the site running and secure.</p></section>')
+    secs.append('<section class="pv-sec" id="this-website" aria-labelledby="this-website-h"><h3 id="this-website-h">About this website</h3><p>This policy is for the ChatRetiree app. This website, chatretiree.com, uses no cookies. We count visits anonymously with Cloudflare Web Analytics, which uses no cookies and ties nothing to a person. The site is hosted by GitHub Pages, which keeps short technical logs, such as your internet (IP) address, to keep the site running and secure.</p><p>If you write to us with a form on this website, what you type (your name, your organization if you add it, your email address and your message) is sent to our team by email. It isn’t stored in our database. It stays in our team’s email inbox, and we use it only to answer you. Supabase passes it on and Resend delivers the email. So nobody can misuse the forms, we keep the time you sent it and a scrambled code made from your internet (IP) address for 2 days. The code can’t be turned back into your address, and it changes every day.</p></section>')
     toc.append('<li><a href="#this-website">About this website</a></li>')
     glance = [
       ("tick", "We don’t keep what you check", "Your messages, pictures, links and questions are looked at, answered, and let go."),
