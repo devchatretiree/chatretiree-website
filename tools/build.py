@@ -157,8 +157,10 @@ def page(path, title, description, body, current=""):
     <a href="{up}#partner">Partner with us</a>
     {nav("contact/", "Contact us", "contact")}
   </nav>
-  <small>© 2026 ChatRetiree. This website uses no cookies and no tracking.</small>
+  <small>© 2026 ChatRetiree. This website uses no cookies. Visits are counted anonymously.</small>
 </div></footer>
+<!-- Cloudflare Web Analytics: anonymous visit counts, no cookies, nothing tied to a person -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "044ed971503f4b32bd97abc5717d70fb"}}'></script>
 </body>
 </html>
 '''
@@ -306,10 +308,10 @@ TRUSTED_EMAIL = ("Hi Sarah, can you look at this with me before I do anything?\n
 TRUSTED_EX = [
   phone_ex("sarah", "Ask Sarah about a text", "After a check, someone taps “Email Sarah.”", "trusted",
     "The app’s result screen with an Ask someone you trust card and an Email Sarah button.",
-    after=('<p>Their own email app opens with this note. They can read it and change it. Nothing is sent until they press send.</p>'
+    after=('<p>Their own email app opens with this note (or their text app, if they tap “Text Sarah”). They can read it and change it. Nothing is sent until they press send.</p>'
            f'<div class="email" style="margin-top:16px"><div class="hdr"><div><strong>To:</strong> Sarah</div><div><strong>Subject:</strong> Can you look at this with me?</div></div>'
            f'<div class="body">{TRUSTED_EMAIL}</div></div>'
-           '<p class="cite" style="margin-top:16px">The people you trust are kept only on your phone. Their names and email addresses are never sent to us.</p>')),
+           '<p class="cite" style="margin-top:16px">The people you trust are kept only on your phone. Their names, mobile numbers and email addresses are never sent to us.</p>')),
 ]
 
 PARTNER = f"""
@@ -475,7 +477,7 @@ HOME = f'''
       <div class="h-row-copy">
         <span class="icon gl">{G["trusted"]}</span>
         <h3>Decide together</h3>
-        <p>Add a family member or friend you trust. After any check, one tap opens your own email with a note to them, so you can talk it over before doing anything.</p>
+        <p>Add a family member or friend you trust. After any check, one tap opens your own text or email app with a note to them, so you can talk it over before doing anything.</p>
         <ul class="h-ticks">
           <li>{I["tick"]}You see the note first, and nothing is sent until you press send</li>
           <li>{I["tick"]}Links are broken on purpose so nobody taps them by accident</li>
@@ -703,14 +705,14 @@ def privacy_body():
         sid = re.sub(r"[^a-z]+", "-", title.lower()).strip("-")
         toc.append(f'<li><a href="#{sid}">{title}</a></li>')
         secs.append(f'<section class="pv-sec" id="{sid}" aria-labelledby="{sid}-h"><h3 id="{sid}-h">{title}</h3>{body}</section>')
-    secs.append('<section class="pv-sec" id="this-website" aria-labelledby="this-website-h"><h3 id="this-website-h">About this website</h3><p>This policy is for the ChatRetiree app. This website, chatretiree.com, has no cookies or tracking. It is hosted by GitHub Pages, which keeps short technical logs, such as your internet (IP) address, to keep the site running and secure.</p></section>')
+    secs.append('<section class="pv-sec" id="this-website" aria-labelledby="this-website-h"><h3 id="this-website-h">About this website</h3><p>This policy is for the ChatRetiree app. This website, chatretiree.com, uses no cookies. We count visits anonymously with Cloudflare Web Analytics, which uses no cookies and ties nothing to a person. The site is hosted by GitHub Pages, which keeps short technical logs, such as your internet (IP) address, to keep the site running and secure.</p></section>')
     toc.append('<li><a href="#this-website">About this website</a></li>')
     glance = [
       ("tick", "We don’t keep what you check", "Your messages, pictures, links and questions are looked at, answered, and let go."),
       ("eyeoff", "Private details hidden first", "Before anything leaves your phone, we hide Social Security, Medicare and card numbers, passwords and codes."),
       ("noad", "Never sold", "We never sell your information or use it for advertising."),
       ("link", "We never open your links", "Links are looked up on Google’s list of known dangerous websites. We never open them."),
-      ("trusted", "Your trusted people stay with you", "Their names and email addresses stay on your phone and are never sent to us."),
+      ("trusted", "Your trusted people stay with you", "Their names, mobile numbers and email addresses stay on your phone and are never sent to us."),
       ("trash", "Leave any time", "You can delete your account in Settings whenever you like."),
     ]
     cards = "".join(f'<div class="pv-card"><span class="pv-ic">{I[ic]}</span><h3>{t}</h3><p>{d}</p></div>' for ic, t, d in glance)
@@ -746,7 +748,7 @@ page("examples/medicare", "Example: Medicare questions", "Tap through sample Med
 page("examples/scams", "Example: scams going around", "Tap through questions about scams, answered from official FTC, FBI and HHS alerts.",
      ex_page("scams", "Scams going around", "We keep up with official scam warnings from the FTC, the FBI and the U.S. Department of Health and Human Services, and put them in plain words. You can also ask about a scam.", "Pick a question to try", SCAM_EX, "scams"))
 page("examples/trusted", "Example: ask someone you trust", "See how ChatRetiree helps you send what you found to someone you trust.",
-     ex_page("trusted", "Ask someone you trust", "Add a family member or friend in the app. After any check, one tap opens your own email with a note to them, so you can decide together.", "Try it", TRUSTED_EX, "trusted"))
+     ex_page("trusted", "Ask someone you trust", "Add a family member or friend in the app. After any check, one tap opens your own text or email app with a note to them, so you can decide together.", "Try it", TRUSTED_EX, "trusted"))
 page("", "ChatRetiree: always home, always here to help",
      "ChatRetiree is like a friend you can ask when a text, email or call doesn’t feel right. Coming soon to iPhone and Android.", HOME)
 page("privacy", "Privacy policy", "How the ChatRetiree app handles your information.", privacy_body(), "privacy")
