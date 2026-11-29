@@ -5,7 +5,7 @@ import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "51"
+VERSION = "52"
 
 def ico(body, fill=False):
     if fill:
@@ -1108,7 +1108,7 @@ def guide_body(g):
       <nav aria-label="In this guide"><ol>{toc}</ol></nav>
     </aside>
     <div class="pv-body">
-      <div class="g-answer"><p class="g-answer-label">The short answer</p><p>{g["answer"]}</p></div>
+      <div class="g-answer"><p class="g-answer-label">The Short Answer</p><p>{g["answer"]}</p></div>
       {secs}
       <section class="pv-sec g-sources" aria-labelledby="src-{g["slug"]}"><h2 id="src-{g["slug"]}">Official sources</h2><ul>{srcs}</ul>
         <p class="g-note">Last reviewed {GUIDES_REVIEWED_TEXT}. ChatRetiree is an independent service, not part of or approved by any government agency. This is general information, not legal or financial advice.</p></section>
