@@ -154,10 +154,12 @@ def page(path, title, description, body, current=""):
   <nav aria-label="Footer">
     {nav("about/", "About us", "about")}
     {nav("privacy/", "Privacy policy", "privacy")}
+    {nav("terms/", "Terms of Use", "terms")}
     <a href="{up}#partner">Partner with us</a>
     {nav("contact/", "Contact us", "contact")}
   </nav>
-  <small>© 2026 ChatRetiree. This website uses no cookies. Visits are counted anonymously.</small>
+  <small>ChatRetiree is an independent service, not part of or approved by Medicare, Social Security, the VA, the IRS or any other government agency. What we share is general information, not legal, medical, tax or financial advice.</small>
+  <small>© 2026 ChatRetiree LLC. This website uses no cookies. Visits are counted anonymously.</small>
 </div></footer>
 <!-- Cloudflare Web Analytics: anonymous visit counts, no cookies, nothing tied to a person -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "044ed971503f4b32bd97abc5717d70fb"}}'></script>
@@ -741,6 +743,38 @@ def privacy_body():
   </div>
 </section>'''
 
+def terms_body():
+    # The web copy of TERMS_SECTIONS in the app's src/content/legal.ts (the master).
+    src = (ROOT / "tools" / "terms-source.html").read_text(encoding="utf-8")
+    inner = re.search(r"<main>(.*)</main>", src, re.S).group(1).strip()
+    m = re.match(r"<h1>(.*?)</h1>\s*<p class=\"date\">(.*?)</p>", inner, re.S)
+    date = m.group(2)
+    parts = re.split(r"<h2>(.*?)</h2>", inner[m.end():].strip())[1:]
+    secs, toc = [], []
+    for i in range(0, len(parts), 2):
+        title, body = parts[i], parts[i+1].strip()
+        sid = re.sub(r"[^a-z]+", "-", title.lower()).strip("-")
+        toc.append(f'<li><a href="#{sid}">{title}</a></li>')
+        secs.append(f'<section class="pv-sec" id="{sid}" aria-labelledby="{sid}-h"><h3 id="{sid}-h">{title}</h3>{body}</section>')
+    return f'''
+<section class="a-hero" aria-labelledby="terms-h">
+  <div class="wrap">
+    <p class="h-eyebrow">Terms of Use</p>
+    <h1 id="terms-h">The terms, in plain words.</h1>
+    <p class="a-lead">What you can expect from us, and what we ask of you when you use ChatRetiree.</p>
+  </div>
+</section>
+<section class="a-sec a-tint" aria-labelledby="tfull-h">
+  <div class="wrap pv-full">
+    <aside class="pv-toc">
+      <h2 id="tfull-h">The full terms</h2>
+      <p class="pv-date">{date}</p>
+      <nav aria-label="Terms of Use sections"><ol>{"".join(toc)}</ol></nav>
+    </aside>
+    <div class="pv-body">{"".join(secs)}</div>
+  </div>
+</section>'''
+
 page("examples/check", "Example: check a message", "Tap through samples of ChatRetiree checking a message.",
      ex_page("check", "Check a message that feels off", "Paste a text or email, add a picture of your screen, or just tell us what happened. Here’s what ChatRetiree says back.", "Pick an example to try", CHECK_EX, "check"))
 page("examples/medicare", "Example: Medicare questions", "Tap through sample Medicare questions and ChatRetiree’s answers from the official guides.",
@@ -752,6 +786,7 @@ page("examples/trusted", "Example: ask someone you trust", "See how ChatRetiree 
 page("", "ChatRetiree: always home, always here to help",
      "ChatRetiree is like a friend you can ask when a text, email or call doesn’t feel right. Coming soon to iPhone and Android.", HOME)
 page("privacy", "Privacy policy", "How the ChatRetiree app handles your information.", privacy_body(), "privacy")
+page("terms", "Terms of Use", "The terms for using the ChatRetiree app and website, in plain words.", terms_body(), "terms")
 page("about", "About us", "Why we built ChatRetiree, what we believe, and where our answers come from.", ABOUT, "about")
 page("app", "Get the app", "ChatRetiree is coming soon to iPhone and Android.", GETAPP, "app")
 page("contact", "Contact us", "Questions or ideas? Email support@chatretiree.com.", CONTACT, "contact")
