@@ -154,10 +154,12 @@ def page(path, title, description, body, current=""):
   <nav aria-label="Footer">
     {nav("about/", "About us", "about")}
     {nav("privacy/", "Privacy policy", "privacy")}
+    {nav("terms/", "Terms of Use", "terms")}
     <a href="{up}#partner">Partner with us</a>
     {nav("contact/", "Contact us", "contact")}
   </nav>
-  <small>© 2026 ChatRetiree. This website uses no cookies and no tracking.</small>
+  <small>ChatRetiree is an independent service, not part of or approved by Medicare, Social Security, the VA, the IRS or any other government agency. What we share is general information, not legal, medical, tax or financial advice.</small>
+  <small>© 2026 ChatRetiree LLC. This website uses no cookies and no tracking.</small>
 </div></footer>
 </body>
 </html>
@@ -306,10 +308,10 @@ TRUSTED_EMAIL = ("Hi Sarah, can you look at this with me before I do anything?\n
 TRUSTED_EX = [
   phone_ex("sarah", "Ask Sarah about a text", "After a check, someone taps “Email Sarah.”", "trusted",
     "The app’s result screen with an Ask someone you trust card and an Email Sarah button.",
-    after=('<p>Their own email app opens with this note. They can read it and change it. Nothing is sent until they press send.</p>'
+    after=('<p>Their own email app opens with this note (or their text app, if they tap “Text Sarah”). They can read it and change it. Nothing is sent until they press send.</p>'
            f'<div class="email" style="margin-top:16px"><div class="hdr"><div><strong>To:</strong> Sarah</div><div><strong>Subject:</strong> Can you look at this with me?</div></div>'
            f'<div class="body">{TRUSTED_EMAIL}</div></div>'
-           '<p class="cite" style="margin-top:16px">The people you trust are kept only on your phone. Their names and email addresses are never sent to us.</p>')),
+           '<p class="cite" style="margin-top:16px">The people you trust are kept only on your phone. Their names, mobile numbers and email addresses are never sent to us.</p>')),
 ]
 
 PARTNER = f"""
@@ -475,7 +477,7 @@ HOME = f'''
       <div class="h-row-copy">
         <span class="icon gl">{G["trusted"]}</span>
         <h3>Decide together</h3>
-        <p>Add a family member or friend you trust. After any check, one tap opens your own email with a note to them, so you can talk it over before doing anything.</p>
+        <p>Add a family member or friend you trust. After any check, one tap opens your own text or email app with a note to them, so you can talk it over before doing anything.</p>
         <ul class="h-ticks">
           <li>{I["tick"]}You see the note first, and nothing is sent until you press send</li>
           <li>{I["tick"]}Links are broken on purpose so nobody taps them by accident</li>
@@ -710,7 +712,7 @@ def privacy_body():
       ("eyeoff", "Private details hidden first", "Before anything leaves your phone, we hide Social Security, Medicare and card numbers, passwords and codes."),
       ("noad", "Never sold", "We never sell your information or use it for advertising."),
       ("link", "We never open your links", "Links are looked up on Google’s list of known dangerous websites. We never open them."),
-      ("trusted", "Your trusted people stay with you", "Their names and email addresses stay on your phone and are never sent to us."),
+      ("trusted", "Your trusted people stay with you", "Their names, mobile numbers and email addresses stay on your phone and are never sent to us."),
       ("trash", "Leave any time", "You can delete your account in Settings whenever you like."),
     ]
     cards = "".join(f'<div class="pv-card"><span class="pv-ic">{I[ic]}</span><h3>{t}</h3><p>{d}</p></div>' for ic, t, d in glance)
@@ -739,6 +741,38 @@ def privacy_body():
   </div>
 </section>'''
 
+def terms_body():
+    # The web copy of TERMS_SECTIONS in the app's src/content/legal.ts (the master).
+    src = (ROOT / "tools" / "terms-source.html").read_text(encoding="utf-8")
+    inner = re.search(r"<main>(.*)</main>", src, re.S).group(1).strip()
+    m = re.match(r"<h1>(.*?)</h1>\s*<p class=\"date\">(.*?)</p>", inner, re.S)
+    date = m.group(2)
+    parts = re.split(r"<h2>(.*?)</h2>", inner[m.end():].strip())[1:]
+    secs, toc = [], []
+    for i in range(0, len(parts), 2):
+        title, body = parts[i], parts[i+1].strip()
+        sid = re.sub(r"[^a-z]+", "-", title.lower()).strip("-")
+        toc.append(f'<li><a href="#{sid}">{title}</a></li>')
+        secs.append(f'<section class="pv-sec" id="{sid}" aria-labelledby="{sid}-h"><h3 id="{sid}-h">{title}</h3>{body}</section>')
+    return f'''
+<section class="a-hero" aria-labelledby="terms-h">
+  <div class="wrap">
+    <p class="h-eyebrow">Terms of Use</p>
+    <h1 id="terms-h">The terms, in plain words.</h1>
+    <p class="a-lead">What you can expect from us, and what we ask of you when you use ChatRetiree.</p>
+  </div>
+</section>
+<section class="a-sec a-tint" aria-labelledby="tfull-h">
+  <div class="wrap pv-full">
+    <aside class="pv-toc">
+      <h2 id="tfull-h">The full terms</h2>
+      <p class="pv-date">{date}</p>
+      <nav aria-label="Terms of Use sections"><ol>{"".join(toc)}</ol></nav>
+    </aside>
+    <div class="pv-body">{"".join(secs)}</div>
+  </div>
+</section>'''
+
 page("examples/check", "Example: check a message", "Tap through samples of ChatRetiree checking a message.",
      ex_page("check", "Check a message that feels off", "Paste a text or email, add a picture of your screen, or just tell us what happened. Here’s what ChatRetiree says back.", "Pick an example to try", CHECK_EX, "check"))
 page("examples/medicare", "Example: Medicare questions", "Tap through sample Medicare questions and ChatRetiree’s answers from the official guides.",
@@ -746,10 +780,11 @@ page("examples/medicare", "Example: Medicare questions", "Tap through sample Med
 page("examples/scams", "Example: scams going around", "Tap through questions about scams, answered from official FTC, FBI and HHS alerts.",
      ex_page("scams", "Scams going around", "We keep up with official scam warnings from the FTC, the FBI and the U.S. Department of Health and Human Services, and put them in plain words. You can also ask about a scam.", "Pick a question to try", SCAM_EX, "scams"))
 page("examples/trusted", "Example: ask someone you trust", "See how ChatRetiree helps you send what you found to someone you trust.",
-     ex_page("trusted", "Ask someone you trust", "Add a family member or friend in the app. After any check, one tap opens your own email with a note to them, so you can decide together.", "Try it", TRUSTED_EX, "trusted"))
+     ex_page("trusted", "Ask someone you trust", "Add a family member or friend in the app. After any check, one tap opens your own text or email app with a note to them, so you can decide together.", "Try it", TRUSTED_EX, "trusted"))
 page("", "ChatRetiree: always home, always here to help",
      "ChatRetiree is like a friend you can ask when a text, email or call doesn’t feel right. Coming soon to iPhone and Android.", HOME)
 page("privacy", "Privacy policy", "How the ChatRetiree app handles your information.", privacy_body(), "privacy")
+page("terms", "Terms of Use", "The terms for using the ChatRetiree app and website, in plain words.", terms_body(), "terms")
 page("about", "About us", "Why we built ChatRetiree, what we believe, and where our answers come from.", ABOUT, "about")
 page("app", "Get the app", "ChatRetiree is coming soon to iPhone and Android.", GETAPP, "app")
 page("contact", "Contact us", "Questions or ideas? Email support@chatretiree.com.", CONTACT, "contact")
