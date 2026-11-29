@@ -5,7 +5,7 @@ import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "50"
+VERSION = "51"
 
 def ico(body, fill=False):
     if fill:
@@ -190,6 +190,7 @@ def page(path, title, description, body, current="", schema=None):
     {nav("about/", "About us", "about")}
     {nav("privacy/", "Privacy policy", "privacy")}
     {nav("terms/", "Terms of Use", "terms")}
+    {nav("guides/", "Guides", "guides")}
     {nav("faq/", "Questions and answers", "faq")}
     <a href="{up}#partner">Partner with us</a>
     {nav("contact/", "Contact us", "contact")}
@@ -873,7 +874,7 @@ FAQS = [
     ("How can I tell if a text message is a scam?",
      "<p>The surest way is to contact the company or agency yourself, using a phone number or website you already know is real, not the one in the message.</p>"
      "<p>Common warning signs are a rush to act, a threat that something bad will happen, a request to pay with gift cards, a wire transfer or cryptocurrency, and a request for a code, password or your Social Security or Medicare number. The FTC explains more in "
-     + ext("https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams", "How to recognize and avoid phishing scams") + ".</p>"),
+     + ext("https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams", "How to recognize and avoid phishing scams") + ". Our guide <a href=\"../guides/is-this-text-a-scam/\">Is this text a scam?</a> walks through it step by step.</p>"),
     ("How does ChatRetiree check a message?",
      "<p>ChatRetiree looks for the warning signs scammers rely on, checks any links against Google’s list of known dangerous websites without opening them, and compares the message with the latest official scam warnings from the FTC, the FBI and the U.S. Department of Health and Human Services.</p>"
      "<p>In a few seconds you see what it found and what to do next. <a href=\"../examples/check/\">See samples of real checks</a>.</p>"),
@@ -884,11 +885,11 @@ FAQS = [
      "<p>Call your bank or the gift card company right away. The sooner they hear from you, the better the chance of stopping the payment.</p>"
      "<p>If someone may be in danger, call 911. You can report the scam to the FTC at " + ext("https://reportfraud.ftc.gov/", "ReportFraud.ftc.gov")
      + ", and the FTC’s guide " + ext("https://consumer.ftc.gov/articles/what-do-if-you-were-scammed", "What to do if you were scammed")
-     + " has the next steps. Never send a scammer more money, not even a smaller amount to make them go away. It happens to careful, smart people every day, and it’s not your fault.</p>"),
+     + " has the next steps. Never send a scammer more money, not even a smaller amount to make them go away. It happens to careful, smart people every day, and it’s not your fault. <a href=\"../guides/what-to-do-after-a-scam/\">See our full guide</a>.</p>"),
     ("Is a call from Social Security asking for money a scam?",
      "<p>If a caller says they’re from Social Security and threatens you, or demands payment right away by gift card, wire transfer, cryptocurrency or cash by mail, it’s a scam. Social Security says it will never do those things.</p>"
      "<p>Scammers often pretend to be Social Security or Medicare. Hang up, and reach them yourself through their official websites: " + ext("https://www.ssa.gov/scam/", "Social Security’s scam page")
-     + " and " + ext("https://www.medicare.gov/talk-to-someone", "Medicare’s contact page") + ".</p>"),
+     + " and " + ext("https://www.medicare.gov/talk-to-someone", "Medicare’s contact page") + ". <a href=\"../guides/social-security-and-medicare-scam-calls/\">Read our guide to these calls</a>.</p>"),
   ]),
   ("Medicare, Social Security and Benefits", [
     ("Where do ChatRetiree’s Medicare and Social Security answers come from?",
@@ -946,6 +947,203 @@ APP_LD = [{"@type": "MobileApplication", "name": "ChatRetiree", "operatingSystem
            "applicationCategory": "UtilitiesApplication", "inLanguage": ["en-US", "es-US"], "publisher": {"@id": SITE + "#org"},
            "description": ORG["description"]}]
 
+# ---------- Guides (/guides/): plain answers to what people search for ----------
+# Each guide opens with a short, direct answer (for search snippets, voice and AI answers), then question-style sections.
+# Facts come only from the official pages listed under each guide, all from the app's source registry
+# (shared/sources.ts in chatretiree-app). Never say "safe". Never suggest paying a scammer anything.
+GUIDES_REVIEWED = "2026-11-29"
+GUIDES_REVIEWED_TEXT = "November 29, 2026"
+FTC_PHISH = ext("https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams", "How to recognize and avoid phishing scams")
+FTC_SCAMMED = ext("https://consumer.ftc.gov/articles/what-do-if-you-were-scammed", "What to do if you were scammed")
+REPORT = ext("https://reportfraud.ftc.gov/", "ReportFraud.ftc.gov")
+IDT = ext("https://www.identitytheft.gov/", "IdentityTheft.gov")
+
+GUIDES = [
+  {"slug": "is-this-text-a-scam", "short": "Is this text a scam?",
+   "title": "Is This Text a Scam? How to Tell, and What to Do",
+   "desc": "How to tell if a text message is a scam: the common warning signs, what to do instead of tapping the link, and where to report it. Plain words, from FTC guidance.",
+   "answer": "If a text pushes you to act fast, tap a link, call a number in the message, or share a code, password or account number, treat it as a likely scam. The surest check is to contact the company or agency yourself, using a phone number or website you already know is real.",
+   "sections": [
+     ("What are the warning signs of a scam text?",
+      "<p>Scam texts often look like they come from a bank, a delivery company, a store or a government agency. Watch for these signs:</p>"
+      "<ul><li>It says there’s a problem with your account, a payment or a package.</li>"
+      "<li>It says you’ve won something, or are owed a refund, that you didn’t expect.</li>"
+      "<li>It asks you to tap a link or call a number to “confirm” or “verify” something.</li>"
+      "<li>It asks for a code, a password, or your Social Security, Medicare or card number.</li>"
+      "<li>It rushes you, or warns that something bad will happen if you don’t act now.</li>"
+      "<li>It asks you to pay with gift cards, a wire transfer, a payment app or cryptocurrency.</li></ul>"
+      f"<p>The FTC explains more in {FTC_PHISH}.</p>"),
+     ("What should I do with a text I’m not sure about?",
+      "<ul><li>Don’t tap the link, and don’t call the number in the message.</li>"
+      "<li>Don’t reply, not even to say “stop,” if you don’t recognize the sender.</li>"
+      "<li>Go straight to the source: call the number on the back of your card or on a statement, or type the company’s website yourself.</li>"
+      "<li>Talk it over with someone you trust before you do anything.</li></ul>"),
+     ("What if I already tapped the link?",
+      "<p>Don’t panic. Tapping a link isn’t the end of the story. If you typed in a password, change it right away on the real website. If you shared a card or bank number, call your bank using the number on the back of your card. If you shared your Social Security number, "
+      f"{IDT} has step-by-step help.</p>"),
+     ("How do I report a scam text?",
+      f"<p>You can report it to the Federal Trade Commission at {REPORT}. Reports help the FTC spot scams and warn others. Then delete the text.</p>"),
+     ("How can ChatRetiree help?",
+      "<p>In the ChatRetiree app, you paste the text, add a picture of your screen, or just say what it says. ChatRetiree looks for these warning signs, checks any links against Google’s list of known dangerous websites without opening them, and compares the message with the latest official scam warnings. It never calls a message “safe.” When it can’t tell, it says so. "
+      "<a href=\"../../examples/check/\">See samples of real checks</a>.</p>"),
+   ],
+   "sources": [("https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams", "FTC: How to recognize and avoid phishing scams"),
+               ("https://consumer.ftc.gov/articles/how-avoid-scam", "FTC: How to avoid a scam"),
+               ("https://reportfraud.ftc.gov/", "FTC: ReportFraud.ftc.gov"),
+               ("https://www.identitytheft.gov/", "FTC: IdentityTheft.gov")]},
+
+  {"slug": "what-to-do-after-a-scam", "short": "What to do if you’ve been scammed",
+   "title": "What to Do If You’ve Been Scammed",
+   "desc": "Sent money, gift cards or personal information to a scammer? The steps to take right away, in order, from the FTC and IdentityTheft.gov. It’s not your fault.",
+   "answer": "If you sent money or gift cards, call your bank or the gift card company right away and ask them to stop or reverse the payment. Then report the scam to the FTC at ReportFraud.ftc.gov. If you shared your Social Security number, go to IdentityTheft.gov. Never send the scammer more money.",
+   "sections": [
+     ("First: is anyone in danger?",
+      "<p><strong>If someone may be in danger, call 911.</strong> And remember: this happens to careful, smart people every day. It’s not your fault, and acting quickly helps.</p>"),
+     ("I paid a scammer. What should I do?",
+      "<p>Contact the company you used to pay, right away, and tell them it was a scam. Ask them to stop or reverse the payment.</p>"
+      "<ul><li><strong>Bank, debit or credit card, or wire transfer:</strong> call your bank or card company, using the number on the back of your card.</li>"
+      "<li><strong>Gift cards:</strong> call the company that issued the card. Keep the card and the receipt. <a href=\"../gift-card-scams/\">More about gift card scams</a>.</li>"
+      "<li><strong>A payment app:</strong> report it through the app and to the bank or card linked to it.</li></ul>"
+      f"<p>The FTC’s guide {FTC_SCAMMED} lists the steps for each way of paying.</p>"),
+     ("I gave out personal information. What now?",
+      f"<ul><li><strong>Social Security number:</strong> {IDT} walks you through a recovery plan.</li>"
+      "<li><strong>A password:</strong> change it right away on the real website, and anywhere else you used it.</li>"
+      "<li><strong>Remote access to your computer:</strong> update your security software and run a scan, and change your passwords.</li></ul>"
+      "<p>A credit freeze makes it harder for anyone to open new accounts in your name, and it’s free. The FTC explains how in "
+      + ext("https://consumer.ftc.gov/articles/credit-freezes-and-fraud-alerts", "Credit freezes and fraud alerts") + ".</p>"),
+     ("Where do I report it?",
+      f"<ul><li>The Federal Trade Commission at {REPORT}.</li>"
+      "<li>Scams that happened online can also go to the FBI’s Internet Crime Complaint Center at " + ext("https://www.ic3.gov/", "ic3.gov") + ".</li></ul>"),
+     ("Watch out for “recovery” scams",
+      "<p>After a scam, other scammers may call offering to get your money back for a fee. Never pay anyone to recover money you lost, and never send the original scammer more money, not even a smaller amount to make them go away. The FTC warns about "
+      + ext("https://consumer.ftc.gov/articles/refund-and-recovery-scams", "refund and recovery scams") + ".</p>"),
+     ("Can I talk to someone about it?",
+      "<p>Yes. The " + ext("https://www.aarp.org/money/scams-fraud/helpline/", "AARP Fraud Watch Network Helpline")
+      + " is free and open to anyone. In the ChatRetiree app, you can tap Scam check and say what happened, and it walks you through the next steps, one at a time.</p>"),
+   ],
+   "sources": [("https://consumer.ftc.gov/articles/what-do-if-you-were-scammed", "FTC: What to do if you were scammed"),
+               ("https://www.identitytheft.gov/", "FTC: IdentityTheft.gov"),
+               ("https://consumer.ftc.gov/articles/credit-freezes-and-fraud-alerts", "FTC: Credit freezes and fraud alerts"),
+               ("https://consumer.ftc.gov/articles/refund-and-recovery-scams", "FTC: Refund and recovery scams"),
+               ("https://reportfraud.ftc.gov/", "FTC: ReportFraud.ftc.gov"),
+               ("https://www.ic3.gov/", "FBI: Internet Crime Complaint Center")]},
+
+  {"slug": "social-security-and-medicare-scam-calls", "short": "Calls from “Social Security” or “Medicare”",
+   "title": "Is That Call Really From Social Security or Medicare?",
+   "desc": "How to spot a fake call, text or email from Social Security or Medicare, what the real agencies will never do, and how to reach them yourself.",
+   "answer": "If a caller says they’re from Social Security and threatens you, or demands payment right away by gift card, wire transfer, cryptocurrency or cash by mail, it’s a scam. Social Security says it will never do those things. Hang up and reach the agency yourself through its official website.",
+   "sections": [
+     ("What does Social Security say it will never do?",
+      "<p>According to " + ext("https://www.ssa.gov/scam/", "Social Security’s scam page") + ", Social Security will never:</p>"
+      "<ul><li>Threaten you with arrest or legal action because you won’t pay right away.</li>"
+      "<li>Suspend your Social Security number.</li>"
+      "<li>Demand immediate payment.</li>"
+      "<li>Ask you to pay with a gift card, prepaid debit card, wire transfer, cryptocurrency or cash by mail.</li>"
+      "<li>Promise to raise your benefits in exchange for a payment.</li></ul>"),
+     ("What about calls that say they’re from Medicare?",
+      "<p>Treat your Medicare number like a credit card number. If someone you didn’t call asks for it, or offers something “free” in exchange for it, hang up. To reach Medicare, use the contact options on "
+      + ext("https://www.medicare.gov/talk-to-someone", "Medicare.gov") + ".</p>"),
+     ("The caller ID says it’s the government. Isn’t that proof?",
+      "<p>No. Scammers can make caller ID show any name or number, including a real agency’s. The name on your screen doesn’t tell you who is really calling.</p>"),
+     ("What should I do if I get one of these calls?",
+      "<ul><li>Hang up. You don’t owe the caller a conversation.</li>"
+      "<li>Don’t give your Social Security number, Medicare number, bank details or any code.</li>"
+      "<li>Reach the agency yourself, through " + ext("https://www.ssa.gov/agency/contact/", "Social Security’s contact page") + " or "
+      + ext("https://www.medicare.gov/talk-to-someone", "Medicare’s contact page") + ".</li>"
+      f"<li>Report the call at {REPORT}.</li></ul>"
+      "<p>If you already paid or shared your number, see <a href=\"../what-to-do-after-a-scam/\">what to do if you’ve been scammed</a>.</p>"),
+     ("How can ChatRetiree help?",
+      "<p>Tell ChatRetiree what the caller said, and it compares it with the official scam warnings and tells you what to do next. You can also ask it how Social Security or Medicare really works, with answers only from their own official guides.</p>"),
+   ],
+   "sources": [("https://www.ssa.gov/scam/", "Social Security: Protect yourself from scams"),
+               ("https://www.ssa.gov/agency/contact/", "Social Security: Contact Social Security"),
+               ("https://www.medicare.gov/talk-to-someone", "Medicare.gov: Talk to someone"),
+               ("https://reportfraud.ftc.gov/", "FTC: ReportFraud.ftc.gov")]},
+
+  {"slug": "gift-card-scams", "short": "Why scammers ask for gift cards",
+   "title": "Why Do Scammers Ask for Gift Cards?",
+   "desc": "Anyone who tells you to pay with a gift card is a scammer. Why scammers want gift cards, the stories they tell, and what to do if you already bought them.",
+   "answer": "Scammers ask for gift cards because once you read them the numbers on the back, they can spend the money almost right away, and it’s hard to get back. Gift cards are for gifts. Anyone who tells you to pay with a gift card is a scammer.",
+   "sections": [
+     ("What stories do gift card scammers tell?",
+      "<p>The story changes, but the ending is the same: buy gift cards and read them the numbers. Common ones are:</p>"
+      "<ul><li>A caller says they’re from Social Security, Medicare, the IRS or the police, and you owe money.</li>"
+      "<li>A “grandchild” or “lawyer” says a family member is in trouble and needs bail.</li>"
+      "<li>A pop-up or caller says your computer has a virus and you must pay for tech support.</li>"
+      "<li>Someone you met online needs money for an emergency.</li>"
+      "<li>A “company” says you won a prize but must pay a fee first.</li></ul>"),
+     ("I already bought the gift cards. What do I do?",
+      "<ul><li>Call the company that issued the card right away and tell them it was a scam. Ask if they can freeze the money.</li>"
+      "<li>Keep the gift card and the receipt.</li>"
+      f"<li>Report it to the FTC at {REPORT}.</li>"
+      "<li>Don’t buy more cards, and don’t send any more money, not even a smaller amount.</li></ul>"
+      f"<p>The FTC’s guide {FTC_SCAMMED} has more steps. <a href=\"../what-to-do-after-a-scam/\">See everything to do after a scam</a>.</p>"),
+     ("A store clerk asked if I’m being scammed. Should I listen?",
+      "<p>Yes. Store staff see these scams often, and they’re trying to help. If a caller told you to keep the purchase a secret, or to say the cards are gifts, that’s a sign of a scam. Hang up, and talk to someone you trust.</p>"),
+     ("How can ChatRetiree help?",
+      "<p>Before you buy anything, tell ChatRetiree what the caller asked for. It will tell you plainly what it found and what to do next. And if you already paid, it walks you through the steps, one at a time. "
+      "<a href=\"../../examples/scams/\">See sample questions about scams</a>.</p>"),
+   ],
+   "sources": [("https://consumer.ftc.gov/articles/how-avoid-scam", "FTC: How to avoid a scam"),
+               ("https://consumer.ftc.gov/articles/what-do-if-you-were-scammed", "FTC: What to do if you were scammed"),
+               ("https://reportfraud.ftc.gov/", "FTC: ReportFraud.ftc.gov")]},
+]
+
+def guide_body(g):
+    toc = "".join(f'<li><a href="#{_qid(h)}">{h}</a></li>' for h, _ in g["sections"])
+    secs = "".join(f'<section class="pv-sec" id="{_qid(h)}" aria-labelledby="{_qid(h)}-h"><h2 id="{_qid(h)}-h">{h}</h2>{b}</section>' for h, b in g["sections"])
+    srcs = "".join(f'<li>{ext(u, t)}</li>' for u, t in g["sources"])
+    others = "".join(f'<li><a href="../{o["slug"]}/">{o["title"]}</a></li>' for o in GUIDES if o is not g)
+    return f'''
+<section class="a-hero" aria-labelledby="g-h">
+  <div class="wrap">
+    <p class="h-eyebrow"><a class="g-crumb" href="../">Guides</a></p>
+    <h1 id="g-h">{g["title"]}</h1>
+  </div>
+</section>
+<section class="a-sec a-tint" aria-label="The guide">
+  <div class="wrap pv-full">
+    <aside class="pv-toc">
+      <h2 class="g-toc-h">In this guide</h2>
+      <nav aria-label="In this guide"><ol>{toc}</ol></nav>
+    </aside>
+    <div class="pv-body">
+      <div class="g-answer"><p class="g-answer-label">The short answer</p><p>{g["answer"]}</p></div>
+      {secs}
+      <section class="pv-sec g-sources" aria-labelledby="src-{g["slug"]}"><h2 id="src-{g["slug"]}">Official sources</h2><ul>{srcs}</ul>
+        <p class="g-note">Last reviewed {GUIDES_REVIEWED_TEXT}. ChatRetiree is an independent service, not part of or approved by any government agency. This is general information, not legal or financial advice.</p></section>
+      <section class="pv-sec" aria-labelledby="more-{g["slug"]}"><h2 id="more-{g["slug"]}">More guides</h2><ul>{others}</ul></section>
+    </div>
+  </div>
+</section>'''
+
+def guides_index():
+    cards = "".join(f'''<div class="c-card"><h2><a class="g-card-link" href="{g["slug"]}/">{g["title"]}</a></h2><p>{g["answer"].split(". ")[0].rstrip(".")}.</p>
+      <a class="h-link" href="{g["slug"]}/" aria-hidden="true" tabindex="-1">Read the guide{I["arrow"]}</a></div>''' for g in GUIDES)
+    return f'''
+<section class="a-hero" aria-labelledby="gi-h">
+  <div class="wrap">
+    <p class="h-eyebrow">Guides</p>
+    <h1 id="gi-h">Plain answers for the moments that matter.</h1>
+    <p class="a-lead">Short guides to the questions we hear most, from official sources like the FTC and Social Security. No jargon, no alarm bells.</p>
+  </div>
+</section>
+<section class="a-sec" aria-label="All guides">
+  <div class="wrap c-grid">{cards}</div>
+  <div class="wrap"><p class="app-more">Have a question of your own? See our <a href="../faq/">questions and answers</a>.</p></div>
+</section>'''
+
+def guide_ld(g):
+    url = f"{SITE}guides/{g['slug']}/"
+    return [{"@type": "Article", "@id": url + "#article", "headline": g["title"], "description": g["desc"], "url": url,
+             "datePublished": GUIDES_REVIEWED, "dateModified": GUIDES_REVIEWED, "inLanguage": "en-US",
+             "author": {"@id": SITE + "#org"}, "publisher": {"@id": SITE + "#org"}, "image": SITE + "assets/social-card.jpg",
+             "abstract": g["answer"], "citation": [u for u, _ in g["sources"]], "mainEntityOfPage": {"@id": url + "#page"}},
+            {"@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE},
+              {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "guides/"},
+              {"@type": "ListItem", "position": 3, "name": g["title"], "item": url}]}]
+
 page("examples/check", "Is This Text a Scam? Sample Message Checks", "See how ChatRetiree checks a text, email or phone call that feels off, with real answers from the app to sample messages.",
      ex_page("check", "Check a message that feels off", "Paste a text or email, add a picture of your screen, or just tell us what happened. Here’s what ChatRetiree says back.", "Pick an example to try", CHECK_EX, "check"))
 page("examples/medicare", "Medicare Questions Answered in Plain Words", "Sample Medicare questions, like whether Medicare pays for hearing aids or dental care, with ChatRetiree’s answers from the official Medicare guides.",
@@ -961,6 +1159,9 @@ page("terms", "Terms of Use", "The terms for using the ChatRetiree app and websi
 page("about", "About Us", "Why we built ChatRetiree, what we believe, and the official sources our answers come from.", ABOUT, "about")
 page("app", "Get the App", "ChatRetiree is coming soon to iPhone and Android. Find out when it’s ready.", GETAPP, "app", APP_LD)
 page("faq", "Questions and Answers", "Straight answers about ChatRetiree: how it checks a text for scams, where its Medicare and Social Security answers come from, and how it keeps your information private.", faq_body(), "faq", FAQ_LD)
+page("guides", "Guides: Scams, Social Security and Medicare in Plain Words", "Short, plain guides to common questions: is this text a scam, what to do if you’ve been scammed, fake Social Security and Medicare calls, and gift card scams.", guides_index(), "guides")
+for _g in GUIDES:
+    page(f"guides/{_g['slug']}", _g["title"], _g["desc"], guide_body(_g), "guides", guide_ld(_g))
 page("contact", "Contact Us", "Questions, ideas or something not working? Get in touch with the ChatRetiree team.", CONTACT, "contact")
 page("404", "Page Not Found", "We couldn’t find that page.", NOT_FOUND)
 
@@ -998,7 +1199,7 @@ Key facts:
 
 ## Main pages
 - [Home]({SITE}): What ChatRetiree does, with real screens from the app.
-{_section("about")}{_section("faq")}{_section("app")}{_section("contact")}
+{_section("about")}{_section("faq")}{_section("guides")}{_section("app")}{_section("contact")}
 ## Samples from the app
 {_section("examples/")}
 ## Common questions
