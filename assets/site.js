@@ -87,3 +87,52 @@ function live(ph,screen){
   }
   window.crSky=function(){[].forEach.call(document.querySelectorAll(".h-hero"),fill)};
 })();
+
+// Contact forms (2026-11-29): the "Write to us" button opens a short form right there, instead of an email app.
+// Sent to our server function, which emails the team and stores nothing. Without JavaScript, the button is still an email link.
+document.addEventListener("DOMContentLoaded",function(){
+  var MSG={
+    name:"Please add your name.",organization:"Please add your organization’s name.",
+    email:"Please add your email address, like name@example.com, so we can write back.",
+    message:"Please write a few words, so we know how we can help."
+  };
+  var FAIL="Sorry, that didn’t go through. Please try again in a moment, or email support@chatretiree.com.";
+  var LIMIT="You’ve sent a few messages today already. Please try again tomorrow, or email support@chatretiree.com.";
+  [].forEach.call(document.querySelectorAll(".cf"),function(box){
+    var kind=box.getAttribute("data-cf"),open=box.querySelector(".cf-open"),form=box.querySelector(".cf-form"),done=box.querySelector(".cf-done");
+    var status=form.querySelector(".cf-status"),send=form.querySelector(".cf-send"),started=Date.now(),busy=false;
+    function show(){open.hidden=true;open.setAttribute("aria-expanded","true");form.hidden=false}
+    if(box.hasAttribute("data-open")){show()}
+    else{open.setAttribute("role","button");open.addEventListener("click",function(e){e.preventDefault();show();var f=form.querySelector("input:not([name=website]),textarea");if(f)f.focus()})}
+    function field(n){return form.querySelector("[name="+n+"]")}
+    function setErr(el,text){var err=document.getElementById(el.id+"-err");if(text){el.setAttribute("aria-invalid","true");err.textContent=text;err.hidden=false}else{el.removeAttribute("aria-invalid");err.textContent="";err.hidden=true}}
+    function check(){
+      var first=null;
+      [].forEach.call(form.querySelectorAll("input:not([name=website]),textarea"),function(el){
+        var v=el.value.trim(),bad=false;
+        if(el.name==="email")bad=!/^[^\s@<>,;:"()\[\]\\]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(v);
+        else if(el.name==="message")bad=v.length<5;
+        else if(el.required)bad=!v;
+        setErr(el,bad?MSG[el.name]:"");
+        if(bad&&!first)first=el;
+      });
+      if(first)first.focus();
+      return !first;
+    }
+    form.addEventListener("input",function(e){if(e.target.getAttribute("aria-invalid"))setErr(e.target,"")});
+    form.addEventListener("submit",function(e){
+      e.preventDefault();
+      if(busy||!check())return;
+      busy=true;send.disabled=true;status.textContent="Sending…";
+      var body={kind:kind,email:field("email").value.trim(),website:field("website").value,seconds:Math.round((Date.now()-started)/1000)};
+      ["name","organization","message"].forEach(function(n){var f=field(n);if(f)body[n]=f.value});
+      fetch(form.getAttribute("action"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body),credentials:"omit",referrerPolicy:"no-referrer"})
+        .then(function(r){
+          if(r.ok){form.hidden=true;done.hidden=false;done.focus();return}
+          status.textContent=r.status===429?LIMIT:FAIL;
+        })
+        .catch(function(){status.textContent=FAIL})
+        .then(function(){busy=false;send.disabled=false});
+    });
+  });
+});

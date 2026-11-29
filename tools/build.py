@@ -1,11 +1,11 @@
 """Builds the site's pages from one shared header and footer.
 The finished .html files are committed, so the site needs no build step to be hosted.
 Run: python3 tools/build.py  (from the repository folder)"""
-import pathlib, re
+import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "48"
+VERSION = "50"
 
 def ico(body, fill=False):
     if fill:
@@ -81,6 +81,7 @@ I = {
   "alerts": ico('<path fill-rule="evenodd" d="M12 2.6c4.5 0 7.8 3.3 7.8 8v3.8c0 4-3.5 6.9-7.8 6.9s-7.8-2.9-7.8-6.9v-3.8c0-4.7 3.3-8 7.8-8z M7.4 8.4h9.2a2.1 2.1 0 0 1 0 4.2H7.4a2.1 2.1 0 0 1 0-4.2z M12 14.8c1.6 0 2.7.8 2.7 1.8s-1.1 1.8-2.7 1.8-2.7-.8-2.7-1.8 1.1-1.8 2.7-1.8z"/><circle cx="9" cy="10.5" r="1.2"/><circle cx="15" cy="10.5" r="1.2"/>', fill=True),
   "trusted": ico('<circle cx="9" cy="8" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="16.5" cy="9" r="2.5"/><path d="M15.5 14.2a4.5 4.5 0 0 1 5.5 4.3"/>'),
   "lifering": ico('<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4"/><path d="m4.9 4.9 4.3 4.3M14.8 14.8l4.3 4.3M14.8 9.2l4.3-4.3M4.9 19.1l4.3-4.3"/>'),
+  "send": ico('<path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>'),
   "tick": ico('<circle cx="12" cy="12" r="9.5"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/>'),
   "mail": ico('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>'),
   "phone": ico('<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/>'),
@@ -101,7 +102,21 @@ I = {
   "sun": '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
 }
 
-def page(path, title, description, body, current=""):
+# Where the site lives. Search engines and AI answer engines use this for canonical links, the sitemap and social cards.
+# When the chatretiree.com CNAME is added, change this one line to "https://chatretiree.com/" and rebuild.
+SITE = "https://devchatretiree.github.io/chatretiree-website/"
+PAGES = []  # (path, title, description), filled by page() for sitemap.xml and llms.txt
+
+def ld(obj):
+    """One schema.org JSON-LD block. Escapes "</" so text can never close the script tag."""
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + '</script>'
+
+ORG = {"@type": "Organization", "@id": SITE + "#org", "name": "ChatRetiree", "legalName": "ChatRetiree LLC", "url": SITE,
+       "logo": SITE + "assets/icon.png", "slogan": "Always home. Always here to help.", "email": "support@chatretiree.com",
+       "description": "ChatRetiree is an independent app that helps retirees check a text, email or call before they act, and get plain-language answers about Medicare, Social Security and other benefits from official government sources.",
+       "areaServed": {"@type": "Country", "name": "United States"}}
+
+def page(path, title, description, body, current="", schema=None):
     depth = 0 if path in ("", "404") else path.count("/") + 1
     up = "/" if path == "404" else "../" * depth
     def nav(href, label, key, cls=""):
@@ -110,6 +125,17 @@ def page(path, title, description, body, current=""):
         return f'<a href="{up}{href}"{cur}{c}>{label}</a>'
     extra_head = f'<script src="{up}assets/examples.js?v={VERSION}"></script>' if path.startswith("examples/") else ""
     full_title = title if title.startswith("ChatRetiree") else f"{title} · ChatRetiree"
+    url = SITE if path == "" else f"{SITE}{path}/"
+    if path != "404":
+        PAGES.append((path, full_title, description))
+    head_seo = ('<meta name="robots" content="noindex">' if path == "404" else
+                f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">')
+    graph = [ORG, {"@type": "WebPage", "@id": url + "#page", "url": url, "name": full_title, "description": description,
+                   "inLanguage": "en-US", "isPartOf": {"@id": SITE + "#site"}, "publisher": {"@id": SITE + "#org"}}]
+    if path == "":
+        graph.append({"@type": "WebSite", "@id": SITE + "#site", "url": SITE, "name": "ChatRetiree", "inLanguage": "en-US", "publisher": {"@id": SITE + "#org"}})
+    graph += schema or []
+    json_ld = "" if path == "404" else ld({"@context": "https://schema.org", "@graph": graph})
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -118,9 +144,18 @@ def page(path, title, description, body, current=""):
 <title>{full_title}</title>
 <meta name="description" content="{description}">
 <meta name="theme-color" content="#F7F1E9">
+{head_seo}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ChatRetiree">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{description}">
-<meta property="og:image" content="https://chatretiree.com/assets/icon.png?v={VERSION}">
+<meta property="og:image" content="{SITE}assets/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The ChatRetiree porch light logo with the words: Always home. Always here to help.">
+<meta name="twitter:card" content="summary_large_image">
+{json_ld}
 <link rel="icon" href="{up}assets/favicon.png?v={VERSION}" type="image/png">
 <link rel="apple-touch-icon" href="{up}assets/icon.png?v={VERSION}">
 <link rel="preload" href="{up}assets/fonts/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -155,6 +190,7 @@ def page(path, title, description, body, current=""):
     {nav("about/", "About us", "about")}
     {nav("privacy/", "Privacy policy", "privacy")}
     {nav("terms/", "Terms of Use", "terms")}
+    {nav("faq/", "Questions and answers", "faq")}
     <a href="{up}#partner">Partner with us</a>
     {nav("contact/", "Contact us", "contact")}
   </nav>
@@ -316,20 +352,56 @@ TRUSTED_EX = [
            '<p class="cite" style="margin-top:16px">The people you trust are kept only on your phone. Their names, mobile numbers and email addresses are never sent to us.</p>')),
 ]
 
-PARTNER = f"""
-<section id="partner" aria-labelledby="partner-h"><div class="wrap split">
-  <div>
-    <h2 id="partner-h">Partner with us</h2>
-    <p class="lead">Do you look after retirees or older adults? We’d love to talk about helping the people you serve stay a step ahead of scams.</p>
-  </div>
-  <div class="card">
-    <div class="icon t-teal">{I["handshake"]}</div>
-    <h3>For organizations</h3>
-    <p>School districts, retiree associations, insurers, credit unions, and community and public groups. Tell us a little about your organization and the people you serve.</p>
-    <p style="margin-top:20px"><a class="btn btn-primary" href="mailto:support@chatretiree.com?subject=Partnering%20with%20ChatRetiree">{I["mail"]}Email us about partnering</a></p>
-  </div>
-</div></section>
-"""
+# ---------- Contact forms (Kevin, 2026-11-29) ----------
+# "Email us" links opened an email app that often isn't set up, so these are short forms instead.
+# They post to the app's `website-contact` server function (only this site may call it), which emails the
+# team and stores nothing. Without JavaScript the button stays a plain email link.
+CONTACT_FN = "https://rahhpabymieevpdliehz.supabase.co/functions/v1/website-contact"
+_FORM_FIELDS = {
+    "general": [("name", "Your name", "text", "name", False, "optional"), ("email", "Your email", "email", "email", True, ""), ("message", "Your message", "textarea", "off", True, "")],
+    "partner": [("name", "Your name", "text", "name", True, ""), ("organization", "Your organization", "text", "organization", True, ""), ("email", "Your work email", "email", "email", True, ""), ("message", "Tell us a little about your organization and the people you serve", "textarea", "off", True, "")],
+    "notify": [("email", "Your email", "email", "email", True, "")],
+}
+_FORM_SEND = {"general": "Send message", "partner": "Send to our team", "notify": "Tell me when it’s ready"}
+_FORM_DONE = {
+    "general": ("Thank you. Your message is on its way.", "A real person reads every message. We’ll write back to you by email soon."),
+    "partner": ("Thank you for reaching out.", "Your note is with our team. We’ll write back to you by email soon."),
+    "notify": ("You’re on the list.", "We’ll email you when ChatRetiree is in the app stores, and only for that."),
+}
+_FORM_SUBJECT = {"general": "", "partner": "?subject=Partnering%20with%20ChatRetiree", "notify": "?subject=Tell%20me%20when%20the%20ChatRetiree%20app%20is%20ready"}
+_form_n = [0]
+
+def contact_form(kind, label, btn_class="btn btn-primary", icon="mail", open_=False):
+    _form_n[0] += 1
+    fid = f"cf{_form_n[0]}"
+    rows = []
+    for name, text, typ, auto, req, hint in _FORM_FIELDS[kind]:
+        iid = f"{fid}-{name}"
+        opt = ' <span class="cf-opt">(optional)</span>' if hint == "optional" else ""
+        attrs = f'id="{iid}" name="{name}" autocomplete="{auto}"' + (' required aria-required="true"' if req else "")
+        attrs += f' aria-describedby="{iid}-err"'
+        if typ == "textarea":
+            field = f'<textarea {attrs} rows="5" maxlength="2000"></textarea>'
+        else:
+            mx = 254 if typ == "email" else (150 if name == "organization" else 100)
+            extra = ' inputmode="email" autocapitalize="off" spellcheck="false"' if typ == "email" else ""
+            field = f'<input {attrs} type="{typ}" maxlength="{mx}"{extra}>'
+        rows.append(f'<div class="cf-row"><label for="{iid}">{text}{opt}</label>{field}<p class="cf-err" id="{iid}-err" hidden></p></div>')
+    head, body = _FORM_DONE[kind]
+    note = ("" if kind == "notify" else '<p class="cf-note">Please don’t include passwords, account numbers, or your Social Security or Medicare number.</p>')
+    open_attr = " data-open" if open_ else ""
+    return (f'<div class="cf" data-cf="{kind}"{open_attr}>'
+            f'<a class="{btn_class} cf-open" href="mailto:support@chatretiree.com{_FORM_SUBJECT[kind]}" aria-controls="{fid}" aria-expanded="false">{I[icon]}{label}</a>'
+            f'<form class="cf-form" id="{fid}" action="{CONTACT_FN}" method="post" novalidate hidden>'
+            f'<div class="cf-hp" aria-hidden="true"><label for="{fid}-website">Leave this empty</label><input id="{fid}-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>'
+            + "".join(rows) + note +
+            f'<button class="btn btn-primary cf-send" type="submit">{I["send"]}{_FORM_SEND[kind]}</button>'
+            '<p class="cf-status" role="status" aria-live="polite"></p>'
+            '</form>'
+            f'<div class="cf-done" hidden tabindex="-1"><span class="cf-tick">{I["tick"]}</span><div><p class="cf-done-h">{head}</p><p>{body}</p></div></div>'
+            '</div>')
+
+
 
 
 HOME = f'''
@@ -447,21 +519,6 @@ HOME = f'''
 
     <article class="h-row">
       <div class="h-row-copy">
-        <span class="icon gl">{G["alerts"]}</span>
-        <h3>Know what’s going around</h3>
-        <p>We follow the official scam warnings from the FTC, the FBI and the U.S. Department of Health and Human Services, and sum each one up in plain words. Ask about a scam and get an answer straight from those warnings.</p>
-        <ul class="h-ticks">
-          <li>{I["tick"]}New warnings summarized as they come out</li>
-          <li>{I["tick"]}When the warnings don’t cover something, we say so instead of guessing</li>
-          <li>{I["tick"]}We never suggest paying a scammer anything</li>
-        </ul>
-        <a class="h-link" href="examples/scams/">See sample questions{I["arrow"]}</a>
-      </div>
-      <div class="h-row-art t-clay-bg"><figure class="h-ph"><div class="h-ph-screen"><img src="assets/app/scam-giftcards.webp?v={VERSION}" width="390" height="844" alt="Question: Why do scammers ask for gift cards? The app replies like a text conversation: Please don’t send them any money or gift cards, and don’t offer a smaller amount. If you already sent money or gift cards, call your bank or the gift card company right away. A box at the bottom lets you ask another question."></div></figure></div>
-    </article>
-
-    <article class="h-row h-row-flip">
-      <div class="h-row-copy">
         <span class="icon gl">{G["help"]}</span>
         <h3>Help after a scam</h3>
         <p>It happens to careful, smart people every day, and it’s not your fault. Just tap Scam check and say what happened, like sending money or sharing your Social Security number, and we’ll work out the next steps together, one at a time.</p>
@@ -473,6 +530,21 @@ HOME = f'''
         </ul>
       </div>
       <div class="h-row-art t-blue-bg"><figure class="h-ph"><div class="h-ph-screen"><img src="assets/app/help.webp?v={VERSION}" width="390" height="844" alt="Scam check. Someone writes: A man called saying he was from Medicare and told me to buy gift cards to keep my coverage. I bought $500 of them and read him the numbers. The app replies: I’m sorry that happened. It happens to careful, smart people every day, and it’s not your fault. Tell me what happened, and we’ll work out the next steps together. Below are choices like I paid or sent money and I gave my Social Security number."></div></figure></div>
+    </article>
+
+    <article class="h-row h-row-flip">
+      <div class="h-row-copy">
+        <span class="icon gl">{G["alerts"]}</span>
+        <h3>Know what’s going around</h3>
+        <p>We follow the official scam warnings from the FTC, the FBI and the U.S. Department of Health and Human Services, and sum each one up in plain words. Ask about a scam and get an answer straight from those warnings.</p>
+        <ul class="h-ticks">
+          <li>{I["tick"]}New warnings summarized as they come out</li>
+          <li>{I["tick"]}When the warnings don’t cover something, we say so instead of guessing</li>
+          <li>{I["tick"]}We never suggest paying a scammer anything</li>
+        </ul>
+        <a class="h-link" href="examples/scams/">See sample questions{I["arrow"]}</a>
+      </div>
+      <div class="h-row-art t-clay-bg"><figure class="h-ph"><div class="h-ph-screen"><img src="assets/app/scam-giftcards.webp?v={VERSION}" width="390" height="844" alt="Question: Why do scammers ask for gift cards? The app replies like a text conversation: Please don’t send them any money or gift cards, and don’t offer a smaller amount. If you already sent money or gift cards, call your bank or the gift card company right away. A box at the bottom lets you ask another question."></div></figure></div>
     </article>
 
     <article class="h-row">
@@ -530,13 +602,13 @@ HOME = f'''
       <p class="h-eyebrow">Coming Soon</p>
       <h2>On iPhone and Android</h2>
       <p>We’re trying ChatRetiree with a small group of people first. Have a question in the meantime? We’d love to hear from you.</p>
-      <a class="btn h-btn-light" href="mailto:support@chatretiree.com">{I["mail"]}Email us</a>
+      {contact_form("general", "Write to us", "btn h-btn-light")}
     </div>
     <div class="h-end-card" id="partner">
       <p class="h-eyebrow">Partner with Us</p>
       <h2>For organizations</h2>
       <p>School districts, retiree associations, insurers, credit unions, and community and public groups: let’s talk about helping the people you serve stay a step ahead of scams.</p>
-      <a class="btn btn-primary" href="mailto:support@chatretiree.com?subject=Partnering%20with%20ChatRetiree">{I["handshake"]}Email us about partnering</a>
+      {contact_form("partner", "Talk with us about partnering", icon="handshake")}
     </div>
   </div>
 </section>
@@ -570,8 +642,8 @@ ABOUT = f'''
     <p class="h-eyebrow">Our Promises</p>
     <h2 id="promise-h">What you can count on</h2>
     <ul class="a-promises">
-      <li>{I["tick"]}<div><h3>Official sources only</h3><p>Medicare answers come from the official Medicare guides, and Social Security answers from Social Security’s own publications. Tax answers come from IRS publications, veterans answers from the VA, and help program and housing answers from the agencies that run them. Scam news comes from the FTC, the FBI and the U.S. Department of Health and Human Services, and help after a scam follows the FTC and IdentityTheft.gov.</p></div></li>
-      <li>{I["tick"]}<div><h3>Plain words</h3><p>No jargon and no alarm bells. Just what we found and what we’d do next.</p></div></li>
+      <li>{I["tick"]}<div><h3>Official sources only</h3><p>Every answer comes from the agency in charge, like Medicare, Social Security, the IRS or the VA, and scam news comes from the FTC and the FBI. The full list is just below.</p></div></li>
+      <li>{I["tick"]}<div><h3>Plain words</h3><p>No jargon and no alarm bells. We explain what we found the way a friend would, tell you what we’d do next, and show where every answer came from so you can look for yourself.</p></div></li>
       <li>{I["tick"]}<div><h3>Honest about what we don’t know</h3><p>We never call anything “safe.” When we can’t tell, or the official sources don’t cover something, we say so.</p></div></li>
       <li>{I["tick"]}<div><h3>You stay in charge</h3><p>We suggest next steps. You decide. Nothing is sent to anyone unless you press send.</p></div></li>
       <li>{I["tick"]}<div><h3>Your information stays yours</h3><p>We don’t keep what you check, we hide private details before anything leaves your phone, and we never sell your data.</p></div></li>
@@ -608,13 +680,13 @@ ABOUT = f'''
       <p class="h-eyebrow">Get in Touch</p>
       <h2>We’d love to hear from you</h2>
       <p>Questions, ideas, or a story about a scam you spotted? Write to us any time.</p>
-      <a class="btn h-btn-light" href="mailto:support@chatretiree.com">{I["mail"]}Email us</a>
+      {contact_form("general", "Write to us", "btn h-btn-light")}
     </div>
     <div class="h-end-card">
       <p class="h-eyebrow">Partner with Us</p>
       <h2>For organizations</h2>
       <p>School districts, retiree associations, insurers, credit unions, and community and public groups: let’s talk about helping the people you serve.</p>
-      <a class="btn btn-primary" href="mailto:support@chatretiree.com?subject=Partnering%20with%20ChatRetiree">{I["handshake"]}Email us about partnering</a>
+      {contact_form("partner", "Talk with us about partnering", icon="handshake")}
     </div>
   </div>
 </section>
@@ -639,8 +711,8 @@ GETAPP = f'''
     <div class="h-end-card h-end-soon notify">
       <p class="h-eyebrow">Be the First to Know</p>
       <h2>Want us to tell you when it’s ready?</h2>
-      <p>Send us a quick email and we’ll write back when ChatRetiree is in the app stores. We’ll only use your address for that.</p>
-      <a class="btn h-btn-light" href="mailto:support@chatretiree.com?subject=Tell%20me%20when%20the%20ChatRetiree%20app%20is%20ready">{I["mail"]}Email us</a>
+      <p>Leave your email and we’ll write when ChatRetiree is in the app stores. We’ll only use your address for that.</p>
+      {contact_form("notify", "Tell me when it’s ready", "btn h-btn-light")}
     </div>
     <p class="app-more">Until then, you can <a href="../#help">see what the app does</a> with real screens from the app.</p>
   </div>
@@ -652,7 +724,7 @@ CONTACT = f'''
   <div class="wrap">
     <p class="h-eyebrow">Contact Us</p>
     <h1 id="contact-h">We’d love to hear from you.</h1>
-    <p class="a-lead">Questions, ideas, or something not working? Write to us any time. A real person reads every email.</p>
+    <p class="a-lead">Questions, ideas, or something not working? Write to us any time. A real person reads every message.</p>
   </div>
 </section>
 
@@ -660,15 +732,15 @@ CONTACT = f'''
   <div class="wrap c-grid">
     <div class="c-card c-main">
       <span class="store-ic">{I["mail"]}</span>
-      <h2>Email us</h2>
-      <p class="c-addr">support@chatretiree.com</p>
-      <a class="btn btn-primary" href="mailto:support@chatretiree.com">{I["mail"]}Write an email</a>
+      <h2>Send us a message</h2>
+      {contact_form("general", "Write to us", open_=True)}
+      <p class="c-alt">Prefer email? Write to <span class="c-addr-sm">support@chatretiree.com</span>.</p>
     </div>
     <div class="c-card">
       <span class="store-ic">{I["handshake"]}</span>
       <h2>Partnering with us</h2>
       <p>If your organization looks after retirees or older adults and you’d like to work with us, we’d be glad to talk.</p>
-      <a class="h-link" href="mailto:support@chatretiree.com?subject=Partnering%20with%20ChatRetiree">Email us about partnering{I["arrow"]}</a>
+      {contact_form("partner", "Talk with us about partnering", icon="handshake")}
     </div>
     <div class="c-card">
       <span class="store-ic">{I["info"]}</span>
@@ -707,7 +779,7 @@ def privacy_body():
         sid = re.sub(r"[^a-z]+", "-", title.lower()).strip("-")
         toc.append(f'<li><a href="#{sid}">{title}</a></li>')
         secs.append(f'<section class="pv-sec" id="{sid}" aria-labelledby="{sid}-h"><h3 id="{sid}-h">{title}</h3>{body}</section>')
-    secs.append('<section class="pv-sec" id="this-website" aria-labelledby="this-website-h"><h3 id="this-website-h">About this website</h3><p>This policy is for the ChatRetiree app. This website, chatretiree.com, uses no cookies. We count visits anonymously with Cloudflare Web Analytics, which uses no cookies and ties nothing to a person. The site is hosted by GitHub Pages, which keeps short technical logs, such as your internet (IP) address, to keep the site running and secure.</p></section>')
+    secs.append('<section class="pv-sec" id="this-website" aria-labelledby="this-website-h"><h3 id="this-website-h">About this website</h3><p>This policy is for the ChatRetiree app. This website, chatretiree.com, uses no cookies. We count visits anonymously with Cloudflare Web Analytics, which uses no cookies and ties nothing to a person. The site is hosted by GitHub Pages, which keeps short technical logs, such as your internet (IP) address, to keep the site running and secure.</p><p>If you write to us with a form on this website, what you type (your name, your organization if you add it, your email address and your message) is sent to our team by email. It isn’t stored in our database. It stays in our team’s email inbox, and we use it only to answer you. Supabase passes it on and Resend delivers the email. So nobody can misuse the forms, we keep the time you sent it and a scrambled code made from your internet (IP) address for 2 days. The code can’t be turned back into your address, and it changes every day.</p></section>')
     toc.append('<li><a href="#this-website">About this website</a></li>')
     glance = [
       ("tick", "We don’t keep what you check", "Your messages, pictures, links and questions are looked at, answered, and let go."),
@@ -775,20 +847,163 @@ def terms_body():
   </div>
 </section>'''
 
-page("examples/check", "Example: check a message", "Tap through samples of ChatRetiree checking a message.",
+# ---------- Questions and answers (/faq/) ----------
+# Each answer starts with a direct, one-sentence reply, so search engines, voice assistants and AI answer engines
+# can quote it as is. The same words feed the page and its FAQPage structured data, so they can never drift apart.
+# Only official links from the app's source registry (shared/sources.ts in chatretiree-app).
+def ext(href, text):
+    return f'<a href="{href}" rel="noopener">{text}</a>'
+
+FAQS = [
+  ("About ChatRetiree", [
+    ("What is ChatRetiree?",
+     "<p>ChatRetiree is an app that helps you check a text, email or phone call before you act, and get plain-language answers about Medicare, Social Security and other benefits from official government sources.</p>"
+     "<p>It works like a knowledgeable friend: you ask in your own words, it looks at things with you, and you decide what to do. It also covers retirement taxes, veterans benefits, help programs like SNAP, heating help and Lifeline, and what to do if a scam already happened.</p>"),
+    ("Is ChatRetiree part of Medicare, Social Security or the government?",
+     "<p>No. ChatRetiree is an independent service, not part of or approved by Medicare, Social Security, the VA, the IRS or any other government agency.</p>"
+     "<p>Its answers are drawn from those agencies’ own public guides, and each answer shows where it came from. What we share is general information, not legal, medical, tax or financial advice.</p>"),
+    ("When can I get the ChatRetiree app?",
+     "<p>ChatRetiree is coming soon to iPhone and Android. We’re trying it with a small group of people first, so it isn’t in the app stores yet.</p>"
+     "<p>If you’d like to hear when it’s ready, <a href=\"../app/\">let us know on the Get the app page</a>.</p>"),
+    ("Is ChatRetiree easy to use?",
+     "<p>Yes. There’s one box: type a question, paste a message that seems off, add a picture of your screen, or just say it out loud.</p>"
+     "<p>The text is large, every button is big enough to tap easily, and it works in English or Spanish.</p>"),
+  ]),
+  ("Checking Messages for Scams", [
+    ("How can I tell if a text message is a scam?",
+     "<p>The surest way is to contact the company or agency yourself, using a phone number or website you already know is real, not the one in the message.</p>"
+     "<p>Common warning signs are a rush to act, a threat that something bad will happen, a request to pay with gift cards, a wire transfer or cryptocurrency, and a request for a code, password or your Social Security or Medicare number. The FTC explains more in "
+     + ext("https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams", "How to recognize and avoid phishing scams") + ".</p>"),
+    ("How does ChatRetiree check a message?",
+     "<p>ChatRetiree looks for the warning signs scammers rely on, checks any links against Google’s list of known dangerous websites without opening them, and compares the message with the latest official scam warnings from the FTC, the FBI and the U.S. Department of Health and Human Services.</p>"
+     "<p>In a few seconds you see what it found and what to do next. <a href=\"../examples/check/\">See samples of real checks</a>.</p>"),
+    ("Will ChatRetiree tell me a message is safe?",
+     "<p>No. ChatRetiree never calls a message “safe,” because no check can promise that.</p>"
+     "<p>When we can’t tell, we say so, and we suggest going straight to the source, like calling your bank using the number on the back of your card.</p>"),
+    ("What should I do if I already sent money to a scammer?",
+     "<p>Call your bank or the gift card company right away. The sooner they hear from you, the better the chance of stopping the payment.</p>"
+     "<p>If someone may be in danger, call 911. You can report the scam to the FTC at " + ext("https://reportfraud.ftc.gov/", "ReportFraud.ftc.gov")
+     + ", and the FTC’s guide " + ext("https://consumer.ftc.gov/articles/what-do-if-you-were-scammed", "What to do if you were scammed")
+     + " has the next steps. Never send a scammer more money, not even a smaller amount to make them go away. It happens to careful, smart people every day, and it’s not your fault.</p>"),
+    ("Is a call from Social Security asking for money a scam?",
+     "<p>If a caller says they’re from Social Security and threatens you, or demands payment right away by gift card, wire transfer, cryptocurrency or cash by mail, it’s a scam. Social Security says it will never do those things.</p>"
+     "<p>Scammers often pretend to be Social Security or Medicare. Hang up, and reach them yourself through their official websites: " + ext("https://www.ssa.gov/scam/", "Social Security’s scam page")
+     + " and " + ext("https://www.medicare.gov/talk-to-someone", "Medicare’s contact page") + ".</p>"),
+  ]),
+  ("Medicare, Social Security and Benefits", [
+    ("Where do ChatRetiree’s Medicare and Social Security answers come from?",
+     "<p>Only from official government guides: Medicare answers come from the official Medicare &amp; You handbook and Medicare.gov guides, and Social Security answers come from Social Security’s own publications.</p>"
+     "<p>Every point is checked against the guide it came from, and each answer shows its source. Tax answers come from IRS publications and veterans answers from the VA. <a href=\"../about/#src-h\">See all our sources</a>.</p>"),
+    ("Can ChatRetiree answer questions about my own Medicare plan or benefits?",
+     "<p>For questions about your own plan or benefits, ChatRetiree points you to the free official help that can look at your situation.</p>"
+     "<p>That means 1‑800‑MEDICARE or your local SHIP counselor for Medicare, Social Security for your retirement benefits, and the VA for veterans benefits. ChatRetiree explains the general rules in plain words so you know what to ask.</p>"),
+  ]),
+  ("Privacy", [
+    ("Does ChatRetiree keep the messages I check?",
+     "<p>No. Your messages, pictures, links and questions are looked at, answered and let go.</p>"
+     "<p>Before anything leaves your phone, ChatRetiree hides Social Security, Medicare and card numbers, passwords and codes. Past checks stay on your phone only.</p>"),
+    ("Does ChatRetiree sell my information?",
+     "<p>No. We never sell your information, and we never share it with anyone for marketing.</p>"
+     "<p><a href=\"../privacy/\">Read our privacy policy</a> for the full details, in plain words.</p>"),
+  ]),
+]
+
+def _plain(html):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).replace("&amp;", "&").replace(" .", ".").replace(" ,", ",").strip()
+
+def _qid(q):
+    return re.sub(r"[^a-z0-9]+", "-", q.lower().replace("’", "")).strip("-")
+
+def faq_body():
+    secs, toc = [], []
+    for group, items in FAQS:
+        gid = _qid(group)
+        toc.append(f'<li><a href="#{gid}">{group}</a></li>')
+        qs = "".join(f'<section class="pv-sec" id="{_qid(q)}" aria-labelledby="{_qid(q)}-h"><h3 id="{_qid(q)}-h">{q}</h3>{a}</section>' for q, a in items)
+        secs.append(f'<h2 class="faq-group" id="{gid}">{group}</h2>{qs}')
+    return f'''
+<section class="a-hero" aria-labelledby="faq-h">
+  <div class="wrap">
+    <p class="h-eyebrow">Questions and Answers</p>
+    <h1 id="faq-h">Straight answers to common questions.</h1>
+    <p class="a-lead">What ChatRetiree does, how it checks a message, where its answers come from, and how it keeps your information yours.</p>
+  </div>
+</section>
+<section class="a-sec a-tint" aria-labelledby="faq-toc-h">
+  <div class="wrap pv-full">
+    <aside class="pv-toc">
+      <h2 id="faq-toc-h">Topics</h2>
+      <nav aria-label="Question topics"><ol>{"".join(toc)}</ol></nav>
+    </aside>
+    <div class="pv-body">{"".join(secs)}</div>
+  </div>
+</section>'''
+
+FAQ_LD = [{"@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": _plain(a)}} for _, items in FAQS for q, a in items]}]
+
+APP_LD = [{"@type": "MobileApplication", "name": "ChatRetiree", "operatingSystem": "iOS, Android",
+           "applicationCategory": "UtilitiesApplication", "inLanguage": ["en-US", "es-US"], "publisher": {"@id": SITE + "#org"},
+           "description": ORG["description"]}]
+
+page("examples/check", "Is This Text a Scam? Sample Message Checks", "See how ChatRetiree checks a text, email or phone call that feels off, with real answers from the app to sample messages.",
      ex_page("check", "Check a message that feels off", "Paste a text or email, add a picture of your screen, or just tell us what happened. Here’s what ChatRetiree says back.", "Pick an example to try", CHECK_EX, "check"))
-page("examples/medicare", "Example: Medicare questions", "Tap through sample Medicare questions and ChatRetiree’s answers from the official guides.",
+page("examples/medicare", "Medicare Questions Answered in Plain Words", "Sample Medicare questions, like whether Medicare pays for hearing aids or dental care, with ChatRetiree’s answers from the official Medicare guides.",
      ex_page("medicare", "Medicare questions", "Ask in your own words. Answers come only from official Medicare guides, explained in plain language.", "Pick a question to try", MEDICARE_EX, "medicare"))
-page("examples/scams", "Example: scams going around", "Tap through questions about scams, answered from official FTC, FBI and HHS alerts.",
+page("examples/scams", "Scams Going Around Right Now", "Sample questions about common scams, like gift card and bail scams, answered from official FTC, FBI and HHS warnings.",
      ex_page("scams", "Scams going around", "We keep up with official scam warnings from the FTC, the FBI and the U.S. Department of Health and Human Services, and put them in plain words. You can also ask about a scam.", "Pick a question to try", SCAM_EX, "scams"))
-page("examples/trusted", "Example: ask someone you trust", "See how ChatRetiree helps you send what you found to someone you trust.",
+page("examples/trusted", "Ask Someone You Trust Before You Act", "See how ChatRetiree helps you send what you found to a family member or friend, so you can decide together.",
      ex_page("trusted", "Ask someone you trust", "Add a family member or friend in the app. After any check, one tap opens your own text or email app with a note to them, so you can decide together.", "Try it", TRUSTED_EX, "trusted"))
-page("", "ChatRetiree: always home, always here to help",
-     "ChatRetiree is like a friend you can ask when a text, email or call doesn’t feel right. Coming soon to iPhone and Android.", HOME)
-page("privacy", "Privacy policy", "How the ChatRetiree app handles your information.", privacy_body(), "privacy")
+page("", "ChatRetiree: Check a Scam Text, Get Medicare and Social Security Answers",
+     "ChatRetiree is like a friend you can ask when a text, email or call doesn’t feel right, with plain answers about Medicare, Social Security and benefits from official sources. Coming soon to iPhone and Android.", HOME)
+page("privacy", "Privacy Policy", "How the ChatRetiree app handles your information.", privacy_body(), "privacy")
 page("terms", "Terms of Use", "The terms for using the ChatRetiree app and website, in plain words.", terms_body(), "terms")
-page("about", "About us", "Why we built ChatRetiree, what we believe, and where our answers come from.", ABOUT, "about")
-page("app", "Get the app", "ChatRetiree is coming soon to iPhone and Android.", GETAPP, "app")
-page("contact", "Contact us", "Questions or ideas? Email support@chatretiree.com.", CONTACT, "contact")
-page("404", "Page not found", "We couldn’t find that page.", NOT_FOUND)
+page("about", "About Us", "Why we built ChatRetiree, what we believe, and the official sources our answers come from.", ABOUT, "about")
+page("app", "Get the App", "ChatRetiree is coming soon to iPhone and Android. Find out when it’s ready.", GETAPP, "app", APP_LD)
+page("faq", "Questions and Answers", "Straight answers about ChatRetiree: how it checks a text for scams, where its Medicare and Social Security answers come from, and how it keeps your information private.", faq_body(), "faq", FAQ_LD)
+page("contact", "Contact Us", "Questions, ideas or something not working? Get in touch with the ChatRetiree team.", CONTACT, "contact")
+page("404", "Page Not Found", "We couldn’t find that page.", NOT_FOUND)
+
+# ---------- For search engines and AI answer engines ----------
+# robots.txt welcomes every crawler, AI assistants included (this is a public, promotional site).
+# Note: crawlers only read robots.txt at the root of a domain, so it takes effect once the site is on chatretiree.com.
+def loc(path):
+    return SITE if path == "" else f"{SITE}{path}/"
+
+(ROOT / "robots.txt").write_text(
+    "# ChatRetiree welcomes search engines and AI assistants.\n"
+    "User-agent: *\nAllow: /\n\n"
+    f"Sitemap: {SITE}sitemap.xml\n", encoding="utf-8")
+
+(ROOT / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{loc(path)}</loc></url>\n" for path, _, _ in sorted(PAGES, key=lambda x: (x[0] != "", x[0])))
+    + "</urlset>\n", encoding="utf-8")
+
+# llms.txt (llmstxt.org): a short, plain summary that AI assistants can read when someone asks about ChatRetiree.
+def _section(prefix):
+    return "".join(f"- [{t.replace(' · ChatRetiree', '')}]({loc(p)}): {d}\n" for p, t, d in PAGES if p.startswith(prefix) and p != "")
+faq_lines = "".join(f"- {q} {_plain(a.split('</p>')[0])}\n" for _, items in FAQS for q, a in items)
+(ROOT / "llms.txt").write_text(f"""# ChatRetiree
+
+> {ORG["description"]} Slogan: "Always home. Always here to help." Coming soon to iPhone and Android; not yet in the app stores.
+
+Key facts:
+- ChatRetiree is an independent service run by ChatRetiree LLC. It is not part of or approved by Medicare, Social Security, the VA, the IRS or any other government agency. It shares general information, not legal, medical, tax or financial advice.
+- Scam check: looks for common scam warning signs, checks links against Google Web Risk without opening them, and compares messages with official FTC, FBI and HHS scam warnings. It never calls a message "safe"; when it can't tell, it says so.
+- Benefits answers come only from official government guides (Medicare & You and Medicare.gov guides, Social Security publications, IRS publications, VA.gov, and official pages for SNAP, LIHEAP heating help, Lifeline and housing). Each answer cites its source. Personal plan questions go to free official help such as 1-800-MEDICARE, SHIP counselors, Social Security or the VA.
+- Privacy: submitted messages, pictures and links are not kept; private numbers are hidden on the phone before anything is sent; information is never sold or shared for marketing.
+- Works in English and Spanish.
+- Contact: support@chatretiree.com
+
+## Main pages
+- [Home]({SITE}): What ChatRetiree does, with real screens from the app.
+{_section("about")}{_section("faq")}{_section("app")}{_section("contact")}
+## Samples from the app
+{_section("examples/")}
+## Common questions
+{faq_lines}
+## Policies
+{_section("privacy")}{_section("terms")}""", encoding="utf-8")
+
 print("built")

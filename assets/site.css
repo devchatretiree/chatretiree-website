@@ -552,6 +552,9 @@ a.h-pill:hover{background:rgba(255,255,255,.2);color:var(--deep-ink)}
 .pv-sec ul{padding-left:24px}
 .pv-sec li{margin-top:10px;color:var(--ink)}
 .pv-sec p{color:var(--ink)}
+.faq-group{font-size:clamp(28px,3.2vw,34px);letter-spacing:-.03em;margin:48px 0 4px;padding-top:8px;scroll-margin-top:90px;color:var(--accent)}
+.faq-group:first-child{margin-top:0}
+.faq-group + .pv-sec{border-top:0;padding-top:12px}
 /* About hero: full photo with text over a teal fade */
 .a-hero-photo{position:relative;overflow:hidden;padding:0;background:var(--deep)}
 .a-photo-bg{position:absolute;inset:0;background:url(photos/woman-phone-right.webp?v=27) 78% 20%/cover no-repeat}
@@ -873,3 +876,45 @@ html[data-sky="dusk"] .h-ph-home .h-ph-screen,html[data-sky="night"] .h-ph-home 
 @media (max-width:860px){.nav .hide-sm{display:none}}
 /* Jump links land below the sticky top bar, not under it. */
 html{scroll-padding-top:96px}
+
+/* Contact forms (2026-11-29): short forms instead of email links. Large text, 56px+ fields, labels always shown. */
+.cf{margin-top:28px}
+.cf [hidden],.cf[hidden]{display:none !important}
+.h-end-card .cf .btn,.c-card .cf .btn{margin-top:0}
+.cf-form{display:grid;gap:18px;max-width:34em}
+.cf-row{display:grid;gap:8px;min-width:0}
+.cf-row label{font-family:"Inter",sans-serif;font-weight:700;font-size:19px;line-height:1.35;color:inherit}
+.cf-opt{font-weight:400;opacity:.85}
+.cf-row input,.cf-row textarea{width:100%;box-sizing:border-box;min-height:58px;padding:14px 18px;border-radius:16px;border:2px solid var(--line-strong);background:var(--surface);color:var(--ink);font:400 20px/1.4 "Inter",-apple-system,"Segoe UI",sans-serif}
+.cf-row textarea{min-height:150px;resize:vertical}
+.cf-row input:focus,.cf-row textarea:focus{outline:3px solid #F09A3E;outline-offset:2px;border-color:var(--accent)}
+.cf-row [aria-invalid="true"]{border-color:#B3261E;border-width:3px}
+.cf-err{display:flex;gap:8px;align-items:flex-start;font-size:18px;font-weight:700;color:#B3261E}
+.cf-err::before{content:"!";flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-top:2px;border-radius:50%;background:#B3261E;color:#fff;font-size:15px}
+.cf-note{font-size:18px;opacity:.9}
+.cf-send{justify-self:start;cursor:pointer}
+.cf-send[disabled]{opacity:.7;cursor:progress}
+.cf-status:empty{display:none}
+.cf-status{font-size:19px;font-weight:700}
+.cf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cf-done{display:flex;gap:16px;align-items:flex-start;padding:22px 24px;border-radius:22px;background:var(--accent-soft);color:var(--ink);outline:none}
+.cf-done[hidden]{display:none}
+.cf-tick{flex:none;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 40% 35%,#FFF6DF,#FFD58A 55%,#F09A3E);color:#6B3A0E}
+.cf-tick svg{width:28px;height:28px}
+.cf-done-h{font-family:"Inter",sans-serif;font-weight:700;font-size:22px;margin:0}
+.cf-done p + p{margin-top:6px;color:var(--ink2)}
+.c-card .cf-done p:not(.cf-done-h){margin-top:6px}
+.c-alt{margin-top:22px;font-size:18px}
+.c-addr-sm{font-weight:700;color:var(--ink);user-select:all;word-break:break-word}
+/* On the dark cards */
+.h-end-soon .cf-row label,.h-end-soon .cf-note{color:var(--deep-ink)}
+.h-end-soon .cf-err{color:#FFB4A9}
+.h-end-soon .cf-err::before{background:#FFB4A9;color:#1B2147}
+.h-end-soon .cf-row [aria-invalid="true"]{border-color:#FFB4A9}
+.h-end-soon .cf-row input,.h-end-soon .cf-row textarea{background:#FFFFFF;color:#14202A;border-color:#FFFFFF}
+.h-end-soon .cf-send{background:#FFFFFF;color:#1B2147;border-color:#FFFFFF}
+.h-end-soon .cf-send:hover{background:#FFF6DF;color:#1B2147}
+.h-end-soon .cf-status{color:var(--deep-ink)}
+:root[data-site="dark"] .cf-err{color:#FFB4A9}
+:root[data-site="dark"] .cf-err::before{background:#FFB4A9;color:#1B2147}
+:root[data-site="dark"] .cf-row [aria-invalid="true"]{border-color:#FFB4A9}
