@@ -159,8 +159,10 @@ def page(path, title, description, body, current=""):
     {nav("contact/", "Contact us", "contact")}
   </nav>
   <small>ChatRetiree is an independent service, not part of or approved by Medicare, Social Security, the VA, the IRS or any other government agency. What we share is general information, not legal, medical, tax or financial advice.</small>
-  <small>© 2026 ChatRetiree LLC. This website uses no cookies and no tracking.</small>
+  <small>© 2026 ChatRetiree LLC. This website uses no cookies. Visits are counted anonymously.</small>
 </div></footer>
+<!-- Cloudflare Web Analytics: anonymous visit counts, no cookies, nothing tied to a person -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "044ed971503f4b32bd97abc5717d70fb"}}'></script>
 </body>
 </html>
 '''
@@ -705,7 +707,7 @@ def privacy_body():
         sid = re.sub(r"[^a-z]+", "-", title.lower()).strip("-")
         toc.append(f'<li><a href="#{sid}">{title}</a></li>')
         secs.append(f'<section class="pv-sec" id="{sid}" aria-labelledby="{sid}-h"><h3 id="{sid}-h">{title}</h3>{body}</section>')
-    secs.append('<section class="pv-sec" id="this-website" aria-labelledby="this-website-h"><h3 id="this-website-h">About this website</h3><p>This policy is for the ChatRetiree app. This website, chatretiree.com, has no cookies or tracking. It is hosted by GitHub Pages, which keeps short technical logs, such as your internet (IP) address, to keep the site running and secure.</p></section>')
+    secs.append('<section class="pv-sec" id="this-website" aria-labelledby="this-website-h"><h3 id="this-website-h">About this website</h3><p>This policy is for the ChatRetiree app. This website, chatretiree.com, uses no cookies. We count visits anonymously with Cloudflare Web Analytics, which uses no cookies and ties nothing to a person. The site is hosted by GitHub Pages, which keeps short technical logs, such as your internet (IP) address, to keep the site running and secure.</p></section>')
     toc.append('<li><a href="#this-website">About this website</a></li>')
     glance = [
       ("tick", "We don’t keep what you check", "Your messages, pictures, links and questions are looked at, answered, and let go."),
