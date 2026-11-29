@@ -552,6 +552,9 @@ a.h-pill:hover{background:rgba(255,255,255,.2);color:var(--deep-ink)}
 .pv-sec ul{padding-left:24px}
 .pv-sec li{margin-top:10px;color:var(--ink)}
 .pv-sec p{color:var(--ink)}
+.faq-group{font-size:clamp(28px,3.2vw,34px);letter-spacing:-.03em;margin:48px 0 4px;padding-top:8px;scroll-margin-top:90px;color:var(--accent)}
+.faq-group:first-child{margin-top:0}
+.faq-group + .pv-sec{border-top:0;padding-top:12px}
 /* About hero: full photo with text over a teal fade */
 .a-hero-photo{position:relative;overflow:hidden;padding:0;background:var(--deep)}
 .a-photo-bg{position:absolute;inset:0;background:url(photos/woman-phone-right.webp?v=27) 78% 20%/cover no-repeat}
