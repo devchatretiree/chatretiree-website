@@ -329,7 +329,7 @@ MEDICARE_EX = [
     "Question: When can I sign up for Medicare? The app asks what year they were born, which stays on the phone, and they answer 1958. The app’s answer: Your Initial Enrollment Period is a 7-month window that starts 3 months before the month you turn 65, includes your birthday month, and ends 3 months after.", after=MED_NOTE),
 ]
 
-SCAM_NOTE = '<p>Answers come only from official warnings by the FTC, the FBI and the U.S. Department of Health and Human Services. The app shows which alert each answer comes from.</p><p style="margin-top:12px">When the official warnings don’t cover something, we say so instead of guessing. And we never suggest paying a scammer anything.</p>'
+SCAM_NOTE = '<p>Answers come only from official warnings by the FTC, the FBI, the IRS, Social Security and the U.S. Department of Health and Human Services. The app shows which alert each answer comes from.</p><p style="margin-top:12px">When the official warnings don’t cover something, we say so instead of guessing. And we never suggest paying a scammer anything.</p>'
 SCAM_EX = [
   phone_ex("giftcards", "Why gift cards?", "Someone asks about a scam.", "scam-giftcards",
     "Question: Why do scammers ask for gift cards? The app first says: Please don’t send them anything. Then the short answer: Scammers prefer gift cards because it is almost impossible to get your money back once they have collected it. Scammers want you to panic and send money quickly, before you have time to think or talk to someone you trust.", after=SCAM_NOTE),
@@ -442,6 +442,9 @@ HOME = f'''
       <li><a href="https://consumer.ftc.gov/consumer-alerts" rel="noopener">Federal Trade Commission</a></li>
       <li><a href="https://www.ic3.gov/" rel="noopener">FBI Internet Crime Complaint Center</a></li>
       <li><a href="https://oig.hhs.gov/" rel="noopener">HHS Office of Inspector General</a></li>
+      <li><a href="https://oig.ssa.gov/scam-alerts/" rel="noopener">Social Security Office of the Inspector General</a></li>
+      <li><a href="https://www.irs.gov/help/tax-scams/recognize-tax-scams-and-fraud" rel="noopener">IRS tax scam warnings</a></li>
+      <li><a href="https://www.uspis.gov/" rel="noopener">U.S. Postal Inspection Service</a></li>
       <li><a href="https://cloud.google.com/web-risk" rel="noopener">Google Web Risk</a></li>
     </ul>
   </div>
@@ -494,7 +497,7 @@ HOME = f'''
         <ul class="h-ticks">
           <li>{I["tick"]}Looks for the warning signs scammers rely on</li>
           <li>{I["tick"]}Checks links against Google’s list of known dangerous websites, without opening them</li>
-          <li>{I["tick"]}Compares it with the latest scam alerts from the FTC, FBI and HHS</li>
+          <li>{I["tick"]}Compares it with the latest scam alerts from the FTC, FBI, IRS, Social Security and HHS</li>
           <li>{I["tick"]}Never calls anything “safe.” When we can’t tell, we say so</li>
         </ul>
         <a class="h-link" href="examples/check/">See four real samples{I["arrow"]}</a>
@@ -522,7 +525,7 @@ HOME = f'''
       <div class="h-row-copy">
         <span class="icon gl">{G["alerts"]}</span>
         <h3>Know what’s going around</h3>
-        <p>We follow the official scam warnings from the FTC, the FBI and the U.S. Department of Health and Human Services, and sum each one up in plain words. Ask about a scam and get an answer straight from those warnings.</p>
+        <p>We follow the official scam warnings from the FTC, the FBI, the IRS, Social Security and the U.S. Department of Health and Human Services, and sum each one up in plain words. Ask about a scam and get an answer straight from those warnings.</p>
         <ul class="h-ticks">
           <li>{I["tick"]}New warnings summarized as they come out</li>
           <li>{I["tick"]}When the warnings don’t cover something, we say so instead of guessing</li>
@@ -643,7 +646,7 @@ ABOUT = f'''
     <p class="h-eyebrow">Our Promises</p>
     <h2 id="promise-h">What you can count on</h2>
     <ul class="a-promises">
-      <li>{I["tick"]}<div><h3>Official sources only</h3><p>Medicare answers come from the official Medicare guides, and Social Security answers from Social Security’s own publications. Tax answers come from IRS publications, veterans answers from the VA, and help program and housing answers from the agencies that run them. Scam news comes from the FTC, the FBI and the U.S. Department of Health and Human Services, and help after a scam follows the FTC and IdentityTheft.gov.</p></div></li>
+      <li>{I["tick"]}<div><h3>Official sources only</h3><p>Medicare answers come from the official Medicare guides, and Social Security answers from Social Security’s own publications. Tax answers come from IRS publications, veterans answers from the VA, and help program and housing answers from the agencies that run them. Scam news comes from the FTC, the FBI, the IRS, and the Inspectors General at Social Security and the U.S. Department of Health and Human Services, and help after a scam follows the FTC and IdentityTheft.gov.</p></div></li>
       <li>{I["tick"]}<div><h3>Plain words</h3><p>No jargon and no alarm bells. Just what we found and what we’d do next.</p></div></li>
       <li>{I["tick"]}<div><h3>Honest about what we don’t know</h3><p>We never call anything “safe.” When we can’t tell, or the official sources don’t cover something, we say so.</p></div></li>
       <li>{I["tick"]}<div><h3>You stay in charge</h3><p>We suggest next steps. You decide. Nothing is sent to anyone unless you press send.</p></div></li>
@@ -667,6 +670,9 @@ ABOUT = f'''
         <li><a href="https://consumer.ftc.gov/consumer-alerts" rel="noopener">Federal Trade Commission consumer alerts</a></li>
         <li><a href="https://www.ic3.gov/" rel="noopener">FBI Internet Crime Complaint Center</a></li>
         <li><a href="https://oig.hhs.gov/" rel="noopener">HHS Office of Inspector General</a></li>
+        <li><a href="https://oig.ssa.gov/scam-alerts/" rel="noopener">Social Security Office of the Inspector General</a> scam alerts</li>
+        <li><a href="https://www.irs.gov/help/tax-scams/recognize-tax-scams-and-fraud" rel="noopener">IRS tax scam warnings</a>, including the yearly “Dirty Dozen”</li>
+        <li><a href="https://www.uspis.gov/" rel="noopener">U.S. Postal Inspection Service</a> guides, for fake delivery texts and mail fraud</li>
         <li><a href="https://www.identitytheft.gov/" rel="noopener">IdentityTheft.gov</a>, for the official steps after your information is stolen</li>
         <li><a href="https://cloud.google.com/web-risk" rel="noopener">Google Web Risk</a>, to check links against known harmful sites without opening them</li>
       </ul>
@@ -876,7 +882,7 @@ FAQS = [
      "<p>Common warning signs are a rush to act, a threat that something bad will happen, a request to pay with gift cards, a wire transfer or cryptocurrency, and a request for a code, password or your Social Security or Medicare number. The FTC explains more in "
      + ext("https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams", "How to recognize and avoid phishing scams") + ". Our guide <a href=\"../guides/is-this-text-a-scam/\">Is this text a scam?</a> walks through it step by step.</p>"),
     ("How does ChatRetiree check a message?",
-     "<p>ChatRetiree looks for the warning signs scammers rely on, checks any links against Google’s list of known dangerous websites without opening them, and compares the message with the latest official scam warnings from the FTC, the FBI and the U.S. Department of Health and Human Services.</p>"
+     "<p>ChatRetiree looks for the warning signs scammers rely on, checks any links against Google’s list of known dangerous websites without opening them, and compares the message with the latest official scam warnings from the FTC, the FBI, the IRS, Social Security and the U.S. Department of Health and Human Services.</p>"
      "<p>In a few seconds you see what it found and what to do next. <a href=\"../examples/check/\">See samples of real checks</a>.</p>"),
     ("Will ChatRetiree tell me a message is safe?",
      "<p>No. ChatRetiree never calls a message “safe,” because no check can promise that.</p>"
@@ -1148,8 +1154,8 @@ page("examples/check", "Is This Text a Scam? Sample Message Checks", "See how Ch
      ex_page("check", "Check a message that feels off", "Paste a text or email, add a picture of your screen, or just tell us what happened. Here’s what ChatRetiree says back.", "Pick an example to try", CHECK_EX, "check"))
 page("examples/medicare", "Medicare Questions Answered in Plain Words", "Sample Medicare questions, like whether Medicare pays for hearing aids or dental care, with ChatRetiree’s answers from the official Medicare guides.",
      ex_page("medicare", "Medicare questions", "Ask in your own words. Answers come only from official Medicare guides, explained in plain language.", "Pick a question to try", MEDICARE_EX, "medicare"))
-page("examples/scams", "Scams Going Around Right Now", "Sample questions about common scams, like gift card and bail scams, answered from official FTC, FBI and HHS warnings.",
-     ex_page("scams", "Scams going around", "We keep up with official scam warnings from the FTC, the FBI and the U.S. Department of Health and Human Services, and put them in plain words. You can also ask about a scam.", "Pick a question to try", SCAM_EX, "scams"))
+page("examples/scams", "Scams Going Around Right Now", "Sample questions about common scams, like gift card and bail scams, answered from official FTC, FBI, IRS, Social Security and HHS warnings.",
+     ex_page("scams", "Scams going around", "We keep up with official scam warnings from the FTC, the FBI, the IRS, Social Security and the U.S. Department of Health and Human Services, and put them in plain words. You can also ask about a scam.", "Pick a question to try", SCAM_EX, "scams"))
 page("examples/trusted", "Ask Someone You Trust Before You Act", "See how ChatRetiree helps you send what you found to a family member or friend, so you can decide together.",
      ex_page("trusted", "Ask someone you trust", "Add a family member or friend in the app. After any check, one tap opens your own text or email app with a note to them, so you can decide together.", "Try it", TRUSTED_EX, "trusted"))
 page("", "ChatRetiree: Check a Scam Text, Get Medicare and Social Security Answers",
@@ -1191,7 +1197,7 @@ faq_lines = "".join(f"- {q} {_plain(a.split('</p>')[0])}\n" for _, items in FAQS
 
 Key facts:
 - ChatRetiree is an independent service run by ChatRetiree LLC. It is not part of or approved by Medicare, Social Security, the VA, the IRS or any other government agency. It shares general information, not legal, medical, tax or financial advice.
-- Scam check: looks for common scam warning signs, checks links against Google Web Risk without opening them, and compares messages with official FTC, FBI and HHS scam warnings. It never calls a message "safe"; when it can't tell, it says so.
+- Scam check: looks for common scam warning signs, checks links against Google Web Risk without opening them, and compares messages with official FTC, FBI, IRS, Social Security Inspector General and HHS scam warnings. It never calls a message "safe"; when it can't tell, it says so.
 - Benefits answers come only from official government guides (Medicare & You and Medicare.gov guides, Social Security publications, IRS publications, VA.gov, and official pages for SNAP, LIHEAP heating help, Lifeline and housing). Each answer cites its source. Personal plan questions go to free official help such as 1-800-MEDICARE, SHIP counselors, Social Security or the VA.
 - Privacy: submitted messages, pictures and links are not kept; private numbers are hidden on the phone before anything is sent; information is never sold or shared for marketing.
 - Works in English and Spanish.
