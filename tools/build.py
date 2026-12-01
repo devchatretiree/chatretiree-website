@@ -445,6 +445,8 @@ HOME = f'''
       <li><a href="https://oig.ssa.gov/scam-alerts/" rel="noopener">Social Security Office of the Inspector General</a></li>
       <li><a href="https://www.irs.gov/help/tax-scams/recognize-tax-scams-and-fraud" rel="noopener">IRS tax scam warnings</a></li>
       <li><a href="https://www.uspis.gov/" rel="noopener">U.S. Postal Inspection Service</a></li>
+      <li><a href="https://www.consumerfinance.gov/consumer-tools/fraud/" rel="noopener">Consumer Financial Protection Bureau</a></li>
+      <li><a href="https://www.fdic.gov/consumer-resource-center" rel="noopener">FDIC consumer resources</a></li>
       <li><a href="https://cloud.google.com/web-risk" rel="noopener">Google Web Risk</a></li>
     </ul>
   </div>
@@ -646,7 +648,7 @@ ABOUT = f'''
     <p class="h-eyebrow">Our Promises</p>
     <h2 id="promise-h">What you can count on</h2>
     <ul class="a-promises">
-      <li>{I["tick"]}<div><h3>Official sources only</h3><p>Medicare answers come from the official Medicare guides, and Social Security answers from Social Security’s own publications. Tax answers come from IRS publications, veterans answers from the VA, and help program and housing answers from the agencies that run them. Scam news comes from the FTC, the FBI, the IRS, and the Inspectors General at Social Security and the U.S. Department of Health and Human Services, and help after a scam follows the FTC and IdentityTheft.gov.</p></div></li>
+      <li>{I["tick"]}<div><h3>Official sources only</h3><p>Medicare answers come from the official Medicare guides, and Social Security answers from Social Security’s own publications. Tax answers come from IRS publications, veterans answers from the VA, and help program and housing answers from the agencies that run them. Scam news comes from the FTC, the FBI, the IRS, and the Inspectors General at Social Security and the U.S. Department of Health and Human Services, bank and money scam answers come from the Consumer Financial Protection Bureau and the FDIC, and help after a scam follows the FTC and IdentityTheft.gov.</p></div></li>
       <li>{I["tick"]}<div><h3>Plain words</h3><p>No jargon and no alarm bells. Just what we found and what we’d do next.</p></div></li>
       <li>{I["tick"]}<div><h3>Honest about what we don’t know</h3><p>We never call anything “safe.” When we can’t tell, or the official sources don’t cover something, we say so.</p></div></li>
       <li>{I["tick"]}<div><h3>You stay in charge</h3><p>We suggest next steps. You decide. Nothing is sent to anyone unless you press send.</p></div></li>
@@ -673,6 +675,7 @@ ABOUT = f'''
         <li><a href="https://oig.ssa.gov/scam-alerts/" rel="noopener">Social Security Office of the Inspector General</a> scam alerts</li>
         <li><a href="https://www.irs.gov/help/tax-scams/recognize-tax-scams-and-fraud" rel="noopener">IRS tax scam warnings</a>, including the yearly “Dirty Dozen”</li>
         <li><a href="https://www.uspis.gov/" rel="noopener">U.S. Postal Inspection Service</a> guides, for fake delivery texts and mail fraud</li>
+        <li><a href="https://www.consumerfinance.gov/consumer-tools/fraud/" rel="noopener">Consumer Financial Protection Bureau</a> and <a href="https://www.fdic.gov/consumer-resource-center" rel="noopener">FDIC</a> consumer pages, for bank and money scams like fake bank texts, gift card scams and money missing from an account</li>
         <li><a href="https://www.identitytheft.gov/" rel="noopener">IdentityTheft.gov</a>, for the official steps after your information is stolen</li>
         <li><a href="https://cloud.google.com/web-risk" rel="noopener">Google Web Risk</a>, to check links against known harmful sites without opening them</li>
       </ul>
@@ -900,7 +903,7 @@ FAQS = [
   ("Medicare, Social Security and Benefits", [
     ("Where do ChatRetiree’s Medicare and Social Security answers come from?",
      "<p>Only from official government guides: Medicare answers come from the official Medicare &amp; You handbook and Medicare.gov guides, and Social Security answers come from Social Security’s own publications.</p>"
-     "<p>Every point is checked against the guide it came from, and each answer shows its source. Tax answers come from IRS publications and veterans answers from the VA. <a href=\"../about/#src-h\">See all our sources</a>.</p>"),
+     "<p>Every point is checked against the guide it came from, and each answer shows its source. Tax answers come from IRS publications, veterans answers from the VA, and bank and money scam answers from the Consumer Financial Protection Bureau and the FDIC. <a href=\"../about/#src-h\">See all our sources</a>.</p>"),
     ("Can ChatRetiree answer questions about my own Medicare plan or benefits?",
      "<p>For questions about your own plan or benefits, ChatRetiree points you to the free official help that can look at your situation.</p>"
      "<p>That means 1‑800‑MEDICARE or your local SHIP counselor for Medicare, Social Security for your retirement benefits, and the VA for veterans benefits. ChatRetiree explains the general rules in plain words so you know what to ask.</p>"),
@@ -1198,7 +1201,7 @@ faq_lines = "".join(f"- {q} {_plain(a.split('</p>')[0])}\n" for _, items in FAQS
 Key facts:
 - ChatRetiree is an independent service run by ChatRetiree LLC. It is not part of or approved by Medicare, Social Security, the VA, the IRS or any other government agency. It shares general information, not legal, medical, tax or financial advice.
 - Scam check: looks for common scam warning signs, checks links against Google Web Risk without opening them, and compares messages with official FTC, FBI, IRS, Social Security Inspector General and HHS scam warnings. It never calls a message "safe"; when it can't tell, it says so.
-- Benefits answers come only from official government guides (Medicare & You and Medicare.gov guides, Social Security publications, IRS publications, VA.gov, and official pages for SNAP, LIHEAP heating help, Lifeline and housing). Each answer cites its source. Personal plan questions go to free official help such as 1-800-MEDICARE, SHIP counselors, Social Security or the VA.
+- Benefits answers come only from official government guides (Medicare & You and Medicare.gov guides, Social Security publications, IRS publications, VA.gov, and official pages for SNAP, LIHEAP heating help, Lifeline and housing). Bank and money scam answers come from Consumer Financial Protection Bureau and FDIC consumer pages. Each answer cites its source. Personal plan questions go to free official help such as 1-800-MEDICARE, SHIP counselors, Social Security or the VA.
 - Privacy: submitted messages, pictures and links are not kept; private numbers are hidden on the phone before anything is sent; information is never sold or shared for marketing.
 - Works in English and Spanish.
 - Contact: support@chatretiree.com
