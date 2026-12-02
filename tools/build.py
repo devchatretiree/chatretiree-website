@@ -525,21 +525,6 @@ HOME = f'''
 
     <article class="h-row">
       <div class="h-row-copy">
-        <span class="icon gl">{G["alerts"]}</span>
-        <h3>Know what’s going around</h3>
-        <p>We follow the official scam warnings from the FTC, the FBI, the IRS, Social Security and the U.S. Department of Health and Human Services, and sum each one up in plain words. Ask about a scam and get an answer straight from those warnings.</p>
-        <ul class="h-ticks">
-          <li>{I["tick"]}New warnings summarized as they come out</li>
-          <li>{I["tick"]}When the warnings don’t cover something, we say so instead of guessing</li>
-          <li>{I["tick"]}We never suggest paying a scammer anything</li>
-        </ul>
-        <a class="h-link" href="examples/scams/">See sample questions{I["arrow"]}</a>
-      </div>
-      <div class="h-row-art t-clay-bg"><figure class="h-ph"><div class="h-ph-screen"><img src="assets/app/scam-giftcards.webp?v={VERSION}" width="390" height="844" alt="Question: Why do scammers ask for gift cards? The app replies like a text conversation: Please don’t send them any money or gift cards, and don’t offer a smaller amount. If you already sent money or gift cards, call your bank or the gift card company right away. A box at the bottom lets you ask another question."></div></figure></div>
-    </article>
-
-    <article class="h-row h-row-flip">
-      <div class="h-row-copy">
         <span class="icon gl">{G["help"]}</span>
         <h3>Help after a scam</h3>
         <p>It happens to careful, smart people every day, and it’s not your fault. Just tap Scam check and say what happened, like sending money or sharing your Social Security number, and we’ll work out the next steps together, one at a time.</p>
@@ -551,6 +536,21 @@ HOME = f'''
         </ul>
       </div>
       <div class="h-row-art t-blue-bg"><figure class="h-ph"><div class="h-ph-screen"><img src="assets/app/help.webp?v={VERSION}" width="390" height="844" alt="Scam check. Someone writes: A man called saying he was from Medicare and told me to buy gift cards to keep my coverage. I bought $500 of them and read him the numbers. The app replies: I’m sorry that happened. It happens to careful, smart people every day, and it’s not your fault. Tell me what happened, and we’ll work out the next steps together. Below are choices like I paid or sent money and I gave my Social Security number."></div></figure></div>
+    </article>
+
+    <article class="h-row h-row-flip">
+      <div class="h-row-copy">
+        <span class="icon gl">{G["alerts"]}</span>
+        <h3>Know what’s going around</h3>
+        <p>We follow the official scam warnings from the FTC, the FBI, the IRS, Social Security and the U.S. Department of Health and Human Services, and sum each one up in plain words. Ask about a scam and get an answer straight from those warnings.</p>
+        <ul class="h-ticks">
+          <li>{I["tick"]}New warnings summarized as they come out</li>
+          <li>{I["tick"]}When the warnings don’t cover something, we say so instead of guessing</li>
+          <li>{I["tick"]}We never suggest paying a scammer anything</li>
+        </ul>
+        <a class="h-link" href="examples/scams/">See sample questions{I["arrow"]}</a>
+      </div>
+      <div class="h-row-art t-clay-bg"><figure class="h-ph"><div class="h-ph-screen"><img src="assets/app/scam-giftcards.webp?v={VERSION}" width="390" height="844" alt="Question: Why do scammers ask for gift cards? The app replies like a text conversation: Please don’t send them any money or gift cards, and don’t offer a smaller amount. If you already sent money or gift cards, call your bank or the gift card company right away. A box at the bottom lets you ask another question."></div></figure></div>
     </article>
 
     <article class="h-row">
@@ -648,8 +648,8 @@ ABOUT = f'''
     <p class="h-eyebrow">Our Promises</p>
     <h2 id="promise-h">What you can count on</h2>
     <ul class="a-promises">
-      <li>{I["tick"]}<div><h3>Official sources only</h3><p>Medicare answers come from the official Medicare guides, and Social Security answers from Social Security’s own publications. Tax answers come from IRS publications, veterans answers from the VA, and help program and housing answers from the agencies that run them. Scam news comes from the FTC, the FBI, the IRS, and the Inspectors General at Social Security and the U.S. Department of Health and Human Services, bank and money scam answers come from the Consumer Financial Protection Bureau and the FDIC, and help after a scam follows the FTC and IdentityTheft.gov.</p></div></li>
-      <li>{I["tick"]}<div><h3>Plain words</h3><p>No jargon and no alarm bells. Just what we found and what we’d do next.</p></div></li>
+      <li>{I["tick"]}<div><h3>Official sources only</h3><p>Every answer comes from the agency in charge, like Medicare, Social Security, the IRS or the VA, and scam news comes from the FTC and the FBI. The full list is just below.</p></div></li>
+      <li>{I["tick"]}<div><h3>Plain words</h3><p>No jargon and no alarm bells. We explain what we found the way a friend would, tell you what we’d do next, and show where every answer came from so you can look for yourself.</p></div></li>
       <li>{I["tick"]}<div><h3>Honest about what we don’t know</h3><p>We never call anything “safe.” When we can’t tell, or the official sources don’t cover something, we say so.</p></div></li>
       <li>{I["tick"]}<div><h3>You stay in charge</h3><p>We suggest next steps. You decide. Nothing is sent to anyone unless you press send.</p></div></li>
       <li>{I["tick"]}<div><h3>Your information stays yours</h3><p>We don’t keep what you check, we hide private details before anything leaves your phone, and we never sell your data.</p></div></li>
