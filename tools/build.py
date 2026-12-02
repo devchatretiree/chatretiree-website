@@ -5,7 +5,7 @@ import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "53"
+VERSION = "54"
 
 def ico(body, fill=False):
     if fill:
@@ -310,7 +310,7 @@ CHECK_EX = [
     "package-input", "Scam check with a pasted text in the message bar: PARCEL NOTICE: Your package is on hold due to an unpaid $1.99 redelivery fee. Pay now to avoid return to sender, with a link.", after=CHECK_NOTE),
   phone_ex("bank", "A picture of a bank text", "Someone taps + and adds a screenshot. The app reads the words right on the phone, and only the words are checked.",
     "bank", "In Scam check, the app answers: This has the signs of a scam. We’d stop here. Don’t reply, click or pay. If you’re unsure, check with them on a number you already have. Why I think so: It asks you to move money to a so-called safe account. Real banks never ask you to do this. It tells you to keep it secret. It warns that something bad will happen to your account. What I’d do: Don’t reply or move any money. Call your bank using the number on the back of your card or on your statement.",
-    "bank-input", "The app’s message bar holding the words it read from a screenshot of a text from First Harbor Bank, ready to send.", after=CHECK_NOTE),
+    "bank-input", "The app’s message bar holding the words it read from a screenshot of a text from a made-up “Example Bank,” ready to send.", after=CHECK_NOTE),
   phone_ex("call", "A worrying phone call", "Someone types or says what happened on a call.",
     "call", "In Scam check, the app answers: This has the signs of a scam. We’d stop here. Don’t reply, click or pay. If you’re unsure, check with them on a number you already have. Why I think so: It asks for payment with gift cards. Only scammers ask to be paid this way. It tells you to keep it secret. It describes a family emergency that needs money fast. What I’d do: Don’t send money. Hang up and call your family member, or another relative, on a number you already have.",
     "call-input", "Scam check with a description in the message bar: a young man called saying he was my grandson, in jail, needing $3,000 bail paid in gift cards.", after=CHECK_NOTE),
