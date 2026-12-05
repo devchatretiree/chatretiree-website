@@ -153,7 +153,7 @@ def page(path, title, description, body, current="", schema=None):
 <meta property="og:image" content="{SITE}assets/social-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The ChatRetiree porch light logo with the words: Always home. Always here to help.">
+<meta property="og:image:alt" content="The ChatRetiree logo with the words: Always home. Always here to help.">
 <meta name="twitter:card" content="summary_large_image">
 {json_ld}
 <link rel="icon" href="{up}assets/favicon.png?v={VERSION}" type="image/png">
