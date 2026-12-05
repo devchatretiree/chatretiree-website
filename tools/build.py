@@ -637,7 +637,6 @@ ABOUT = f'''
       <p>People who have spent a lifetime working, raising families and running households know how to figure things out. What’s changed is the amount of noise. Fake texts, look-alike emails, robocalls and fine print arrive every day, and they get more convincing every year.</p>
       <p>Meanwhile, the good answers are out there, spread across long guides and official websites that take time to find and read. One “Is this real?” moment can turn into an afternoon of wondering and worrying.</p>
       <p>We built ChatRetiree to make the trustworthy information easy to reach and quick to check, so you can get on with your day.</p>
-      <p>Our logo is a warm light in a window: someone’s home, day or night. Always home, and always here to help when something doesn’t feel right.</p>
     </div>
   </div>
 </section>
