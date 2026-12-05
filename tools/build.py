@@ -5,7 +5,7 @@ import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "53"
+VERSION = "54"
 
 def ico(body, fill=False):
     if fill:
@@ -282,7 +282,7 @@ EX_LINKS = [
 WHATS_NEXT = "What we’d do next"
 WHY = "Why we think so"
 
-APP_H = {'ask': 844, 'bank': 1597, 'bank-input': 844, 'call': 1438, 'call-input': 844, 'doctor': 1145, 'doctor-input': 844, 'help': 844, 'home': 844, 'home-night': 844, 'medicare-dental': 844, 'medicare-hearing': 844, 'medicare-signup': 844, 'package': 1371, 'package-input': 844, 'protect': 844, 'scam-bail': 844, 'scam-giftcards': 844, 'scam-haggle': 844, 'ss': 844, 'trusted': 844}
+APP_H = {'ask': 844, 'bank': 1718, 'bank-input': 844, 'call': 1559, 'call-input': 844, 'doctor': 1236, 'doctor-input': 844, 'help': 844, 'home': 844, 'home-night': 844, 'medicare-dental': 844, 'medicare-hearing': 844, 'medicare-signup': 844, 'package': 1492, 'package-input': 844, 'protect': 844, 'scam-bail': 844, 'scam-giftcards': 844, 'scam-haggle': 844, 'ss': 844, 'trusted': 844}
 
 def device(img, alt, cls=""):
     return (f'<figure class="device {cls}"><div class="device-screen" tabindex="0" role="group" aria-label="App screen. Scroll to see more.">'
@@ -315,7 +315,7 @@ CHECK_EX = [
     "call", "In Scam check, the app answers: This has the signs of a scam. We’d stop here. Don’t reply, click or pay. If you’re unsure, check with them on a number you already have. Why I think so: It asks for payment with gift cards. Only scammers ask to be paid this way. It tells you to keep it secret. It describes a family emergency that needs money fast. What I’d do: Don’t send money. Hang up and call your family member, or another relative, on a number you already have.",
     "call-input", "Scam check with a description in the message bar: a young man called saying he was my grandson, in jail, needing $3,000 bail paid in gift cards.", after=CHECK_NOTE),
   phone_ex("doctor", "A message from a doctor’s office", "Not everything is a scam. When we can’t tell, we say so.",
-    "doctor", "In Scam check, the app answers: Check with them before you do anything. We can’t tell either way. Contact them yourself, using a number you already trust. What I’d do: Before you respond, contact them yourself using a phone number or website you already have, not one from the message.",
+    "doctor", "In Scam check, the app answers: I’m not sure about this one. It could be real, or it could be a scam. I can’t tell from the message alone, so it’s worth one quick check first. Why I think so: It asks you to respond, but doesn’t say anything we can check. Scammers sometimes start this way too. What I’d do: Before you respond, contact them yourself using a phone number or website you already have, not one from the message.",
     "doctor-input", "Scam check with a pasted text in the message bar: Hi, this is Dr. Patel’s office calling about your recent test results. Please call us back.", after=CHECK_NOTE),
 ]
 
@@ -499,7 +499,7 @@ HOME = f'''
         <ul class="h-ticks">
           <li>{I["tick"]}Looks for the warning signs scammers rely on</li>
           <li>{I["tick"]}Checks links against Google’s list of known dangerous websites, without opening them</li>
-          <li>{I["tick"]}Compares it with the latest scam alerts from the FTC, FBI, IRS, Social Security and HHS</li>
+          <li>{I["tick"]}Shows you when it looks like a scam the FTC, FBI, IRS, Social Security or HHS has warned about</li>
           <li>{I["tick"]}Never calls anything “safe.” When we can’t tell, we say so</li>
         </ul>
         <a class="h-link" href="examples/check/">See four real samples{I["arrow"]}</a>
@@ -577,7 +577,7 @@ HOME = f'''
       <h2 id="trust-h">Your information stays yours</h2>
     </div>
     <div class="h-trust-grid">
-      <div><span class="h-trust-ic">{I["tick"]}</span><h3>We don’t keep what you check</h3><p>Your messages, pictures, links and questions are looked at, answered, and let go.</p></div>
+      <div><span class="h-trust-ic">{I["tick"]}</span><h3>We don’t keep what you check</h3><p>Your messages, pictures, links and questions are looked at, answered, and let go. We keep only the date and the result, so daily limits work.</p></div>
       <div><span class="h-trust-ic">{I["tick"]}</span><h3>Private details hidden first</h3><p>Before anything leaves your phone, we hide Social Security, Medicare and card numbers, passwords and codes.</p></div>
       <div><span class="h-trust-ic">{I["tick"]}</span><h3>Your information is never for sale</h3><p>What you share with ChatRetiree is yours. We never sell it or pass it along to anyone who wants to market to you.</p></div>
     </div>
@@ -638,7 +638,7 @@ ABOUT = f'''
       <p>People who have spent a lifetime working, raising families and running households know how to figure things out. What’s changed is the amount of noise. Fake texts, look-alike emails, robocalls and fine print arrive every day, and they get more convincing every year.</p>
       <p>Meanwhile, the good answers are out there, spread across long guides and official websites that take time to find and read. One “Is this real?” moment can turn into an afternoon of wondering and worrying.</p>
       <p>We built ChatRetiree to make the trustworthy information easy to reach and quick to check, so you can get on with your day.</p>
-      <p>Our logo is a porch light: someone’s home, and they’ve left the light on for you. Day or night, it’s there when something doesn’t feel right.</p>
+      <p>Our logo is a warm light in a window: someone’s home, day or night. Always home, and always here to help when something doesn’t feel right.</p>
     </div>
   </div>
 </section>
@@ -792,12 +792,12 @@ def privacy_body():
     secs.append('<section class="pv-sec" id="this-website" aria-labelledby="this-website-h"><h3 id="this-website-h">About this website</h3><p>This policy is for the ChatRetiree app. This website, chatretiree.com, uses no cookies. We count visits anonymously with Cloudflare Web Analytics, which uses no cookies and ties nothing to a person. The site is hosted by GitHub Pages, which keeps short technical logs, such as your internet (IP) address, to keep the site running and secure.</p><p>If you write to us with a form on this website, what you type (your name, your organization if you add it, your email address and your message) is sent to our team by email. It isn’t stored in our database. It stays in our team’s email inbox, and we use it only to answer you. Supabase passes it on and Resend delivers the email. So nobody can misuse the forms, we keep the time you sent it and a scrambled code made from your internet (IP) address for 2 days. The code can’t be turned back into your address, and it changes every day.</p></section>')
     toc.append('<li><a href="#this-website">About this website</a></li>')
     glance = [
-      ("tick", "We don’t keep what you check", "Your messages, pictures, links and questions are looked at, answered, and let go."),
+      ("tick", "We don’t keep what you check", "Your messages, pictures, links and questions are looked at, answered, and let go. We keep only the date and the result, so daily limits work."),
       ("eyeoff", "Private details hidden first", "Before anything leaves your phone, we hide Social Security, Medicare and card numbers, passwords and codes."),
       ("noad", "Never sold", "We never sell your information or use it for advertising."),
       ("link", "We never open your links", "Links are looked up on Google’s list of known dangerous websites. We never open them."),
       ("trusted", "Your trusted people stay with you", "Their names, mobile numbers and email addresses stay on your phone and are never sent to us."),
-      ("trash", "Leave any time", "You can delete your account in Settings whenever you like."),
+      ("trash", "Leave any time", "You can delete your account on the Me page whenever you like."),
     ]
     cards = "".join(f'<div class="pv-card"><span class="pv-ic">{I[ic]}</span><h3>{t}</h3><p>{d}</p></div>' for ic, t, d in glance)
     return f'''
@@ -885,7 +885,7 @@ FAQS = [
      "<p>Common warning signs are a rush to act, a threat that something bad will happen, a request to pay with gift cards, a wire transfer or cryptocurrency, and a request for a code, password or your Social Security or Medicare number. The FTC explains more in "
      + ext("https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams", "How to recognize and avoid phishing scams") + ". Our guide <a href=\"../guides/is-this-text-a-scam/\">Is this text a scam?</a> walks through it step by step.</p>"),
     ("How does ChatRetiree check a message?",
-     "<p>ChatRetiree looks for the warning signs scammers rely on, checks any links against Google’s list of known dangerous websites without opening them, and compares the message with the latest official scam warnings from the FTC, the FBI, the IRS, Social Security and the U.S. Department of Health and Human Services.</p>"
+     "<p>ChatRetiree looks for the warning signs scammers rely on, checks any links against Google’s list of known dangerous websites without opening them, and looks at what the message asks you to do. If the message looks like a scam the FTC, the FBI, the IRS, Social Security or the U.S. Department of Health and Human Services has warned about, it shows you that official warning too.</p>"
      "<p>In a few seconds you see what it found and what to do next. <a href=\"../examples/check/\">See samples of real checks</a>.</p>"),
     ("Will ChatRetiree tell me a message is safe?",
      "<p>No. ChatRetiree never calls a message “safe,” because no check can promise that.</p>"
@@ -911,7 +911,7 @@ FAQS = [
   ("Privacy", [
     ("Does ChatRetiree keep the messages I check?",
      "<p>No. Your messages, pictures, links and questions are looked at, answered and let go.</p>"
-     "<p>Before anything leaves your phone, ChatRetiree hides Social Security, Medicare and card numbers, passwords and codes. Past checks stay on your phone only.</p>"),
+     "<p>Before anything leaves your phone, ChatRetiree hides Social Security, Medicare and card numbers, passwords and codes. Your conversations stay on your phone only.</p>"),
     ("Does ChatRetiree sell my information?",
      "<p>No. We never sell your information, and we never share it with anyone for marketing.</p>"
      "<p><a href=\"../privacy/\">Read our privacy policy</a> for the full details, in plain words.</p>"),
@@ -993,7 +993,7 @@ GUIDES = [
      ("How do I report a scam text?",
       f"<p>You can report it to the Federal Trade Commission at {REPORT}. Reports help the FTC spot scams and warn others. Then delete the text.</p>"),
      ("How can ChatRetiree help?",
-      "<p>In the ChatRetiree app, you paste the text, add a picture of your screen, or just say what it says. ChatRetiree looks for these warning signs, checks any links against Google’s list of known dangerous websites without opening them, and compares the message with the latest official scam warnings. It never calls a message “safe.” When it can’t tell, it says so. "
+      "<p>In the ChatRetiree app, you paste the text, add a picture of your screen, or just say what it says. ChatRetiree looks for these warning signs, checks any links against Google’s list of known dangerous websites without opening them, and shows any official scam warning the message looks like. It never calls a message “safe.” When it can’t tell, it says so. "
       "<a href=\"../../examples/check/\">See samples of real checks</a>.</p>"),
    ],
    "sources": [("https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams", "FTC: How to recognize and avoid phishing scams"),
@@ -1062,7 +1062,7 @@ GUIDES = [
       f"<li>Report the call at {REPORT}.</li></ul>"
       "<p>If you already paid or shared your number, see <a href=\"../what-to-do-after-a-scam/\">what to do if you’ve been scammed</a>.</p>"),
      ("How can ChatRetiree help?",
-      "<p>Tell ChatRetiree what the caller said, and it compares it with the official scam warnings and tells you what to do next. You can also ask it how Social Security or Medicare really works, with answers only from their own official guides.</p>"),
+      "<p>Tell ChatRetiree what the caller said, and it tells you plainly what it found and what to do next. You can also ask it how Social Security or Medicare really works, with answers only from their own official guides.</p>"),
    ],
    "sources": [("https://www.ssa.gov/scam/", "Social Security: Protect yourself from scams"),
                ("https://www.ssa.gov/agency/contact/", "Social Security: Contact Social Security"),
@@ -1200,7 +1200,7 @@ faq_lines = "".join(f"- {q} {_plain(a.split('</p>')[0])}\n" for _, items in FAQS
 
 Key facts:
 - ChatRetiree is an independent service run by ChatRetiree LLC. It is not part of or approved by Medicare, Social Security, the VA, the IRS or any other government agency. It shares general information, not legal, medical, tax or financial advice. Answers are made with help from AI, which can make mistakes; users should confirm important details with the official source.
-- Scam check: looks for common scam warning signs, checks links against Google Web Risk without opening them, and compares messages with official FTC, FBI, IRS, Social Security Inspector General and HHS scam warnings. It never calls a message "safe"; when it can't tell, it says so.
+- Scam check: looks for common scam warning signs, checks links against Google Web Risk without opening them, and shows any official FTC, FBI, IRS, Social Security Inspector General or HHS scam warning a message looks like. It never calls a message "safe"; when it can't tell, it says so.
 - Benefits answers come only from official government guides (Medicare & You and Medicare.gov guides, Social Security publications, IRS publications, VA.gov, and official pages for SNAP, LIHEAP heating help, Lifeline and housing). Bank and money scam answers come from Consumer Financial Protection Bureau and FDIC consumer pages. Each answer cites its source. Personal plan questions go to free official help such as 1-800-MEDICARE, SHIP counselors, Social Security or the VA.
 - Privacy: submitted messages, pictures and links are not kept; private numbers are hidden on the phone before anything is sent; information is never sold or shared for marketing.
 - Works in English and Spanish.
