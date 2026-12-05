@@ -5,7 +5,7 @@ import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "55"
+VERSION = "56"
 
 def ico(body, fill=False):
     if fill:
@@ -171,6 +171,7 @@ def page(path, title, description, body, current="", schema=None):
 <header class="top"><div class="wrap">
   <a class="brand" href="{up or './'}" aria-label="ChatRetiree home">{LOGO}<span><b>Chat</b>Retiree</span></a>
   <nav class="nav" aria-label="Main">
+    <a class="nav-home" href="{up or './'}"{' aria-current="page"' if path=="" else ""}>Home</a>
     {nav("about/", "About", "about", "hide-sm")}
     {nav("privacy/", "Privacy", "privacy", "hide-sm")}
     {nav("contact/", "Contact", "contact", "hide-sm")}
@@ -187,6 +188,7 @@ def page(path, title, description, body, current="", schema=None):
     <p class="tag">Always home. Always here to help.</p>
   </div>
   <nav aria-label="Footer">
+    <a href="{up or './'}">Home</a>
     {nav("about/", "About us", "about")}
     {nav("privacy/", "Privacy policy", "privacy")}
     {nav("terms/", "Terms of Use", "terms")}
