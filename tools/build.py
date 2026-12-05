@@ -195,7 +195,7 @@ def page(path, title, description, body, current="", schema=None):
     <a href="{up}#partner">Partner with us</a>
     {nav("contact/", "Contact us", "contact")}
   </nav>
-  <small>ChatRetiree is an independent service, not part of or approved by Medicare, Social Security, the VA, the IRS or any other government agency. What we share is general information, not legal, medical, tax or financial advice.</small>
+  <small>ChatRetiree is an independent service, not part of or approved by Medicare, Social Security, the VA, the IRS or any other government agency. Our answers are made with help from AI and can be wrong. What we share is general information, not legal, medical, tax or financial advice.</small>
   <small>© 2026 ChatRetiree LLC. This website uses no cookies. Visits are counted anonymously.</small>
 </div></footer>
 <!-- Cloudflare Web Analytics: anonymous visit counts, no cookies, nothing tied to a person -->
@@ -871,7 +871,7 @@ FAQS = [
      "<p>It works like a knowledgeable friend: you ask in your own words, it looks at things with you, and you decide what to do. It also covers retirement taxes, veterans benefits, help programs like SNAP, heating help and Lifeline, and what to do if a scam already happened.</p>"),
     ("Is ChatRetiree part of Medicare, Social Security or the government?",
      "<p>No. ChatRetiree is an independent service, not part of or approved by Medicare, Social Security, the VA, the IRS or any other government agency.</p>"
-     "<p>Its answers are drawn from those agencies’ own public guides, and each answer shows where it came from. What we share is general information, not legal, medical, tax or financial advice.</p>"),
+     "<p>Its answers are drawn from those agencies’ own public guides, and each answer shows where it came from. We work hard to be accurate, but answers are made with help from AI and can be wrong, so check anything important with the agency. What we share is general information, not legal, medical, tax or financial advice.</p>"),
     ("When can I get the ChatRetiree app?",
      "<p>ChatRetiree is coming soon to iPhone and Android. We’re trying it with a small group of people first, so it isn’t in the app stores yet.</p>"
      "<p>If you’d like to hear when it’s ready, <a href=\"../app/\">let us know on the Get the app page</a>.</p>"),
@@ -1199,7 +1199,7 @@ faq_lines = "".join(f"- {q} {_plain(a.split('</p>')[0])}\n" for _, items in FAQS
 > {ORG["description"]} Slogan: "Always home. Always here to help." Coming soon to iPhone and Android; not yet in the app stores.
 
 Key facts:
-- ChatRetiree is an independent service run by ChatRetiree LLC. It is not part of or approved by Medicare, Social Security, the VA, the IRS or any other government agency. It shares general information, not legal, medical, tax or financial advice.
+- ChatRetiree is an independent service run by ChatRetiree LLC. It is not part of or approved by Medicare, Social Security, the VA, the IRS or any other government agency. It shares general information, not legal, medical, tax or financial advice. Answers are made with help from AI, which can make mistakes; users should confirm important details with the official source.
 - Scam check: looks for common scam warning signs, checks links against Google Web Risk without opening them, and compares messages with official FTC, FBI, IRS, Social Security Inspector General and HHS scam warnings. It never calls a message "safe"; when it can't tell, it says so.
 - Benefits answers come only from official government guides (Medicare & You and Medicare.gov guides, Social Security publications, IRS publications, VA.gov, and official pages for SNAP, LIHEAP heating help, Lifeline and housing). Bank and money scam answers come from Consumer Financial Protection Bureau and FDIC consumer pages. Each answer cites its source. Personal plan questions go to free official help such as 1-800-MEDICARE, SHIP counselors, Social Security or the VA.
 - Privacy: submitted messages, pictures and links are not kept; private numbers are hidden on the phone before anything is sent; information is never sold or shared for marketing.
