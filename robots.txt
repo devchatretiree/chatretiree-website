@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://devchatretiree.github.io/chatretiree-website/sitemap.xml
+Sitemap: https://chatretiree.com/sitemap.xml
