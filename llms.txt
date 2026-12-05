@@ -4,7 +4,7 @@
 
 Key facts:
 - ChatRetiree is an independent service run by ChatRetiree LLC. It is not part of or approved by Medicare, Social Security, the VA, the IRS or any other government agency. It shares general information, not legal, medical, tax or financial advice.
-- Scam check: looks for common scam warning signs, checks links against Google Web Risk without opening them, and compares messages with official FTC, FBI, IRS, Social Security Inspector General and HHS scam warnings. It never calls a message "safe"; when it can't tell, it says so.
+- Scam check: looks for common scam warning signs, checks links against Google Web Risk without opening them, and shows any official FTC, FBI, IRS, Social Security Inspector General or HHS scam warning a message looks like. It never calls a message "safe"; when it can't tell, it says so.
 - Benefits answers come only from official government guides (Medicare & You and Medicare.gov guides, Social Security publications, IRS publications, VA.gov, and official pages for SNAP, LIHEAP heating help, Lifeline and housing). Bank and money scam answers come from Consumer Financial Protection Bureau and FDIC consumer pages. Each answer cites its source. Personal plan questions go to free official help such as 1-800-MEDICARE, SHIP counselors, Social Security or the VA.
 - Privacy: submitted messages, pictures and links are not kept; private numbers are hidden on the phone before anything is sent; information is never sold or shared for marketing.
 - Works in English and Spanish.
@@ -34,7 +34,7 @@ Key facts:
 - When can I get the ChatRetiree app? ChatRetiree is coming soon to iPhone and Android. We’re trying it with a small group of people first, so it isn’t in the app stores yet.
 - Is ChatRetiree easy to use? Yes. There’s one box: type a question, paste a message that seems off, add a picture of your screen, or just say it out loud.
 - How can I tell if a text message is a scam? The surest way is to contact the company or agency yourself, using a phone number or website you already know is real, not the one in the message.
-- How does ChatRetiree check a message? ChatRetiree looks for the warning signs scammers rely on, checks any links against Google’s list of known dangerous websites without opening them, and compares the message with the latest official scam warnings from the FTC, the FBI, the IRS, Social Security and the U.S. Department of Health and Human Services.
+- How does ChatRetiree check a message? ChatRetiree looks for the warning signs scammers rely on, checks any links against Google’s list of known dangerous websites without opening them, and looks at what the message asks you to do. If the message looks like a scam the FTC, the FBI, the IRS, Social Security or the U.S. Department of Health and Human Services has warned about, it shows you that official warning too.
 - Will ChatRetiree tell me a message is safe? No. ChatRetiree never calls a message “safe,” because no check can promise that.
 - What should I do if I already sent money to a scammer? Call your bank or the gift card company right away. The sooner they hear from you, the better the chance of stopping the payment.
 - Is a call from Social Security asking for money a scam? If a caller says they’re from Social Security and threatens you, or demands payment right away by gift card, wire transfer, cryptocurrency or cash by mail, it’s a scam. Social Security says it will never do those things.
