@@ -5,7 +5,7 @@ import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "54"
+VERSION = "55"
 
 def ico(body, fill=False):
     if fill:
@@ -112,7 +112,7 @@ def ld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + '</script>'
 
 ORG = {"@type": "Organization", "@id": SITE + "#org", "name": "ChatRetiree", "legalName": "ChatRetiree LLC", "url": SITE,
-       "logo": SITE + "assets/icon.png", "slogan": "Always home. Always here to help.", "email": "support@chatretiree.com",
+       "logo": SITE + "assets/icon.png", "slogan": "Always home. Always here to help.",
        "description": "ChatRetiree is an independent app that helps retirees check a text, email or call before they act, and get plain-language answers about Medicare, Social Security and other benefits from official government sources.",
        "areaServed": {"@type": "Country", "name": "United States"}}
 
@@ -153,7 +153,7 @@ def page(path, title, description, body, current="", schema=None):
 <meta property="og:image" content="{SITE}assets/social-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The ChatRetiree porch light logo with the words: Always home. Always here to help.">
+<meta property="og:image:alt" content="The ChatRetiree logo with the words: Always home. Always here to help.">
 <meta name="twitter:card" content="summary_large_image">
 {json_ld}
 <link rel="icon" href="{up}assets/favicon.png?v={VERSION}" type="image/png">
@@ -369,7 +369,6 @@ _FORM_DONE = {
     "partner": ("Thank you for reaching out.", "Your note is with our team. We’ll write back to you by email soon."),
     "notify": ("You’re on the list.", "We’ll email you when ChatRetiree is in the app stores, and only for that."),
 }
-_FORM_SUBJECT = {"general": "", "partner": "?subject=Partnering%20with%20ChatRetiree", "notify": "?subject=Tell%20me%20when%20the%20ChatRetiree%20app%20is%20ready"}
 _form_n = [0]
 
 def contact_form(kind, label, btn_class="btn btn-primary", icon="mail", open_=False):
@@ -392,7 +391,7 @@ def contact_form(kind, label, btn_class="btn btn-primary", icon="mail", open_=Fa
     note = ("" if kind == "notify" else '<p class="cf-note">Please don’t include passwords, account numbers, or your Social Security or Medicare number.</p>')
     open_attr = " data-open" if open_ else ""
     return (f'<div class="cf" data-cf="{kind}"{open_attr}>'
-            f'<a class="{btn_class} cf-open" href="mailto:support@chatretiree.com{_FORM_SUBJECT[kind]}" aria-controls="{fid}" aria-expanded="false">{I[icon]}{label}</a>'
+            f'<a class="{btn_class} cf-open" href="{SITE}contact/" aria-controls="{fid}" aria-expanded="false">{I[icon]}{label}</a>'
             f'<form class="cf-form" id="{fid}" action="{CONTACT_FN}" method="post" novalidate hidden>'
             f'<div class="cf-hp" aria-hidden="true"><label for="{fid}-website">Leave this empty</label><input id="{fid}-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>'
             + "".join(rows) + note +
@@ -638,7 +637,6 @@ ABOUT = f'''
       <p>People who have spent a lifetime working, raising families and running households know how to figure things out. What’s changed is the amount of noise. Fake texts, look-alike emails, robocalls and fine print arrive every day, and they get more convincing every year.</p>
       <p>Meanwhile, the good answers are out there, spread across long guides and official websites that take time to find and read. One “Is this real?” moment can turn into an afternoon of wondering and worrying.</p>
       <p>We built ChatRetiree to make the trustworthy information easy to reach and quick to check, so you can get on with your day.</p>
-      <p>Our logo is a warm light in a window: someone’s home, day or night. Always home, and always here to help when something doesn’t feel right.</p>
     </div>
   </div>
 </section>
@@ -744,7 +742,6 @@ CONTACT = f'''
       <span class="store-ic">{I["mail"]}</span>
       <h2>Send us a message</h2>
       {contact_form("general", "Write to us", open_=True)}
-      <p class="c-alt">Prefer email? Write to <span class="c-addr-sm">support@chatretiree.com</span>.</p>
     </div>
     <div class="c-card">
       <span class="store-ic">{I["handshake"]}</span>
@@ -1204,7 +1201,7 @@ Key facts:
 - Benefits answers come only from official government guides (Medicare & You and Medicare.gov guides, Social Security publications, IRS publications, VA.gov, and official pages for SNAP, LIHEAP heating help, Lifeline and housing). Bank and money scam answers come from Consumer Financial Protection Bureau and FDIC consumer pages. Each answer cites its source. Personal plan questions go to free official help such as 1-800-MEDICARE, SHIP counselors, Social Security or the VA.
 - Privacy: submitted messages, pictures and links are not kept; private numbers are hidden on the phone before anything is sent; information is never sold or shared for marketing.
 - Works in English and Spanish.
-- Contact: support@chatretiree.com
+- Contact: the form at {SITE}contact/
 
 ## Main pages
 - [Home]({SITE}): What ChatRetiree does, with real screens from the app.

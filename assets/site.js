@@ -96,8 +96,8 @@ document.addEventListener("DOMContentLoaded",function(){
     email:"Please add your email address, like name@example.com, so we can write back.",
     message:"Please write a few words, so we know how we can help."
   };
-  var FAIL="Sorry, that didn’t go through. Please try again in a moment, or email support@chatretiree.com.";
-  var LIMIT="You’ve sent a few messages today already. Please try again tomorrow, or email support@chatretiree.com.";
+  var FAIL="Sorry, that didn’t go through. Please try again in a moment.";
+  var LIMIT="You’ve sent a few messages today already. Please try again tomorrow.";
   [].forEach.call(document.querySelectorAll(".cf"),function(box){
     var kind=box.getAttribute("data-cf"),open=box.querySelector(".cf-open"),form=box.querySelector(".cf-form"),done=box.querySelector(".cf-done");
     var status=form.querySelector(".cf-status"),send=form.querySelector(".cf-send"),started=Date.now(),busy=false;
