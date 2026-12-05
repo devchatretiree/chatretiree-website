@@ -5,7 +5,7 @@ import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "53"
+VERSION = "54"
 
 def ico(body, fill=False):
     if fill:
@@ -282,7 +282,7 @@ EX_LINKS = [
 WHATS_NEXT = "What we’d do next"
 WHY = "Why we think so"
 
-APP_H = {'ask': 844, 'bank': 1597, 'bank-input': 844, 'call': 1438, 'call-input': 844, 'doctor': 1145, 'doctor-input': 844, 'help': 844, 'home': 844, 'home-night': 844, 'medicare-dental': 844, 'medicare-hearing': 844, 'medicare-signup': 844, 'package': 1371, 'package-input': 844, 'protect': 844, 'scam-bail': 844, 'scam-giftcards': 844, 'scam-haggle': 844, 'ss': 844, 'trusted': 844}
+APP_H = {'ask': 844, 'bank': 1718, 'bank-input': 844, 'call': 1559, 'call-input': 844, 'doctor': 1236, 'doctor-input': 844, 'help': 844, 'home': 844, 'home-night': 844, 'medicare-dental': 844, 'medicare-hearing': 844, 'medicare-signup': 844, 'package': 1492, 'package-input': 844, 'protect': 844, 'scam-bail': 844, 'scam-giftcards': 844, 'scam-haggle': 844, 'ss': 844, 'trusted': 844}
 
 def device(img, alt, cls=""):
     return (f'<figure class="device {cls}"><div class="device-screen" tabindex="0" role="group" aria-label="App screen. Scroll to see more.">'
@@ -315,7 +315,7 @@ CHECK_EX = [
     "call", "In Scam check, the app answers: This has the signs of a scam. We’d stop here. Don’t reply, click or pay. If you’re unsure, check with them on a number you already have. Why I think so: It asks for payment with gift cards. Only scammers ask to be paid this way. It tells you to keep it secret. It describes a family emergency that needs money fast. What I’d do: Don’t send money. Hang up and call your family member, or another relative, on a number you already have.",
     "call-input", "Scam check with a description in the message bar: a young man called saying he was my grandson, in jail, needing $3,000 bail paid in gift cards.", after=CHECK_NOTE),
   phone_ex("doctor", "A message from a doctor’s office", "Not everything is a scam. When we can’t tell, we say so.",
-    "doctor", "In Scam check, the app answers: Check with them before you do anything. We can’t tell either way. Contact them yourself, using a number you already trust. What I’d do: Before you respond, contact them yourself using a phone number or website you already have, not one from the message.",
+    "doctor", "In Scam check, the app answers: I’m not sure about this one. It could be real, or it could be a scam. I can’t tell from the message alone, so it’s worth one quick check first. Why I think so: It asks you to respond, but doesn’t say anything we can check. Scammers sometimes start this way too. What I’d do: Before you respond, contact them yourself using a phone number or website you already have, not one from the message.",
     "doctor-input", "Scam check with a pasted text in the message bar: Hi, this is Dr. Patel’s office calling about your recent test results. Please call us back.", after=CHECK_NOTE),
 ]
 
