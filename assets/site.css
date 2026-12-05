@@ -929,3 +929,6 @@ html{scroll-padding-top:96px}
 .g-card-link{color:var(--ink);text-decoration:none}
 .g-card-link:hover{color:var(--accent);text-decoration:underline}
 .c-card h2:first-child{margin-top:0}
+
+/* Home link (Kevin, 2026-12-05). On phones there's no room beside Get the app, and the logo already goes home. */
+@media (max-width:520px){.nav a.nav-home{display:none}}
