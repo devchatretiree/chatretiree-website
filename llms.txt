@@ -11,22 +11,22 @@ Key facts:
 - Contact: support@chatretiree.com
 
 ## Main pages
-- [Home](https://devchatretiree.github.io/chatretiree-website/): What ChatRetiree does, with real screens from the app.
-- [About Us](https://devchatretiree.github.io/chatretiree-website/about/): Why we built ChatRetiree, what we believe, and the official sources our answers come from.
-- [Questions and Answers](https://devchatretiree.github.io/chatretiree-website/faq/): Straight answers about ChatRetiree: how it checks a text for scams, where its Medicare and Social Security answers come from, and how it keeps your information private.
-- [Guides: Scams, Social Security and Medicare in Plain Words](https://devchatretiree.github.io/chatretiree-website/guides/): Short, plain guides to common questions: is this text a scam, what to do if you’ve been scammed, fake Social Security and Medicare calls, and gift card scams.
-- [Is This Text a Scam? How to Tell, and What to Do](https://devchatretiree.github.io/chatretiree-website/guides/is-this-text-a-scam/): How to tell if a text message is a scam: the common warning signs, what to do instead of tapping the link, and where to report it. Plain words, from FTC guidance.
-- [What to Do If You’ve Been Scammed](https://devchatretiree.github.io/chatretiree-website/guides/what-to-do-after-a-scam/): Sent money, gift cards or personal information to a scammer? The steps to take right away, in order, from the FTC and IdentityTheft.gov. It’s not your fault.
-- [Is That Call Really From Social Security or Medicare?](https://devchatretiree.github.io/chatretiree-website/guides/social-security-and-medicare-scam-calls/): How to spot a fake call, text or email from Social Security or Medicare, what the real agencies will never do, and how to reach them yourself.
-- [Why Do Scammers Ask for Gift Cards?](https://devchatretiree.github.io/chatretiree-website/guides/gift-card-scams/): Anyone who tells you to pay with a gift card is a scammer. Why scammers want gift cards, the stories they tell, and what to do if you already bought them.
-- [Get the App](https://devchatretiree.github.io/chatretiree-website/app/): ChatRetiree is coming soon to iPhone and Android. Find out when it’s ready.
-- [Contact Us](https://devchatretiree.github.io/chatretiree-website/contact/): Questions, ideas or something not working? Get in touch with the ChatRetiree team.
+- [Home](https://chatretiree.com/): What ChatRetiree does, with real screens from the app.
+- [About Us](https://chatretiree.com/about/): Why we built ChatRetiree, what we believe, and the official sources our answers come from.
+- [Questions and Answers](https://chatretiree.com/faq/): Straight answers about ChatRetiree: how it checks a text for scams, where its Medicare and Social Security answers come from, and how it keeps your information private.
+- [Guides: Scams, Social Security and Medicare in Plain Words](https://chatretiree.com/guides/): Short, plain guides to common questions: is this text a scam, what to do if you’ve been scammed, fake Social Security and Medicare calls, and gift card scams.
+- [Is This Text a Scam? How to Tell, and What to Do](https://chatretiree.com/guides/is-this-text-a-scam/): How to tell if a text message is a scam: the common warning signs, what to do instead of tapping the link, and where to report it. Plain words, from FTC guidance.
+- [What to Do If You’ve Been Scammed](https://chatretiree.com/guides/what-to-do-after-a-scam/): Sent money, gift cards or personal information to a scammer? The steps to take right away, in order, from the FTC and IdentityTheft.gov. It’s not your fault.
+- [Is That Call Really From Social Security or Medicare?](https://chatretiree.com/guides/social-security-and-medicare-scam-calls/): How to spot a fake call, text or email from Social Security or Medicare, what the real agencies will never do, and how to reach them yourself.
+- [Why Do Scammers Ask for Gift Cards?](https://chatretiree.com/guides/gift-card-scams/): Anyone who tells you to pay with a gift card is a scammer. Why scammers want gift cards, the stories they tell, and what to do if you already bought them.
+- [Get the App](https://chatretiree.com/app/): ChatRetiree is coming soon to iPhone and Android. Find out when it’s ready.
+- [Contact Us](https://chatretiree.com/contact/): Questions, ideas or something not working? Get in touch with the ChatRetiree team.
 
 ## Samples from the app
-- [Is This Text a Scam? Sample Message Checks](https://devchatretiree.github.io/chatretiree-website/examples/check/): See how ChatRetiree checks a text, email or phone call that feels off, with real answers from the app to sample messages.
-- [Medicare Questions Answered in Plain Words](https://devchatretiree.github.io/chatretiree-website/examples/medicare/): Sample Medicare questions, like whether Medicare pays for hearing aids or dental care, with ChatRetiree’s answers from the official Medicare guides.
-- [Scams Going Around Right Now](https://devchatretiree.github.io/chatretiree-website/examples/scams/): Sample questions about common scams, like gift card and bail scams, answered from official FTC, FBI, IRS, Social Security and HHS warnings.
-- [Ask Someone You Trust Before You Act](https://devchatretiree.github.io/chatretiree-website/examples/trusted/): See how ChatRetiree helps you send what you found to a family member or friend, so you can decide together.
+- [Is This Text a Scam? Sample Message Checks](https://chatretiree.com/examples/check/): See how ChatRetiree checks a text, email or phone call that feels off, with real answers from the app to sample messages.
+- [Medicare Questions Answered in Plain Words](https://chatretiree.com/examples/medicare/): Sample Medicare questions, like whether Medicare pays for hearing aids or dental care, with ChatRetiree’s answers from the official Medicare guides.
+- [Scams Going Around Right Now](https://chatretiree.com/examples/scams/): Sample questions about common scams, like gift card and bail scams, answered from official FTC, FBI, IRS, Social Security and HHS warnings.
+- [Ask Someone You Trust Before You Act](https://chatretiree.com/examples/trusted/): See how ChatRetiree helps you send what you found to a family member or friend, so you can decide together.
 
 ## Common questions
 - What is ChatRetiree? ChatRetiree is an app that helps you check a text, email or phone call before you act, and get plain-language answers about Medicare, Social Security and other benefits from official government sources.
@@ -44,5 +44,5 @@ Key facts:
 - Does ChatRetiree sell my information? No. We never sell your information, and we never share it with anyone for marketing.
 
 ## Policies
-- [Privacy Policy](https://devchatretiree.github.io/chatretiree-website/privacy/): How the ChatRetiree app handles your information.
-- [Terms of Use](https://devchatretiree.github.io/chatretiree-website/terms/): The terms for using the ChatRetiree app and website, in plain words.
+- [Privacy Policy](https://chatretiree.com/privacy/): How the ChatRetiree app handles your information.
+- [Terms of Use](https://chatretiree.com/terms/): The terms for using the ChatRetiree app and website, in plain words.

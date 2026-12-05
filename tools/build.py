@@ -104,7 +104,7 @@ I = {
 
 # Where the site lives. Search engines and AI answer engines use this for canonical links, the sitemap and social cards.
 # When the chatretiree.com CNAME is added, change this one line to "https://chatretiree.com/" and rebuild.
-SITE = "https://devchatretiree.github.io/chatretiree-website/"
+SITE = "https://chatretiree.com/"
 PAGES = []  # (path, title, description), filled by page() for sitemap.xml and llms.txt
 
 def ld(obj):
