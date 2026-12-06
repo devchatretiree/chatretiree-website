@@ -788,8 +788,7 @@ def privacy_body():
         sid = re.sub(r"[^a-z]+", "-", title.lower()).strip("-")
         toc.append(f'<li><a href="#{sid}">{title}</a></li>')
         secs.append(f'<section class="pv-sec" id="{sid}" aria-labelledby="{sid}-h"><h3 id="{sid}-h">{title}</h3>{body}</section>')
-    secs.append('<section class="pv-sec" id="this-website" aria-labelledby="this-website-h"><h3 id="this-website-h">About this website</h3><p>This policy is for the ChatRetiree app. This website, chatretiree.com, uses no cookies. We count visits anonymously with Cloudflare Web Analytics, which uses no cookies and ties nothing to a person. The site is hosted by GitHub Pages, which keeps short technical logs, such as your internet (IP) address, to keep the site running and secure.</p><p>If you write to us with a form on this website, what you type (your name, your organization if you add it, your email address and your message) is sent to our team by email. It isn’t stored in our database. It stays in our team’s email inbox, and we use it only to answer you. Supabase passes it on and Resend delivers the email. So nobody can misuse the forms, we keep the time you sent it and a scrambled code made from your internet (IP) address for 2 days. The code can’t be turned back into your address, and it changes every day.</p></section>')
-    toc.append('<li><a href="#this-website">About this website</a></li>')
+    # The website itself is covered by the policy's own "Our website" section (app legal.ts, 2026-12-05).
     glance = [
       ("tick", "We don’t keep what you check", "Your messages, pictures, links and questions are looked at, answered, and let go. We keep only the date and the result, so daily limits work."),
       ("eyeoff", "Private details hidden first", "Before anything leaves your phone, we hide Social Security, Medicare and card numbers, passwords and codes."),
