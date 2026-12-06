@@ -5,7 +5,7 @@ import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "58"
+VERSION = "59"
 
 def ico(body, fill=False):
     if fill:
@@ -436,24 +436,44 @@ HOME = f'''
   </div>
 </section>
 
-<section class="h-sources" aria-label="Where our answers come from">
+<section class="h-sources" aria-labelledby="src-h-home">
   <div class="wrap h-sources-in">
-    <p class="h-sources-label">Answers drawn from official sources</p>
-    <ul class="h-sources-list">
-      <li><a href="https://www.medicare.gov/" rel="noopener">Official Medicare guides</a></li>
-      <li><a href="https://www.ssa.gov/pubs/" rel="noopener">Social Security publications</a></li>
-      <li><a href="https://www.irs.gov/" rel="noopener">IRS publications</a></li>
-      <li><a href="https://www.va.gov/" rel="noopener">VA benefits guides</a></li>
-      <li><a href="https://consumer.ftc.gov/consumer-alerts" rel="noopener">Federal Trade Commission</a></li>
-      <li><a href="https://www.ic3.gov/" rel="noopener">FBI Internet Crime Complaint Center</a></li>
-      <li><a href="https://oig.hhs.gov/" rel="noopener">HHS Office of Inspector General</a></li>
-      <li><a href="https://oig.ssa.gov/scam-alerts/" rel="noopener">Social Security Office of the Inspector General</a></li>
-      <li><a href="https://www.irs.gov/help/tax-scams/recognize-tax-scams-and-fraud" rel="noopener">IRS tax scam warnings</a></li>
-      <li><a href="https://www.uspis.gov/" rel="noopener">U.S. Postal Inspection Service</a></li>
-      <li><a href="https://www.consumerfinance.gov/consumer-tools/fraud/" rel="noopener">Consumer Financial Protection Bureau</a></li>
-      <li><a href="https://www.fdic.gov/consumer-resource-center" rel="noopener">FDIC consumer resources</a></li>
-      <li><a href="https://cloud.google.com/web-risk" rel="noopener">Google Web Risk</a></li>
-    </ul>
+    <h2 class="h-sources-label" id="src-h-home">Answers drawn from official sources</h2>
+    <div class="h-sources-groups">
+      <div class="h-sources-group">
+        <h3 class="h-sources-topic">Scams</h3>
+        <ul class="h-sources-list">
+          <li><a href="https://www.consumerfinance.gov/consumer-tools/fraud/" rel="noopener">Consumer Financial Protection Bureau</a></li>
+          <li><a href="https://www.ic3.gov/" rel="noopener">FBI Internet Crime Complaint Center</a></li>
+          <li><a href="https://www.fdic.gov/consumer-resource-center" rel="noopener">FDIC consumer resources</a></li>
+          <li><a href="https://consumer.ftc.gov/consumer-alerts" rel="noopener">Federal Trade Commission</a></li>
+          <li><a href="https://cloud.google.com/web-risk" rel="noopener">Google Web Risk</a></li>
+          <li><a href="https://oig.hhs.gov/" rel="noopener">HHS Office of Inspector General</a></li>
+          <li><a href="https://www.irs.gov/help/tax-scams/recognize-tax-scams-and-fraud" rel="noopener">IRS tax scam warnings</a></li>
+          <li><a href="https://oig.ssa.gov/scam-alerts/" rel="noopener">Social Security Office of the Inspector General</a></li>
+          <li><a href="https://www.uspis.gov/" rel="noopener">U.S. Postal Inspection Service</a></li>
+        </ul>
+      </div>
+      <div class="h-sources-group">
+        <h3 class="h-sources-topic">Medicare</h3>
+        <ul class="h-sources-list">
+          <li><a href="https://www.medicare.gov/" rel="noopener">Official Medicare guides</a></li>
+        </ul>
+      </div>
+      <div class="h-sources-group">
+        <h3 class="h-sources-topic">Social Security</h3>
+        <ul class="h-sources-list">
+          <li><a href="https://www.ssa.gov/pubs/" rel="noopener">Social Security publications</a></li>
+        </ul>
+      </div>
+      <div class="h-sources-group">
+        <h3 class="h-sources-topic">Taxes and veterans</h3>
+        <ul class="h-sources-list">
+          <li><a href="https://www.irs.gov/" rel="noopener">IRS publications</a></li>
+          <li><a href="https://www.va.gov/" rel="noopener">VA benefits guides</a></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
