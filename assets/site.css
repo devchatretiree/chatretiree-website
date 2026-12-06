@@ -536,7 +536,7 @@ a.h-pill:hover{background:rgba(255,255,255,.2);color:var(--deep-ink)}
 .pv-ic{display:flex;width:56px;height:56px;border-radius:16px;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent)}
 .pv-ic svg{width:28px;height:28px}
 .pv-full{display:grid;gap:32px;align-items:start}
-@media (min-width:960px){.pv-full{grid-template-columns:300px 1fr;gap:64px}.pv-toc{position:sticky;top:96px}}
+@media (min-width:960px){.pv-full{grid-template-columns:300px 1fr;gap:64px}.pv-toc{position:sticky;top:96px;max-height:calc(100vh - 112px);overflow-y:auto;overscroll-behavior:contain;padding:0 8px 16px 12px;margin-left:-12px;scrollbar-width:thin}}
 .pv-toc h2{font-size:clamp(30px,3.6vw,40px);letter-spacing:-.03em}
 .pv-date{margin-top:8px;color:var(--ink2)}
 .pv-toc ol{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
