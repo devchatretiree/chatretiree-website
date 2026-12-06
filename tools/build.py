@@ -107,7 +107,7 @@ I = {
 SITE = "https://chatretiree.com/"
 # Where invited testers sign in to the app (its web version). Invite-only: people who weren't invited get a kind
 # message there. Change this one line when the app moves to its own address (for example app.chatretiree.com).
-APP_SIGN_IN = "https://chatretiree-protect--beta-q7m3x9kd2w.expo.app/sign-in"
+APP_SIGN_IN = "https://app.chatretiree.com/sign-in"
 PAGES = []  # (path, title, description), filled by page() for sitemap.xml and llms.txt
 
 def ld(obj):
