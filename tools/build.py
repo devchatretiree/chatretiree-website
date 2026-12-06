@@ -771,6 +771,54 @@ CONTACT = f'''
 </section>
 '''
 
+# ---------- About our page checker (/bot/) ----------
+# Every page checker in the app's repo sends this address in its User-Agent:
+# "ChatRetiree-SourceCheck/1.0 (+https://chatretiree.com/bot)". Keep this page true to what they do (Kevin, 2026-12-06).
+BOT = f'''
+<section class="a-hero" aria-labelledby="bot-h">
+  <div class="wrap">
+    <p class="h-eyebrow">About Our Page Checker</p>
+    <h1 id="bot-h">ChatRetiree-SourceCheck</h1>
+    <p class="a-lead">If you run a website and saw ChatRetiree-SourceCheck in your logs, this page explains who we are, what it reads and why.</p>
+  </div>
+</section>
+
+<section class="a-sec" aria-labelledby="bot-what-h">
+  <div class="wrap a-split">
+    <h2 id="bot-what-h">What ChatRetiree is</h2>
+    <div class="a-prose">
+      <p>ChatRetiree is an app that helps retirees check a text, email or call that feels off, and get plain-language answers about Medicare, Social Security and other benefits. Its answers come only from official sources, like Medicare.gov, Social Security, the IRS, the VA and the FTC, and every answer quotes the official wording and shows where it came from.</p>
+      <p>Those agencies update their guides and pages, and some numbers change every year, like the Social Security raise or the Medicare Part B premium. Our page checker reads the official pages regularly, so answers stay current and never show an old number as this year’s.</p>
+    </div>
+  </div>
+</section>
+
+<section class="a-sec a-tint" aria-labelledby="bot-how-h">
+  <div class="wrap a-split">
+    <h2 id="bot-how-h">What it reads, and how often</h2>
+    <div class="a-prose">
+      <ul>
+        <li><strong>Only a fixed list of named pages.</strong> Each official guide or page our answers use is listed by its exact address. The checker doesn’t follow links, explore a site, sign in or fill in forms.</li>
+        <li><strong>Guides and official pages:</strong> about once a week, and again when we update the app. It asks the site whether a page has changed since last time, so an unchanged page usually isn’t downloaded again.</li>
+        <li><strong>Official scam warning lists</strong> (like the FTC’s consumer alerts): once a day, reading the list and any new warning on it.</li>
+        <li><strong>A few links in the app</strong> are checked to make sure they still open the right official page.</li>
+      </ul>
+      <p>It identifies itself as <code style="overflow-wrap:anywhere">ChatRetiree-SourceCheck/1.0 (+https://chatretiree.com/bot)</code>. It runs on GitHub’s servers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="a-sec" aria-labelledby="bot-contact-h">
+  <div class="wrap a-split">
+    <h2 id="bot-contact-h">Questions, or want it to slow down?</h2>
+    <div class="a-prose">
+      <p>If you run one of these sites and would like the checker to read less often, or not at all, please tell us. A real person reads every message, and we’ll change it.</p>
+      {contact_form("general", "Write to us")}
+    </div>
+  </div>
+</section>
+'''
+
 NOT_FOUND = '''
 <div class="page">
   <h1>We couldn’t find that page</h1>
@@ -1178,6 +1226,7 @@ page("guides", "Guides: Scams, Social Security and Medicare in Plain Words", "Sh
 for _g in GUIDES:
     page(f"guides/{_g['slug']}", _g["title"], _g["desc"], guide_body(_g), "guides", guide_ld(_g))
 page("contact", "Contact Us", "Questions, ideas or something not working? Get in touch with the ChatRetiree team.", CONTACT, "contact")
+page("bot", "About Our Page Checker", "ChatRetiree-SourceCheck reads a fixed list of official pages about once a week so ChatRetiree’s answers stay current. What it reads, why, and how to reach us.", BOT)
 page("404", "Page Not Found", "We couldn’t find that page.", NOT_FOUND)
 
 # ---------- For search engines and AI answer engines ----------
