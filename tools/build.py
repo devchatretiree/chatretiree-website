@@ -331,7 +331,7 @@ MEDICARE_EX = [
     "Question: When can I sign up for Medicare? The app asks what year they were born, which stays on the phone, and they answer 1958. The app’s answer: Your Initial Enrollment Period is a 7-month window that starts 3 months before the month you turn 65, includes your birthday month, and ends 3 months after.", after=MED_NOTE),
 ]
 
-SCAM_NOTE = '<p>Answers come only from official warnings by the FTC, the FBI, the IRS, Social Security and the U.S. Department of Health and Human Services. The app shows which alert each answer comes from.</p><p style="margin-top:12px">When the official warnings don’t cover something, we say so instead of guessing. And we never suggest paying a scammer anything.</p>'
+SCAM_NOTE = '<p>Answers come only from official warnings and consumer guides, from the FTC, the FBI, the IRS, Social Security, the U.S. Department of Health and Human Services, the Postal Inspection Service, the Consumer Financial Protection Bureau and the FDIC. The app shows which one each answer comes from.</p><p style="margin-top:12px">When the official warnings don’t cover something, we say so instead of guessing. And we never suggest paying a scammer anything.</p>'
 SCAM_EX = [
   phone_ex("giftcards", "Why gift cards?", "Someone asks about a scam.", "scam-giftcards",
     "Question: Why do scammers ask for gift cards? The app first says: Please don’t send them anything. Then the short answer: Scammers prefer gift cards because it is almost impossible to get your money back once they have collected it. Scammers want you to panic and send money quickly, before you have time to think or talk to someone you trust.", after=SCAM_NOTE),
@@ -465,7 +465,7 @@ HOME = f'''
     </div>
     <div class="h-believe">
       <p class="h-eyebrow">What We Believe</p>
-      <p>Everyone deserves easy access to clear, trustworthy information, and a quick way to check before they act. So ChatRetiree answers only from official sources, in plain words, and shows you where each answer comes from.</p>
+      <p>Everyone deserves easy access to clear, trustworthy information, and a quick way to check before they act. So ChatRetiree takes its facts only from official sources, puts them in plain words, and shows you where each answer comes from.</p>
     </div>
   </div>
 </section>
@@ -648,7 +648,7 @@ ABOUT = f'''
     <p class="h-eyebrow">Our Promises</p>
     <h2 id="promise-h">What you can count on</h2>
     <ul class="a-promises">
-      <li>{I["tick"]}<div><h3>Official sources only</h3><p>Every answer comes from the agency in charge, like Medicare, Social Security, the IRS or the VA, and scam news comes from the FTC and the FBI. The full list is just below.</p></div></li>
+      <li>{I["tick"]}<div><h3>Official sources only</h3><p>Answers about your benefits come only from the official guides of the agency in charge, like Medicare, Social Security, the IRS or the VA. Scam warnings come from official sources like the FTC and the FBI. The full list is just below.</p></div></li>
       <li>{I["tick"]}<div><h3>Plain words</h3><p>No jargon and no alarm bells. We explain what we found the way a friend would, tell you what we’d do next, and show where every answer came from so you can look for yourself.</p></div></li>
       <li>{I["tick"]}<div><h3>Honest about what we don’t know</h3><p>We never call anything “safe.” When we can’t tell, or the official sources don’t cover something, we say so.</p></div></li>
       <li>{I["tick"]}<div><h3>You stay in charge</h3><p>We suggest next steps. You decide. Nothing is sent to anyone unless you press send.</p></div></li>
@@ -912,7 +912,7 @@ FAQS = [
   ("Privacy", [
     ("Does ChatRetiree keep the messages I check?",
      "<p>No. Your messages, pictures, links and questions are looked at, answered and let go, unless you choose to send one to us. We keep only a short receipt of each check (the date, the kind and the result, never your words) for 90 days, so daily limits work. Google’s AI reads your words with private details hidden first; Google may keep them up to 55 days, only to stop misuse, and can’t use them to train its AI.</p>"
-     "<p>Before anything leaves your phone, ChatRetiree hides Social Security, Medicare and card numbers, passwords and codes. Your conversations are kept only on your phone.</p>"),
+     "<p>Before anything leaves your phone, ChatRetiree hides Social Security, Medicare and card numbers, passwords and codes. Your conversation stays on your phone only until you close the app. We don’t store it.</p>"),
     ("Does ChatRetiree sell my information?",
      "<p>No. We never sell your information, and we never share it with anyone for marketing.</p>"
      "<p><a href=\"../privacy/\">Read our privacy policy</a> for the full details, in plain words.</p>"),
