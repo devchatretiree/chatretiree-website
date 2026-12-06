@@ -5,7 +5,7 @@ import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "59"
+VERSION = "60"
 
 def ico(body, fill=False):
     if fill:
@@ -467,7 +467,7 @@ HOME = f'''
         </ul>
       </div>
       <div class="h-sources-group">
-        <h3 class="h-sources-topic">Taxes and veterans</h3>
+        <h3 class="h-sources-topic">Taxes and Veterans</h3>
         <ul class="h-sources-list">
           <li><a href="https://www.irs.gov/" rel="noopener">IRS publications</a></li>
           <li><a href="https://www.va.gov/" rel="noopener">VA benefits guides</a></li>
