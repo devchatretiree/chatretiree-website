@@ -338,10 +338,15 @@ a.card h3{color:var(--ink)}
 
 /* Sources strip */
 .h-sources{padding:22px 0;background:var(--surface);border-bottom:1px solid var(--hair)}
-.h-sources-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
-.h-sources-label{font-size:16px;font-weight:700;color:var(--ink2);letter-spacing:.02em}
-.h-sources-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 24px}
-.h-sources-list{gap:6px 32px}
+.h-sources-in{display:grid;gap:14px}
+.h-sources-label{font-family:"Inter",sans-serif;font-size:16px;font-weight:700;color:var(--ink2);letter-spacing:.02em;line-height:1.4;margin:0}
+.h-sources-groups{display:grid;gap:18px 40px}
+@media (min-width:700px){.h-sources-groups{grid-template-columns:2fr 1fr}}
+@media (min-width:1000px){.h-sources-groups{grid-template-columns:repeat(4,max-content);justify-content:space-between}}
+.h-sources-topic{font-family:"Inter",sans-serif;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);line-height:1.3;margin:0 0 8px}
+@media (min-width:700px) and (max-width:999px){.h-sources-group:first-child{grid-row:span 3}}
+.h-sources-list{list-style:none;margin:0;padding:0;display:block}
+.h-sources-list li{break-inside:avoid;margin:0 0 6px}
 .h-sources-list li{font-family:"Inter",sans-serif;font-weight:700;font-size:17px;color:var(--ink)}
 
 /* Why */
