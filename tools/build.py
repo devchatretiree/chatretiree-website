@@ -5,7 +5,7 @@ import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "57"
+VERSION = "58"
 
 def ico(body, fill=False):
     if fill:
@@ -105,6 +105,9 @@ I = {
 # Where the site lives. Search engines and AI answer engines use this for canonical links, the sitemap and social cards.
 # When the chatretiree.com CNAME is added, change this one line to "https://chatretiree.com/" and rebuild.
 SITE = "https://chatretiree.com/"
+# Where invited testers sign in to the app (its web version). Invite-only: people who weren't invited get a kind
+# message there. Change this one line when the app moves to its own address (for example app.chatretiree.com).
+APP_SIGN_IN = "https://chatretiree-protect--beta-q7m3x9kd2w.expo.app/sign-in"
 PAGES = []  # (path, title, description), filled by page() for sitemap.xml and llms.txt
 
 def ld(obj):
@@ -172,6 +175,7 @@ def page(path, title, description, body, current="", schema=None):
   <a class="brand" href="{up or './'}" aria-label="ChatRetiree home">{LOGO}<span><b>Chat</b>Retiree</span></a>
   <nav class="nav" aria-label="Main">
     <a class="nav-home" href="{up or './'}"{' aria-current="page"' if path=="" else ""}>Home</a>
+    <a class="nav-signin" href="{APP_SIGN_IN}" rel="nofollow">Sign in</a>
     {nav("about/", "About", "about", "hide-sm")}
     {nav("privacy/", "Privacy", "privacy", "hide-sm")}
     {nav("contact/", "Contact", "contact", "hide-sm")}
@@ -724,6 +728,7 @@ GETAPP = f'''
       <p>Leave your email and we’ll write when ChatRetiree is in the app stores. We’ll only use your address for that.</p>
       {contact_form("notify", "Tell me when it’s ready", "btn h-btn-light")}
     </div>
+    <p class="app-more">Already invited to try it? <a href="{APP_SIGN_IN}" rel="nofollow">Sign in here</a> with the email your invitation went to.</p>
     <p class="app-more">Until then, you can <a href="../#help">see what the app does</a> with real screens from the app.</p>
   </div>
 </section>

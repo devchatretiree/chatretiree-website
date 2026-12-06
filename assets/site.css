@@ -932,3 +932,11 @@ html{scroll-padding-top:96px}
 
 /* Home link (Kevin, 2026-12-05). On phones there's no room beside Get the app, and the logo already goes home. */
 @media (max-width:520px){.nav a.nav-home{display:none}}
+
+/* Sign in for invited testers (Kevin, 2026-12-05): next to Home, and kept on phones. */
+.nav a.nav-signin{white-space:nowrap}
+/* On phones the top bar holds the logo, Sign in, Get the app and the light/dark button, so the logo shows without
+   its name there (the page itself says ChatRetiree right below, and the logo link is still read as "ChatRetiree home"). */
+@media (max-width:600px){.top .brand span{display:none}.nav{gap:2px}.nav a.nav-signin{padding:0 10px}}
+@media (max-width:360px){.nav a.nav-signin{padding:0 8px}.nav a.get-app{padding:0 12px;margin-left:2px}}
+@media (max-width:940px){.nav .hide-sm{display:none}}
