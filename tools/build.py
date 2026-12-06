@@ -5,7 +5,7 @@ import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "60"
+VERSION = "61"
 
 def ico(body, fill=False):
     if fill:
@@ -507,10 +507,10 @@ HOME = f'''
         <h3>Just ask what’s on your mind</h3>
         <p>Start with one box. Type a question, paste a message that seems off, or just say it out loud. We’ll take it to the right place, whether that’s a scam check, Medicare, Social Security, taxes, veterans benefits or help after a scam.</p>
         <ul class="h-ticks">
-          <li>{I["tick"]}One message bar everywhere: tap + to paste a message or add a picture, or tap the mic to say it</li>
-          <li>{I["tick"]}Not sure where to start? Tap Scam check, Medicare or Social Security</li>
-          <li>{I["tick"]}In English or Spanish</li>
-          <li>{I["tick"]}Every answer ends with where to go next, so it all fits together</li>
+          <li>{I["tick"]}<span>One message bar everywhere: tap + to paste a message or add a picture, or tap the mic to say it</span></li>
+          <li>{I["tick"]}<span>Not sure where to start? Tap Scam check, Medicare or Social Security</span></li>
+          <li>{I["tick"]}<span>In English or Spanish</span></li>
+          <li>{I["tick"]}<span>Every answer ends with where to go next, so it all fits together</span></li>
         </ul>
       </div>
       <div class="h-row-art t-teal-bg"><figure class="h-ph"><div class="h-ph-screen"><img src="assets/app/ask.webp?v={VERSION}" width="390" height="844" alt="Someone typed on Home: Does Original Medicare cover dental care? The app answers in the Medicare chat: In most cases, Original Medicare does not cover routine dental services like cleanings, fillings, tooth extractions, or dentures. Below are Tell me more and From Medicare &amp; You."></div></figure></div>
@@ -522,10 +522,10 @@ HOME = f'''
         <h3>Check a message before you act</h3>
         <p>Paste a text or email, add a picture of your screen, or just tell us what happened. In a few seconds you’ll see what we found and exactly what to do next. It’s more than an opinion: every message goes through real checks.</p>
         <ul class="h-ticks">
-          <li>{I["tick"]}Looks for the warning signs scammers rely on</li>
-          <li>{I["tick"]}Checks links against Google’s list of known dangerous websites, without opening them</li>
-          <li>{I["tick"]}Shows you when it looks like a scam the FTC, FBI, IRS, Social Security or HHS has warned about</li>
-          <li>{I["tick"]}Never calls anything “safe.” When we can’t tell, we say so</li>
+          <li>{I["tick"]}<span>Looks for the warning signs scammers rely on</span></li>
+          <li>{I["tick"]}<span>Checks links against Google’s list of known dangerous websites, without opening them</span></li>
+          <li>{I["tick"]}<span>Shows you when it looks like a scam the FTC, FBI, IRS, Social Security or HHS has warned about</span></li>
+          <li>{I["tick"]}<span>Never calls anything “safe.” When we can’t tell, we say so</span></li>
         </ul>
         <a class="h-link" href="examples/check/">See four real samples{I["arrow"]}</a>
       </div>
@@ -538,10 +538,10 @@ HOME = f'''
         <h3>Straight answers about your benefits</h3>
         <p>Ask about Medicare or Social Security in your own words, like you would ask a friend who knows them inside out. You can also ask about retirement taxes, veterans benefits, help programs like SNAP, heating help and Lifeline, and staying in your home. Answers come only from official government guides, and you can see the exact words they’re based on.</p>
         <ul class="h-ticks">
-          <li>{I["tick"]}Plain-language answers in a simple back-and-forth, like texting a friend. Type it or just say it</li>
-          <li>{I["tick"]}Every point checked against the official guide</li>
-          <li>{I["tick"]}If the answer depends on your age, we ask the year you were born. It stays on your phone</li>
-          <li>{I["tick"]}For your own plan or benefits, we point you to the free official help, like 1‑800‑MEDICARE, your local SHIP counselor, Social Security or the VA</li>
+          <li>{I["tick"]}<span>Plain-language answers in a simple back-and-forth, like texting a friend. Type it or just say it</span></li>
+          <li>{I["tick"]}<span>Every point checked against the official guide</span></li>
+          <li>{I["tick"]}<span>If the answer depends on your age, we ask the year you were born. It stays on your phone</span></li>
+          <li>{I["tick"]}<span>For your own plan or benefits, we point you to the free official help, like 1‑800‑MEDICARE, your local SHIP counselor, Social Security or the VA</span></li>
         </ul>
         <a class="h-link" href="examples/medicare/">See sample Medicare questions{I["arrow"]}</a>
       </div>
@@ -554,10 +554,10 @@ HOME = f'''
         <h3>Help after a scam</h3>
         <p>It happens to careful, smart people every day, and it’s not your fault. Just tap Scam check and say what happened, like sending money or sharing your Social Security number, and we’ll work out the next steps together, one at a time.</p>
         <ul class="h-ticks">
-          <li>{I["tick"]}Steps from official sources like the FTC and IdentityTheft.gov, with links to their own websites</li>
-          <li>{I["tick"]}Reach Social Security, Medicare, the IRS or the Postal Service yourself, using their official contacts</li>
-          <li>{I["tick"]}If you paid, the steps fit how you paid, like a gift card, bank transfer or app</li>
-          <li>{I["tick"]}Also steps to freeze your credit, cut down on robocalls, and what to do after losing a loved one</li>
+          <li>{I["tick"]}<span>Steps from official sources like the FTC and IdentityTheft.gov, with links to their own websites</span></li>
+          <li>{I["tick"]}<span>Reach Social Security, Medicare, the IRS or the Postal Service yourself, using their official contacts</span></li>
+          <li>{I["tick"]}<span>If you paid, the steps fit how you paid, like a gift card, bank transfer or app</span></li>
+          <li>{I["tick"]}<span>Also steps to freeze your credit, cut down on robocalls, and what to do after losing a loved one</span></li>
         </ul>
       </div>
       <div class="h-row-art t-blue-bg"><figure class="h-ph"><div class="h-ph-screen"><img src="assets/app/help.webp?v={VERSION}" width="390" height="844" alt="Scam check. Someone writes: A man called saying he was from Medicare and told me to buy gift cards to keep my coverage. I bought $500 of them and read him the numbers. The app replies: I’m sorry that happened. It happens to careful, smart people every day, and it’s not your fault. Tell me what happened, and we’ll work out the next steps together. Below are choices like I paid or sent money and I gave my Social Security number."></div></figure></div>
@@ -569,9 +569,9 @@ HOME = f'''
         <h3>Know what’s going around</h3>
         <p>We follow the official scam warnings from the FTC, the FBI, the IRS, Social Security and the U.S. Department of Health and Human Services, and sum each one up in plain words. Ask about a scam and get an answer straight from those warnings.</p>
         <ul class="h-ticks">
-          <li>{I["tick"]}New warnings summarized as they come out</li>
-          <li>{I["tick"]}When the warnings don’t cover something, we say so instead of guessing</li>
-          <li>{I["tick"]}We never suggest paying a scammer anything</li>
+          <li>{I["tick"]}<span>New warnings summarized as they come out</span></li>
+          <li>{I["tick"]}<span>When the warnings don’t cover something, we say so instead of guessing</span></li>
+          <li>{I["tick"]}<span>We never suggest paying a scammer anything</span></li>
         </ul>
         <a class="h-link" href="examples/scams/">See sample questions{I["arrow"]}</a>
       </div>
@@ -584,9 +584,9 @@ HOME = f'''
         <h3>Decide together</h3>
         <p>Add a family member or friend you trust. After any check, one tap opens your own text or email app with a note to them, so you can talk it over before doing anything.</p>
         <ul class="h-ticks">
-          <li>{I["tick"]}You see the note first, and nothing is sent until you press send</li>
-          <li>{I["tick"]}Links are broken on purpose so nobody taps them by accident</li>
-          <li>{I["tick"]}Your trusted people stay on your phone, never on our servers</li>
+          <li>{I["tick"]}<span>You see the note first, and nothing is sent until you press send</span></li>
+          <li>{I["tick"]}<span>Links are broken on purpose so nobody taps them by accident</span></li>
+          <li>{I["tick"]}<span>Your trusted people stay on your phone, never on our servers</span></li>
         </ul>
         <a class="h-link" href="examples/trusted/">See how it works{I["arrow"]}</a>
       </div>
