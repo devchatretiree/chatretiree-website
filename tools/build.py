@@ -578,8 +578,8 @@ HOME = f'''
       <h2 id="trust-h">Your information stays yours</h2>
     </div>
     <div class="h-trust-grid">
-      <div><span class="h-trust-ic">{I["tick"]}</span><h3>We don’t keep what you check</h3><p>Your messages, pictures, links and questions are looked at, answered, and let go, unless you choose to send one to us. We keep only a short record of each (the date, the type and the result) for 90 days, so daily limits work. Google, whose AI we use, may keep the words up to 55 days, only to check for misuse.</p></div>
-      <div><span class="h-trust-ic">{I["tick"]}</span><h3>Private details hidden first</h3><p>Before anything leaves your phone, we hide Social Security, Medicare and card numbers, passwords and codes.</p></div>
+      <div><span class="h-trust-ic">{I["tick"]}</span><h3>We don’t keep what you check</h3><p>Your messages, pictures, links and questions are looked at, answered and let go. We keep only a short receipt of each check (the date, the kind and the result, never your words) for 90 days, so daily limits work.</p></div>
+      <div><span class="h-trust-ic">{I["tick"]}</span><h3>Private details hidden first</h3><p>Before anything leaves your phone, we hide Social Security, Medicare and card numbers, passwords and codes. Google’s AI may keep the rest up to 55 days, only to stop misuse, and can’t train on it.</p></div>
       <div><span class="h-trust-ic">{I["tick"]}</span><h3>Your information is never for sale</h3><p>What you share with ChatRetiree is yours. We never sell it or pass it along to anyone who wants to market to you.</p></div>
     </div>
     <a class="h-link h-link-light" href="privacy/">Read our privacy policy{I["arrow"]}</a>
@@ -790,8 +790,11 @@ def privacy_body():
         secs.append(f'<section class="pv-sec" id="{sid}" aria-labelledby="{sid}-h"><h3 id="{sid}-h">{title}</h3>{body}</section>')
     # The website itself is covered by the policy's own "Our website" section (app legal.ts, 2026-12-05).
     glance = [
-      ("tick", "We don’t keep what you check", "Your messages, pictures, links and questions are looked at, answered, and let go, unless you choose to send one to us. We keep only a short record of each (the date, the type and the result) for 90 days, so daily limits work. Google, whose AI we use, may keep the words up to 55 days, only to check for misuse."),
+      ("tick", "We don’t keep what you check", "Your messages, pictures, links and questions are looked at, answered and let go. Your conversation stays only on your phone."),
+      ("lock", "What we do keep", "Your email address, until you delete your account. And a short receipt of each check: the date, the kind and the result, never your words. Receipts are deleted after 90 days."),
+      ("mail", "Only if you choose", "Notes and questions you send us go to our team by email. We delete them within a year."),
       ("eyeoff", "Private details hidden first", "Before anything leaves your phone, we hide Social Security, Medicare and card numbers, passwords and codes."),
+      ("info", "Google’s AI", "It reads your words with private details already hidden. Google may keep them up to 55 days, only to stop misuse, and can’t use them to train its AI."),
       ("noad", "Never sold", "We never sell your information or use it for advertising."),
       ("link", "We never open your links", "Links are looked up on Google’s list of known dangerous websites. We never open them."),
       ("trusted", "Your trusted people stay with you", "Their names, mobile numbers and email addresses stay on your phone and are never sent to us."),
@@ -908,7 +911,7 @@ FAQS = [
   ]),
   ("Privacy", [
     ("Does ChatRetiree keep the messages I check?",
-     "<p>No. Your messages, pictures, links and questions are looked at, answered and let go, unless you choose to send one to us. We keep only a short record of each (the date, the type and the result) for 90 days, so daily limits work. Google, whose AI we use, may keep the words for up to 55 days, only to check for misuse, and can’t use them to train its AI.</p>"
+     "<p>No. Your messages, pictures, links and questions are looked at, answered and let go, unless you choose to send one to us. We keep only a short receipt of each check (the date, the kind and the result, never your words) for 90 days, so daily limits work. Google’s AI reads your words with private details hidden first; Google may keep them up to 55 days, only to stop misuse, and can’t use them to train its AI.</p>"
      "<p>Before anything leaves your phone, ChatRetiree hides Social Security, Medicare and card numbers, passwords and codes. Your conversations are kept only on your phone.</p>"),
     ("Does ChatRetiree sell my information?",
      "<p>No. We never sell your information, and we never share it with anyone for marketing.</p>"

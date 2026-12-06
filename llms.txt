@@ -40,7 +40,7 @@ Key facts:
 - Is a call from Social Security asking for money a scam? If a caller says they’re from Social Security and threatens you, or demands payment right away by gift card, wire transfer, cryptocurrency or cash by mail, it’s a scam. Social Security says it will never do those things.
 - Where do ChatRetiree’s Medicare and Social Security answers come from? Only from official government guides: Medicare answers come from the official Medicare & You handbook and Medicare.gov guides, and Social Security answers come from Social Security’s own publications.
 - Can ChatRetiree answer questions about my own Medicare plan or benefits? For questions about your own plan or benefits, ChatRetiree points you to the free official help that can look at your situation.
-- Does ChatRetiree keep the messages I check? No. Your messages, pictures, links and questions are looked at, answered and let go, unless you choose to send one to us. We keep only a short record of each (the date, the type and the result) for 90 days, so daily limits work. Google, whose AI we use, may keep the words for up to 55 days, only to check for misuse, and can’t use them to train its AI.
+- Does ChatRetiree keep the messages I check? No. Your messages, pictures, links and questions are looked at, answered and let go, unless you choose to send one to us. We keep only a short receipt of each check (the date, the kind and the result, never your words) for 90 days, so daily limits work. Google’s AI reads your words with private details hidden first; Google may keep them up to 55 days, only to stop misuse, and can’t use them to train its AI.
 - Does ChatRetiree sell my information? No. We never sell your information, and we never share it with anyone for marketing.
 
 ## Policies
