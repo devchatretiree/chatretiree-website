@@ -578,8 +578,8 @@ HOME = f'''
       <h2 id="trust-h">Your information stays yours</h2>
     </div>
     <div class="h-trust-grid">
-      <div><span class="h-trust-ic">{I["tick"]}</span><h3>We don’t keep what you check</h3><p>Your messages, pictures, links and questions are looked at, answered, and let go. We keep only the date and the result, so daily limits work.</p></div>
-      <div><span class="h-trust-ic">{I["tick"]}</span><h3>Private details hidden first</h3><p>Before anything leaves your phone, we hide Social Security, Medicare and card numbers, passwords and codes.</p></div>
+      <div><span class="h-trust-ic">{I["tick"]}</span><h3>We don’t keep what you check</h3><p>Your messages, pictures, links and questions are looked at, answered and let go. We keep only a short receipt of each check (the date, the kind and the result, never your words) for 90 days, so daily limits work.</p></div>
+      <div><span class="h-trust-ic">{I["tick"]}</span><h3>Private details hidden first</h3><p>Before anything leaves your phone, we hide Social Security, Medicare and card numbers, passwords and codes. Google’s AI may keep the rest up to 55 days, only to stop misuse, and can’t train on it.</p></div>
       <div><span class="h-trust-ic">{I["tick"]}</span><h3>Your information is never for sale</h3><p>What you share with ChatRetiree is yours. We never sell it or pass it along to anyone who wants to market to you.</p></div>
     </div>
     <a class="h-link h-link-light" href="privacy/">Read our privacy policy{I["arrow"]}</a>
@@ -652,7 +652,7 @@ ABOUT = f'''
       <li>{I["tick"]}<div><h3>Plain words</h3><p>No jargon and no alarm bells. We explain what we found the way a friend would, tell you what we’d do next, and show where every answer came from so you can look for yourself.</p></div></li>
       <li>{I["tick"]}<div><h3>Honest about what we don’t know</h3><p>We never call anything “safe.” When we can’t tell, or the official sources don’t cover something, we say so.</p></div></li>
       <li>{I["tick"]}<div><h3>You stay in charge</h3><p>We suggest next steps. You decide. Nothing is sent to anyone unless you press send.</p></div></li>
-      <li>{I["tick"]}<div><h3>Your information stays yours</h3><p>We don’t keep what you check, we hide private details before anything leaves your phone, and we never sell your data.</p></div></li>
+      <li>{I["tick"]}<div><h3>Your information stays yours</h3><p>We keep only a short record of what you check, never the words themselves, we hide private details before anything leaves your phone, and we never sell your data.</p></div></li>
       <li>{I["tick"]}<div><h3>Your peace of mind comes first</h3><p>Everything we suggest is meant to protect you and your money. That’s why we’ll never suggest paying a scammer anything, not even a smaller amount to make them go away.</p></div></li>
     </ul>
   </div>
@@ -790,8 +790,11 @@ def privacy_body():
         secs.append(f'<section class="pv-sec" id="{sid}" aria-labelledby="{sid}-h"><h3 id="{sid}-h">{title}</h3>{body}</section>')
     # The website itself is covered by the policy's own "Our website" section (app legal.ts, 2026-12-05).
     glance = [
-      ("tick", "We don’t keep what you check", "Your messages, pictures, links and questions are looked at, answered, and let go. We keep only the date and the result, so daily limits work."),
+      ("tick", "We don’t keep what you check", "Your messages, pictures, links and questions are looked at, answered and let go. Your conversation stays only on your phone."),
+      ("lock", "What we do keep", "Your email address, until you delete your account. And a short receipt of each check: the date, the kind and the result, never your words. Receipts are deleted after 90 days."),
+      ("mail", "Only if you choose", "Notes and questions you send us go to our team by email. We delete them within a year."),
       ("eyeoff", "Private details hidden first", "Before anything leaves your phone, we hide Social Security, Medicare and card numbers, passwords and codes."),
+      ("info", "Google’s AI", "It reads your words with private details already hidden. Google may keep them up to 55 days, only to stop misuse, and can’t use them to train its AI."),
       ("noad", "Never sold", "We never sell your information or use it for advertising."),
       ("link", "We never open your links", "Links are looked up on Google’s list of known dangerous websites. We never open them."),
       ("trusted", "Your trusted people stay with you", "Their names, mobile numbers and email addresses stay on your phone and are never sent to us."),
@@ -908,8 +911,8 @@ FAQS = [
   ]),
   ("Privacy", [
     ("Does ChatRetiree keep the messages I check?",
-     "<p>No. Your messages, pictures, links and questions are looked at, answered and let go.</p>"
-     "<p>Before anything leaves your phone, ChatRetiree hides Social Security, Medicare and card numbers, passwords and codes. Your conversations stay on your phone only.</p>"),
+     "<p>No. Your messages, pictures, links and questions are looked at, answered and let go, unless you choose to send one to us. We keep only a short receipt of each check (the date, the kind and the result, never your words) for 90 days, so daily limits work. Google’s AI reads your words with private details hidden first; Google may keep them up to 55 days, only to stop misuse, and can’t use them to train its AI.</p>"
+     "<p>Before anything leaves your phone, ChatRetiree hides Social Security, Medicare and card numbers, passwords and codes. Your conversations are kept only on your phone.</p>"),
     ("Does ChatRetiree sell my information?",
      "<p>No. We never sell your information, and we never share it with anyone for marketing.</p>"
      "<p><a href=\"../privacy/\">Read our privacy policy</a> for the full details, in plain words.</p>"),
@@ -1200,7 +1203,7 @@ Key facts:
 - ChatRetiree is an independent service run by ChatRetiree LLC. It is not part of or approved by Medicare, Social Security, the VA, the IRS or any other government agency. It shares general information, not legal, medical, tax or financial advice. Answers are made with help from AI, which can make mistakes; users should confirm important details with the official source.
 - Scam check: looks for common scam warning signs, checks links against Google Web Risk without opening them, and shows any official FTC, FBI, IRS, Social Security Inspector General or HHS scam warning a message looks like. It never calls a message "safe"; when it can't tell, it says so.
 - Benefits answers come only from official government guides (Medicare & You and Medicare.gov guides, Social Security publications, IRS publications, VA.gov, and official pages for SNAP, LIHEAP heating help, Lifeline and housing). Bank and money scam answers come from Consumer Financial Protection Bureau and FDIC consumer pages. Each answer cites its source. Personal plan questions go to free official help such as 1-800-MEDICARE, SHIP counselors, Social Security or the VA.
-- Privacy: submitted messages, pictures and links are not kept; private numbers are hidden on the phone before anything is sent; information is never sold or shared for marketing.
+- Privacy: ChatRetiree doesn't keep submitted messages, pictures, links or questions (only a record of the date, type and result for 90 days; Google, the AI provider, may keep the words up to 55 days for misuse checks); private numbers are hidden on the phone before anything is sent; information is never sold or shared for marketing.
 - Works in English and Spanish.
 - Contact: the form at {SITE}contact/
 
