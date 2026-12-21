@@ -6,6 +6,7 @@ that same shared list from the app's public-alerts function. It makes no AI call
 about anyone. Every item is checked again here before it can reach the page:
   - the original must be an https page on that agency's own alert pages,
   - no text with a link, phone number or email address (only the official original is ever linked),
+  - alerts that aren't about a scam (refunds, a company's fees) are left out,
   - fields are trimmed to the sizes the app allows.
 If the fetch fails or comes back empty, the last good copy in data/scam-alerts.json is kept.
 Usage: python3 tools/fetch_alerts.py   (exit 0 when the copy is current or unchanged, 1 when it failed)
@@ -29,6 +30,11 @@ PHONE = re.compile(r"(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}|\b1-?8\d\d-
 EMAIL = re.compile(r"[^\s@]+@[^\s@]+\.[a-z]{2,}", re.I)
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
+# Official alerts that aren't about a scam (refunds, a company's fees, taking images down). Same rule as
+# notAScamTitle() in the app's shared/alerts.ts: a title that names a scam, impostor or fake always stays.
+NOT_A_SCAM = re.compile(r"\bmay be eligible\b|\beligible (?:for|to)\b|\b(?:receive|get|claim) (?:your )?(?:money|refunds?|payments?)\b|\brefund checks?\b|\bhidden fees?\b|\bjunk fees?\b|\bcharged (?:renters|customers|consumers|people|shoppers)\b|\b(?:intimate|explicit) images?\b|\bsettlement\b|^ftc (?:says|sues|sued|sends|sent|takes action)\b", re.I)
+NAMES_A_SCAM = re.compile(r"\bscam|\bimpost[eo]r|\bimpersonat|\bpretend|\bphish|\bfake\b|\bfraud|\bsextortion\b", re.I)
+
 def clean(s, most):
     if not isinstance(s, str):
         return None
@@ -46,6 +52,8 @@ def check(a):
         return None
     title, summary = clean(a.get("title"), 300), clean(a.get("summary"), 700)
     day = a.get("publishedOn")
+    if title and NOT_A_SCAM.search(title) and not NAMES_A_SCAM.search(title):
+        return None
     if not title or not summary or not isinstance(day, str) or not DATE.match(day):
         return None
     lst = lambda k, n: [t for t in (clean(x, 200) for x in (a.get(k) or [])[:n] if isinstance(a.get(k), list)) if t]
