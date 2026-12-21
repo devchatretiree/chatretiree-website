@@ -7,7 +7,7 @@ import scams_page
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "65"
+VERSION = "66"
 
 def ico(body, fill=False):
     if fill:
@@ -847,7 +847,7 @@ BOT = f'''
     <h2 id="bot-what-h">What ChatRetiree is</h2>
     <div class="a-prose">
       <p>ChatRetiree is an app that helps retirees check a text, email or call that feels off, and get plain-language answers about Medicare, Social Security and other benefits. Its answers come only from official sources, like Medicare.gov, Social Security, the IRS, the VA and the FTC, and every answer quotes the official wording and shows where it came from.</p>
-      <p>Those agencies update their guides and pages, and some numbers change every year, like the Social Security raise or the Medicare Part B premium. Our page checker reads the official pages regularly, so answers stay current and never show an old number as this year’s.</p>
+      <p>Those agencies update their guides and pages, and some numbers change every year, like the Social Security raise or the Medicare Part B premium. Our page checker reads the official pages regularly, so answers in the app and the guides on this website stay current and never show an old number as this year’s.</p>
     </div>
   </div>
 </section>
@@ -1210,7 +1210,116 @@ GUIDES = [
    "sources": [("https://consumer.ftc.gov/articles/how-avoid-scam", "FTC: How to avoid a scam"),
                ("https://consumer.ftc.gov/articles/what-do-if-you-were-scammed", "FTC: What to do if you were scammed"),
                ("https://reportfraud.ftc.gov/", "FTC: ReportFraud.ftc.gov")]},
+  {"slug": "grandparent-scams", "short": "Grandparent and “bail money” scams", "reviewed": "2026-12-21",
+   "title": "Grandparent Scams: When a “Grandchild” Calls Needing Bail Money",
+   "desc": "A call from a grandchild in jail or in trouble who needs bail money fast? How grandparent and family emergency scams work, how to check, and what to do if you paid.",
+   "answer": "If someone calls saying a grandchild or other family member is in trouble and needs money fast, often for bail, hang up and call your family member yourself at a number you already know. It’s a common scam. Scammers can sound like someone you love, and they ask you to keep it secret and pay in ways that are hard to get back.",
+   "sections": [
+     ("How does a grandparent scam work?",
+      "<p>Someone calls, texts or emails saying they’re your grandchild, another family member or a close friend. They say they’re in trouble: in jail and needing bail, in a car accident, in the hospital, or stuck far from home. They need money right now.</p>"
+      "<p>Sometimes a second person gets on the line, saying they’re a lawyer, a police officer or a doctor, to make the story feel real. Scammers may know names and details from social media or a hacked email account. Some even use computer tools to copy a real person’s voice. But your family member isn’t really in trouble.</p>"),
+     ("What are the warning signs?",
+      "<ul><li>It’s urgent, and they say you’re the only one who can help.</li>"
+      "<li>They ask you to keep it a secret, so you won’t check with anyone.</li>"
+      "<li>The story pulls hard at your feelings, so you act before you check.</li>"
+      "<li>A “lawyer,” “officer” or “doctor” joins the call.</li>"
+      "<li>They want the money by wire transfer, cryptocurrency, a payment app, or gift cards with the numbers read to them. Some send a “courier” to pick up cash.</li></ul>"),
+     ("How can I check if the call is real?",
+      "<ul><li>Slow down. Hang up, or say you’ll call back. A real emergency can wait a few minutes while you check.</li>"
+      "<li>Call your family member at a phone number you already know is theirs.</li>"
+      "<li>Call someone else in the family or a close friend, even if the caller told you to keep it secret.</li>"
+      "<li>If you’re not sure, ask a question only the real person would know.</li></ul>"
+      "<p>The FTC explains more in " + ext("https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money", "Scammers use fake emergencies to steal your money") + ".</p>"),
+     ("I already sent money. What do I do?",
+      "<p>Act quickly. The sooner you act, the better. Contact the company you used to pay and tell them it was a scam:</p>"
+      "<ul><li><strong>Bank, card or wire transfer:</strong> call your bank, using the number on the back of your card.</li>"
+      "<li><strong>Gift cards:</strong> call the company that issued the card, and keep the card and receipt. <a href=\"../gift-card-scams/\">More about gift card scams</a>.</li>"
+      "<li><strong>A payment app:</strong> report it in the app and to the bank or card linked to it.</li></ul>"
+      f"<p>Don’t send any more money, even if they call back with a new reason. Then report it to the FTC at {REPORT}. It happens to loving, careful people every day, and it’s not your fault. <a href=\"../what-to-do-after-a-scam/\">See everything to do after a scam</a>.</p>"),
+     ("How can ChatRetiree help?",
+      "<p>If a call like this has you worried, tell ChatRetiree what the caller said. It tells you plainly what it found, shows any official warning that matches, and helps you send a note to someone you trust so you can decide together. "
+      "<a href=\"../../examples/scams/\">See sample questions about scams</a>.</p>"),
+   ],
+   "sources": [("https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money", "FTC: Scammers use fake emergencies to steal your money"),
+               ("https://www.consumerfinance.gov/ask-cfpb/what-are-some-common-types-of-fraud-and-scams-en-2092/", "CFPB: What are some common types of scams?"),
+               ("https://www.fdic.gov/consumer-resource-center/2025-07/scams-targeting-older-adults", "FDIC: Scams targeting older adults"),
+               ("https://consumer.ftc.gov/articles/what-do-if-you-were-scammed", "FTC: What to do if you were scammed"),
+               ("https://reportfraud.ftc.gov/", "FTC: ReportFraud.ftc.gov")]},
+
+  {"slug": "tech-support-scams", "short": "Fake virus warnings and tech support calls", "reviewed": "2026-12-21",
+   "title": "Is That Virus Warning Real? Fake Tech Support Pop-Ups and Calls",
+   "desc": "A pop-up says your computer has a virus and to call a number? How fake tech support pop-ups, calls and renewal emails work, and what to do if you let someone in or paid.",
+   "answer": "If a pop-up on your screen says your computer has a virus and tells you to call a number, don’t call. Real security warnings from tech companies never ask you to call a phone number, and real tech companies don’t call, text or email you out of the blue about a problem with your computer.",
+   "sections": [
+     ("How do tech support scams work?",
+      "<p>Scammers try to convince you your computer or phone has a virus or another problem. It often starts with a pop-up that looks like it’s from a well-known company, sometimes with loud sounds or a screen that seems frozen. Others call or text pretending to be a technician, or pay for search ads so their number shows up when you look for help.</p>"
+      "<p>Once you call, they ask to get into your computer from far away, “find” a problem, and charge you to fix it. They usually want gift cards, a wire or bank transfer, cryptocurrency or a payment app, because that money is hard to get back.</p>"),
+     ("What about emails saying my subscription renewed?",
+      "<p>That’s another version. An email or text says you were charged for a tech plan or antivirus renewal and to call within 24 hours to cancel. The “refund” they offer leads to more payments. If you’re not sure about a charge, contact the company using a phone number or website you already know is real, not one in the message.</p>"),
+     ("What should I do about a pop-up?",
+      "<ul><li>Don’t call the number, and don’t click anything inside the pop-up.</li>"
+      "<li>Slow down. A real threat won’t disappear while you take a breath.</li>"
+      "<li>If you’re worried, update your security software and run a scan.</li>"
+      "<li>For help, go to someone you trust, or a store or company you already know.</li></ul>"
+      "<p>The FTC explains more in " + ext("https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams", "How to spot, avoid and report tech support scams") + ".</p>"),
+     ("What if someone said they’re from the government?",
+      "<p>Some callers pass you to someone who says they’re a government official, who tells you to “protect” your money by moving it, withdrawing it, or turning it into gold or cash. That’s always a scam. Government agencies, including the FTC, will never threaten you or ask you to move your money to protect it. <a href=\"../social-security-and-medicare-scam-calls/\">More about fake government calls</a>.</p>"),
+     ("I let them into my computer or paid. What now?",
+      "<ul><li><strong>If you paid by card:</strong> call your card company or bank, using the number on the back of your card, and ask them to reverse the charges.</li>"
+      "<li><strong>If you paid another way:</strong> contact the company you used to pay right away. The FTC’s guide " + FTC_SCAMMED + " has the steps for each way of paying.</li>"
+      "<li><strong>If you gave them a username or password:</strong> change it right away, and anywhere else you used it.</li>"
+      "<li><strong>If they got into your computer:</strong> update your security software and run a scan.</li></ul>"
+      f"<p>Then report it to the FTC at {REPORT}. Never pay anyone who calls offering to get your money back. <a href=\"../what-to-do-after-a-scam/\">See everything to do after a scam</a>.</p>"),
+     ("How can ChatRetiree help?",
+      "<p>Take a picture of the pop-up or paste the message into ChatRetiree. It looks for these warning signs and tells you plainly what it found and what to do next, without opening any link in the message. "
+      "<a href=\"../../examples/check/\">See samples of real checks</a>.</p>"),
+   ],
+   "sources": [("https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams", "FTC: How to spot, avoid and report tech support scams"),
+               ("https://consumer.ftc.gov/consumer-alerts/2025/04/seemingly-urgent-security-messages-could-lead-tech-support-scams", "FTC: Seemingly urgent security messages could lead to tech support scams"),
+               ("https://consumer.ftc.gov/features/pass-it-on/impersonator-scams/tech-support-scams", "FTC: Tech support scams"),
+               ("https://consumer.ftc.gov/articles/what-do-if-you-were-scammed", "FTC: What to do if you were scammed"),
+               ("https://reportfraud.ftc.gov/", "FTC: ReportFraud.ftc.gov")]},
+
+  {"slug": "how-to-freeze-your-credit", "short": "How to freeze your credit", "reviewed": "2026-12-21",
+   "title": "How to Freeze Your Credit, for Free",
+   "desc": "A credit freeze stops anyone from opening new credit in your name. It’s free, it doesn’t hurt your credit score, and it lasts until you lift it. How to place one, step by step.",
+   "answer": "To freeze your credit, contact each of the three credit bureaus, Equifax, Experian and TransUnion, online or by phone. It’s free to place and to lift. A freeze stops anyone from opening a new credit account in your name, it doesn’t affect your credit score, and it lasts until you lift it.",
+   "sections": [
+     ("What does a credit freeze do?",
+      "<p>When a freeze is in place, nobody can open a new credit account in your name, like a credit card or a loan. That makes it much harder for an identity thief to use your information. You can still use the cards and accounts you already have.</p>"
+      "<p>A freeze is free to place and free to lift. It doesn’t affect your credit score, and it stays in place until you lift it.</p>"),
+     ("How do I freeze my credit?",
+      "<p>Contact all three credit bureaus. Each one needs its own freeze:</p>"
+      "<ul><li>" + ext("https://www.equifax.com/personal/credit-report-services/credit-freeze/", "Equifax credit freeze") + "</li>"
+      "<li>" + ext("https://www.experian.com/help/credit-freeze/", "Experian credit freeze") + "</li>"
+      "<li>" + ext("https://www.transunion.com/credit-freeze", "TransUnion credit freeze") + "</li></ul>"
+      "<p>Each bureau will ask you to prove who you are. Keep any PIN or password they give you somewhere secure, since you’ll need it to lift the freeze later.</p>"),
+     ("What if I need to apply for credit later?",
+      "<p>You can lift the freeze for a while when you need to, for example to apply for a loan, a new card, an apartment, insurance or a job. Ask the lender which bureau they use and lift the freeze there. Then freeze it again when you’re done. Lifting and placing it again is free.</p>"),
+     ("What’s the difference between a freeze and a fraud alert?",
+      "<p>A fraud alert doesn’t lock your credit. It tells businesses to check that it’s really you before they open a new account. It’s also free.</p>"
+      "<ul><li><strong>An initial fraud alert</strong> lasts one year, and you can renew it. You only contact one bureau, and it tells the other two.</li>"
+      "<li><strong>An extended fraud alert</strong> lasts seven years. It’s for people whose identity has been stolen and who have filed a report with the FTC or the police.</li></ul>"
+      "<p>The FTC explains both in " + ext("https://consumer.ftc.gov/articles/credit-freezes-and-fraud-alerts", "Credit freezes and fraud alerts") + ".</p>"),
+     ("How do I check my credit reports?",
+      "<p>You can get your credit reports from all three bureaus for free at " + ext("https://www.annualcreditreport.com/", "AnnualCreditReport.com") + ", the official site for free reports. Look for accounts you don’t recognize. If you find one, or think someone is using your information, " + IDT + " walks you through a recovery plan.</p>"),
+     ("How can ChatRetiree help?",
+      "<p>Ask ChatRetiree “How do I freeze my credit?” or tell it what happened, like a data breach letter or a scammer getting your Social Security number. It explains the steps in plain words, from official FTC and banking guides, and links straight to the right pages.</p>"),
+   ],
+   "sources": [("https://consumer.ftc.gov/articles/credit-freezes-and-fraud-alerts", "FTC: Credit freezes and fraud alerts"),
+               ("https://consumer.ftc.gov/articles/free-credit-reports", "FTC: Free credit reports"),
+               ("https://www.annualcreditreport.com/", "AnnualCreditReport.com"),
+               ("https://www.identitytheft.gov/", "FTC: IdentityTheft.gov"),
+               ("https://www.equifax.com/personal/credit-report-services/credit-freeze/", "Equifax: Credit freeze"),
+               ("https://www.experian.com/help/credit-freeze/", "Experian: Credit freeze"),
+               ("https://www.transunion.com/credit-freeze", "TransUnion: Credit freeze")]},
+
 ]
+
+def _reviewed_text(g):
+    import datetime
+    d = datetime.date.fromisoformat(g.get("reviewed", GUIDES_REVIEWED))
+    return f"{d.strftime('%B')} {d.day}, {d.year}"
 
 def guide_body(g):
     toc = "".join(f'<li><a href="#{_qid(h)}">{h}</a></li>' for h, _ in g["sections"])
@@ -1234,7 +1343,7 @@ def guide_body(g):
       <div class="g-answer"><p class="g-answer-label">The Short Answer</p><p>{g["answer"]}</p></div>
       {secs}
       <section class="pv-sec g-sources" aria-labelledby="src-{g["slug"]}"><h2 id="src-{g["slug"]}">Official sources</h2><ul>{srcs}</ul>
-        <p class="g-note">Last reviewed {GUIDES_REVIEWED_TEXT}. ChatRetiree is an independent service, not part of or approved by any government agency. This is general information, not legal or financial advice.</p></section>
+        <p class="g-note">Last reviewed {_reviewed_text(g)}. ChatRetiree is an independent service, not part of or approved by any government agency. This is general information, not legal or financial advice.</p></section>
       <section class="pv-sec" aria-labelledby="more-{g["slug"]}"><h2 id="more-{g["slug"]}">More guides</h2><ul>{others}</ul></section>
     </div>
   </div>
@@ -1356,7 +1465,7 @@ def guides_index():
 def guide_ld(g):
     url = f"{SITE}guides/{g['slug']}/"
     return [{"@type": "Article", "@id": url + "#article", "headline": g["title"], "description": g["desc"], "url": url,
-             "datePublished": GUIDES_REVIEWED, "dateModified": GUIDES_REVIEWED, "inLanguage": "en-US",
+             "datePublished": g.get("reviewed", GUIDES_REVIEWED), "dateModified": g.get("reviewed", GUIDES_REVIEWED), "inLanguage": "en-US",
              "author": {"@id": SITE + "#org"}, "publisher": {"@id": SITE + "#org"}, "image": SITE + "assets/social-card.jpg",
              "abstract": g["answer"], "citation": [u for u, _ in g["sources"]], "mainEntityOfPage": {"@id": url + "#page"}},
             {"@type": "BreadcrumbList", "itemListElement": [
@@ -1379,7 +1488,7 @@ page("terms", "Terms of Use", "The terms for using the ChatRetiree app and websi
 page("about", "About Us", "Why we built ChatRetiree, what we believe, and the official sources our answers come from.", ABOUT, "about")
 page("app", "Get the App", "ChatRetiree is coming soon to iPhone and Android. Find out when it’s ready.", GETAPP, "app", APP_LD)
 page("faq", "Questions and Answers", "Straight answers about ChatRetiree: how it checks a text for scams, where its Medicare and Social Security answers come from, and how it keeps your information private.", faq_body(), "faq", FAQ_LD)
-page("guides", "Guides: Scams, Social Security and Medicare in Plain Words", "Short, plain guides to common questions: is this text a scam, what to do if you’ve been scammed, fake Social Security and Medicare calls, and gift card scams.", guides_index(), "guides")
+page("guides", "Guides: Scams, Social Security and Medicare in Plain Words", "Short, plain guides to common questions: is this text a scam, what to do if you’ve been scammed, fake Social Security and Medicare calls, gift card and grandparent scams, fake virus warnings, and freezing your credit.", guides_index(), "guides")
 for _g in GUIDES:
     page(f"guides/{_g['slug']}", _g["title"], _g["desc"], guide_body(_g), "guides", guide_ld(_g))
 # "Scams going around": official warnings, refreshed daily by .github/workflows/scams-going-around.yml (tools/scams_page.py).
