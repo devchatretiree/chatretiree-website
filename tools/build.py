@@ -5,7 +5,7 @@ import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "61"
+VERSION = "63"
 
 def ico(body, fill=False):
     if fill:
@@ -198,7 +198,7 @@ def page(path, title, description, body, current="", schema=None):
     {nav("terms/", "Terms of Use", "terms")}
     {nav("guides/", "Guides", "guides")}
     {nav("faq/", "Questions and answers", "faq")}
-    <a href="{up}#partner">Partner with us</a>
+    {nav("organizations/", "Partner with us", "organizations")}
     {nav("contact/", "Contact us", "contact")}
   </nav>
   <small>ChatRetiree is an independent service, not part of or approved by Medicare, Social Security, the VA, the IRS or any other government agency. Our answers are made with help from AI and can be wrong. What we share is general information, not legal, medical, tax or financial advice.</small>
@@ -422,7 +422,7 @@ HOME = f'''
       <p class="h-lead">One simple place for what’s on your mind: check a message before you act, get straight answers about Medicare, Social Security, taxes and other benefits, and get help if a scam already happened. In plain words, from sources you can trust.</p>
       <div class="h-actions">
         <a class="btn h-btn-light" href="#help">See it in action{I["arrow"]}</a>
-        <a class="btn h-btn-ghost" href="#partner">Partner with us</a>
+        <a class="btn h-btn-ghost" href="organizations/">Partner with us</a>
       </div>
     </div>
     <div class="h-phones">
@@ -640,6 +640,7 @@ HOME = f'''
       <h2>For organizations</h2>
       <p>School districts, retiree associations, insurers, credit unions, and community and public groups: let’s talk about helping the people you serve stay a step ahead of scams.</p>
       {contact_form("partner", "Talk with us about partnering", icon="handshake")}
+      <a class="h-link" href="organizations/">How partnering works{I["arrow"]}</a>
     </div>
   </div>
 </section>
@@ -721,6 +722,7 @@ ABOUT = f'''
       <h2>For organizations</h2>
       <p>School districts, retiree associations, insurers, credit unions, and community and public groups: let’s talk about helping the people you serve.</p>
       {contact_form("partner", "Talk with us about partnering", icon="handshake")}
+      <a class="h-link" href="../organizations/">How partnering works{I["arrow"]}</a>
     </div>
   </div>
 </section>
@@ -775,6 +777,7 @@ CONTACT = f'''
       <h2>Partnering with us</h2>
       <p>If your organization looks after retirees or older adults and you’d like to work with us, we’d be glad to talk.</p>
       {contact_form("partner", "Talk with us about partnering", icon="handshake")}
+      <a class="h-link" href="../organizations/">How partnering works{I["arrow"]}</a>
     </div>
     <div class="c-card">
       <span class="store-ic">{I["info"]}</span>
@@ -1201,6 +1204,102 @@ def guide_body(g):
   </div>
 </section>'''
 
+# ---------- For organizations (/organizations/) ----------
+# Kevin 2026-12-21: a page for groups that serve retirees (credit unions, retiree associations, aging services,
+# senior living, libraries, churches). Rules: lead with the why, never talk down, no pricing or plan promises,
+# no plain email addresses, name kinds of groups only (no agency or company names that could imply endorsement).
+ORG_KINDS = [
+    ("Credit unions and community banks", "Your members already trust you with their money. Give them a quick way to check a text or call that claims to be from you, or from anyone else."),
+    ("Retired teacher and public employee groups", "Your members spent careers serving others. Help them get straight answers about Medicare, Social Security and retirement taxes."),
+    ("Aging services and senior programs", "Give the people you serve a place to check something any time of day, with answers that point back to official help like 1‑800‑MEDICARE and SHIP counselors."),
+    ("Senior living communities and senior centers", "One conversation can reach every resident or member, and families can share it too."),
+    ("Public libraries", "Many libraries already teach tech and scam-safety classes. ChatRetiree and our free guides fit right in."),
+    ("Churches and faith communities", "Older-adult ministries and parish nurses hear about scams first. Give them something simple to pass along."),
+]
+
+def orgs_body():
+    kinds = "".join(f'<li>{I["tick"]}<div><h3>{h}</h3><p>{p}</p></div></li>' for h, p in ORG_KINDS)
+    guides = "".join(f'<li><a href="../guides/{g["slug"]}/">{g["title"]}</a></li>' for g in GUIDES)
+    return f'''
+<section class="a-hero" aria-labelledby="org-h">
+  <div class="wrap">
+    <p class="h-eyebrow">For Organizations</p>
+    <h1 id="org-h">Help the people you serve cut through the noise.</h1>
+    <p class="a-lead">Retirees know how to figure things out. What’s changed is the flood of fake texts, look-alike emails, robocalls and fine print. ChatRetiree makes the trustworthy answers easy to reach and quick to check, and we’d like to work with the groups people already trust.</p>
+    <div class="h-actions"><a class="btn h-btn-light" href="#talk">Talk with us about partnering{I["arrow"]}</a><a class="btn h-btn-ghost" href="../assets/chatretiree-for-organizations.pdf" download>Download a one-page handout (PDF)</a></div>
+  </div>
+</section>
+
+<section class="a-sec" aria-labelledby="org-what-h">
+  <div class="wrap a-split">
+    <h2 id="org-what-h">What ChatRetiree does</h2>
+    <div class="a-prose">
+      <p>It works like a knowledgeable friend in one simple chat. Someone can paste a text or email that feels off, or describe a call, and get a calm second look before they act. They can ask about Medicare, Social Security, taxes and other benefits in their own words and get plain answers. And if a scam already happened, it walks them through the next steps.</p>
+      <p>It never calls anything “safe.” When it can’t tell, it says so and points to another way to check. The person always decides what to do.</p>
+      <p><a class="h-link" href="../#help">See real screens from the app{I["arrow"]}</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="a-sec a-tint" aria-labelledby="org-who-h">
+  <div class="wrap">
+    <p class="h-eyebrow">Who It’s For</p>
+    <h2 id="org-who-h">Groups we’d love to work with</h2>
+    <ul class="a-promises">{kinds}</ul>
+  </div>
+</section>
+
+<section class="a-sec" aria-labelledby="org-trust-h">
+  <div class="wrap">
+    <p class="h-eyebrow">Why You Can Trust It</p>
+    <h2 id="org-trust-h">Built so you can recommend it with confidence</h2>
+    <ul class="a-promises">
+      <li>{I["tick"]}<div><h3>Official sources only</h3><p>Benefits answers come only from the official guides of the agency in charge, like Medicare, Social Security, the IRS or the VA. Scam warnings come from official sources like the FTC and the FBI. Every answer shows where it came from. <a href="../about/#src-h">See the full list</a>.</p></div></li>
+      <li>{I["tick"]}<div><h3>Private by design</h3><p>We don’t keep the messages, pictures, links or questions people check. Private details like Social Security, Medicare and card numbers are hidden on the phone before anything is sent. <a href="../privacy/">Read our privacy policy</a>.</p></div></li>
+      <li>{I["tick"]}<div><h3>Nothing about your members comes to you</h3><p>Partnering never means sharing what anyone checks or asks, with you or anyone else. We don’t keep it ourselves.</p></div></li>
+      <li>{I["tick"]}<div><h3>Never for sale</h3><p>We never sell anyone’s information or pass it along to anyone who wants to market to them.</p></div></li>
+      <li>{I["tick"]}<div><h3>Honest about its limits</h3><p>Answers are made with help from AI and can be wrong, so we say so plainly. For questions about someone’s own plan or benefits, we point them to free official help that can look at their situation.</p></div></li>
+      <li>{I["tick"]}<div><h3>Made for older adults</h3><p>Large, readable text, big buttons, plain words, and it works in English and Spanish.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="a-sec" aria-labelledby="org-how-h">
+  <div class="wrap">
+    <p class="h-eyebrow">How Partnering Works</p>
+    <h2 id="org-how-h">Four simple steps, shaped around your members</h2>
+    <ol class="a-promises a-steps">
+      <li><span class="a-num" aria-hidden="true">1</span><div><h3>Reach out</h3><p>Send a short note with the form below. A real person on our team reads it and writes back.</p></div></li>
+      <li><span class="a-num" aria-hidden="true">2</span><div><h3>Tell us about your members</h3><p>What they ask about most, the scams they’re running into, and how you already reach them, like a newsletter, a class, a members’ page or the front desk.</p></div></li>
+      <li><span class="a-num" aria-hidden="true">3</span><div><h3>Plan it together</h3><p>We work out the simplest way to bring ChatRetiree to your members, in a way that fits how your group already works.</p></div></li>
+      <li><span class="a-num" aria-hidden="true">4</span><div><h3>Share something helpful right away</h3><p>Our free guides and one-page handout are ready to link to, print or pass along today.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="a-sec a-tint" aria-labelledby="org-guides-h">
+  <div class="wrap a-split">
+    <h2 id="org-guides-h">Free guides you can share now</h2>
+    <div class="a-prose">
+      <p>Short, plain guides from official sources, good for a newsletter, a handout or a members’ page:</p>
+      <ul class="a-src">{guides}</ul>
+      <p>Want something to print or email? <a href="../assets/chatretiree-for-organizations.pdf" download>Download our one-page handout (PDF)</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="h-end" aria-label="Talk with us">
+  <div class="wrap">
+    <div class="h-end-card" id="talk">
+      <p class="h-eyebrow">Partner with Us</p>
+      <h2>Let’s talk</h2>
+      <p>Tell us a little about your organization and the people you serve. We’ll write back by email.</p>
+      {contact_form("partner", "Talk with us about partnering", icon="handshake", open_=True)}
+    </div>
+  </div>
+</section>
+'''
+
 def guides_index():
     cards = "".join(f'''<div class="c-card"><h2><a class="g-card-link" href="{g["slug"]}/">{g["title"]}</a></h2><p>{g["answer"].split(". ")[0].rstrip(".")}.</p>
       <a class="h-link" href="{g["slug"]}/" aria-hidden="true" tabindex="-1">Read the guide{I["arrow"]}</a></div>''' for g in GUIDES)
@@ -1246,6 +1345,7 @@ page("faq", "Questions and Answers", "Straight answers about ChatRetiree: how it
 page("guides", "Guides: Scams, Social Security and Medicare in Plain Words", "Short, plain guides to common questions: is this text a scam, what to do if you’ve been scammed, fake Social Security and Medicare calls, and gift card scams.", guides_index(), "guides")
 for _g in GUIDES:
     page(f"guides/{_g['slug']}", _g["title"], _g["desc"], guide_body(_g), "guides", guide_ld(_g))
+page("organizations", "For Organizations: Help Retirees Spot Scams and Find Official Answers", "For credit unions, retiree groups, senior programs, senior living, libraries and churches: how ChatRetiree helps the people you serve check a scam and find official answers, and how partnering works.", orgs_body(), "organizations")
 page("contact", "Contact Us", "Questions, ideas or something not working? Get in touch with the ChatRetiree team.", CONTACT, "contact")
 page("bot", "About Our Page Checker", "ChatRetiree-SourceCheck reads a fixed list of official pages, most about once a week, so ChatRetiree’s answers stay current. What it reads, why, and how to reach us.", BOT)
 page("404", "Page Not Found", "We couldn’t find that page.", NOT_FOUND)
@@ -1284,7 +1384,7 @@ Key facts:
 
 ## Main pages
 - [Home]({SITE}): What ChatRetiree does, with real screens from the app.
-{_section("about")}{_section("faq")}{_section("guides")}{_section("app")}{_section("contact")}
+{_section("about")}{_section("faq")}{_section("guides")}{_section("app")}{_section("organizations")}{_section("contact")}
 ## Samples from the app
 {_section("examples/")}
 ## Common questions

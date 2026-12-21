@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- One-page handout for organizations (Kevin 2026-12-21). Make the PDF with: node tools/make-handout.mjs
+     Keep it true to the /organizations/ page: no pricing or plan promises, no email addresses, kinds of groups only. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ChatRetiree for organizations</title>
+<style>
+@font-face{font-family:"Inter";src:url(../assets/fonts/Inter_400Regular.woff2);font-weight:400}
+@font-face{font-family:"Inter";src:url(../assets/fonts/Inter_600SemiBold.woff2);font-weight:600}
+@font-face{font-family:"Inter";src:url(../assets/fonts/Inter_700Bold.woff2);font-weight:700 900}
+@font-face{font-family:"Brand";src:url(../assets/fonts/PlusJakartaSans_500Medium.woff2);font-weight:500}
+@font-face{font-family:"Brand";src:url(../assets/fonts/PlusJakartaSans_800ExtraBold.woff2);font-weight:800}
+@page{size:Letter;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{width:8.5in;height:11in;overflow:hidden;font:400 11.5pt/1.45 "Inter",sans-serif;color:#14202A;background:#F7F1E9;display:flex;flex-direction:column}
+h1,h2,h3,p,ul,ol{margin:0}
+.hero{background:radial-gradient(420px 260px at 92% 0%,rgba(255,197,110,.28),transparent 65%),linear-gradient(170deg,#1B2147 0%,#2B2F63 60%,#3A3566 100%);color:#fff;padding:.38in .6in .32in;display:flex;gap:.35in;align-items:center}
+.hero-copy{flex:1}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Brand";font-size:20pt;color:#fff}
+.brand img{width:40px;height:40px;border-radius:10px}
+.brand b{font-weight:800}.brand span{font-weight:500}
+.eyebrow{margin-top:14px;font-weight:700;font-size:11pt;color:#FFD58A}
+h1{margin-top:4px;font-size:23pt;line-height:1.1;letter-spacing:-.02em;font-weight:800}
+.lead{margin-top:10px;font-size:11pt;color:#E8E8F4}
+.phone{width:1.55in;height:2.25in;overflow:hidden;flex-shrink:0;border-radius:22px 22px 14px 14px;padding:6px 6px 0;background:#0E1230;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.phone img{display:block;width:100%;border-radius:17px 17px 0 0}
+.body{padding:.24in .6in 0;flex:1}
+h2{font-size:14pt;font-weight:800;letter-spacing:-.01em;color:#2B2F63}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.card{background:#fff;border:1px solid #E9E1D6;border-radius:14px;padding:12px 14px}
+.card h3{font-size:11.5pt;font-weight:700}
+.card p{margin-top:3px;font-size:9.5pt;color:#3D4950}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:.3in;margin-top:.2in}
+ul.ticks{list-style:none;padding:0;margin-top:8px}
+ul.ticks li{position:relative;padding-left:20px;margin-top:4px;font-size:10pt;line-height:1.38}
+ul.ticks li::before{content:"";position:absolute;left:0;top:4px;width:12px;height:12px;border-radius:50%;background:#2B2F63;box-shadow:inset 0 0 0 3px #E8E8F4}
+ul.ticks b{font-weight:700}
+ol.steps{padding-left:20px;margin-top:8px}
+ol.steps li{margin-top:4px;font-size:10pt;line-height:1.38}
+.cta{margin:.2in .6in 0;background:#fff;border:1px solid #E9E1D6;border-left:6px solid #E8A84C;border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.cta p{font-size:11pt}
+.cta .url{font-weight:800;font-size:15pt;color:#2B2F63;white-space:nowrap}
+.foot{padding:.18in .6in .32in;font-size:8pt;color:#3D4950}
+.foot p+p{margin-top:3px}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="brand"><img src="../assets/icon.png" alt=""><div><b>Chat</b><span>Retiree</span></div></div>
+    <p class="eyebrow">For organizations that serve retirees</p>
+    <h1>Help the people you serve cut through the noise.</h1>
+    <p class="lead">Retirees know how to figure things out. What’s changed is the flood of fake texts, look-alike emails, robocalls and fine print. ChatRetiree makes trustworthy answers easy to reach and quick to check.</p>
+  </div>
+  <div class="phone"><img src="../assets/app/home.webp" alt=""></div>
+</section>
+
+<div class="body">
+  <h2>One simple chat, like a knowledgeable friend</h2>
+  <div class="three">
+    <div class="card"><h3>Check before you act</h3><p>Paste a text or email that feels off, or describe a call, and get a calm second look. It never calls anything “safe.”</p></div>
+    <div class="card"><h3>Benefits in plain words</h3><p>Ask about Medicare, Social Security, taxes and other benefits in your own words. Answers come from official guides.</p></div>
+    <div class="card"><h3>Help after a scam</h3><p>Clear next steps from official sources like the FTC, so nobody has to figure it out alone.</p></div>
+  </div>
+
+  <div class="two">
+    <div>
+      <h2>Why you can recommend it</h2>
+      <ul class="ticks">
+        <li><b>Official sources only.</b> Medicare, Social Security, the IRS, the VA, the FTC, the FBI and others. Every answer shows where it came from.</li>
+        <li><b>Private by design.</b> We don’t keep what people check. Private numbers are hidden on the phone before anything is sent.</li>
+        <li><b>Nothing about members is shared.</b> Not with your group, not with anyone. Information is never sold.</li>
+        <li><b>Honest about its limits.</b> It says when it isn’t sure, and points to free official help for personal questions.</li>
+        <li><b>Made for older adults.</b> Large text, big buttons, plain words, English and Spanish.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Groups we’d love to work with</h2>
+      <ul class="ticks">
+        <li>Credit unions and community banks</li>
+        <li>Retired teacher and public employee groups</li>
+        <li>Aging services and senior programs</li>
+        <li>Senior living communities and senior centers</li>
+        <li>Public libraries</li>
+        <li>Churches and faith communities</li>
+      </ul>
+      <h2 style="margin-top:12px">How partnering works</h2>
+      <ol class="steps">
+        <li><b>Reach out</b> with the short form on our website.</li>
+        <li><b>Tell us about your members</b> and how you reach them.</li>
+        <li><b>Plan it together:</b> the simplest way to bring ChatRetiree to them.</li>
+        <li><b>Share our free guides</b> and this handout today.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="cta">
+  <p><b>Let’s talk.</b> Learn more and reach our team with the short form on our page for organizations.</p>
+  <p class="url">chatretiree.com/organizations</p>
+</div>
+
+<div class="foot">
+  <p>Free guides to share with your members: chatretiree.com/guides</p>
+  <p>ChatRetiree is an independent service, not part of or approved by Medicare, Social Security, the VA, the IRS or any other government agency. Answers are made with help from AI and can be wrong. General information, not legal, medical, tax or financial advice. © 2026 ChatRetiree LLC.</p>
+</div>
+</body>
+</html>
