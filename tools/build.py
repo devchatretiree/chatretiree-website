@@ -5,7 +5,7 @@ import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "61"
+VERSION = "63"
 
 def ico(body, fill=False):
     if fill:
@@ -87,6 +87,8 @@ I = {
   "phone": ico('<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/>'),
   "heart": ico('<path d="M12 20s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/>'),
   "paste": ico('<rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 11h6M9 15h4"/>'),
+  "menu": '<svg class="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  "close": '<svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   "arrow": ico('<path d="M5 12h14M13 6l6 6-6 6"/>'),
   "back": ico('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
   "info": ico('<circle cx="12" cy="12" r="9.5"/><path d="M12 11v5M12 7.5h.01"/>'),
@@ -108,6 +110,17 @@ SITE = "https://chatretiree.com/"
 # Where invited testers sign in to the app (its web version). Invite-only: people who weren't invited get a kind
 # message there. Change this one line when the app moves to its own address (for example app.chatretiree.com).
 APP_SIGN_IN = "https://app.chatretiree.com/sign-in"
+# The Menu button in the top bar (Kevin 2026-12-21: "There isn't a menu on the site").
+# (link, label, key). Keep it short: big rows, one tap each. A new main page gets one line here, in this order:
+# Home, Guides, Scams going around, For organizations, About us, Questions and answers, then Sign in and
+# Get the app at the bottom (they're added in page()).
+MENU = [
+    ("", "Home", "home"),
+    ("guides/", "Guides", "guides"),
+    ("about/", "About us", "about"),
+    ("faq/", "Questions and answers", "faq"),
+    ("contact/", "Contact us", "contact"),
+]
 PAGES = []  # (path, title, description), filled by page() for sitemap.xml and llms.txt
 
 def ld(obj):
@@ -126,6 +139,10 @@ def page(path, title, description, body, current="", schema=None):
         cur = ' aria-current="page"' if key == current else ""
         c = f' class="{cls}"' if cls else ""
         return f'<a href="{up}{href}"{cur}{c}>{label}</a>'
+    menu_items = "\n      ".join(
+        f'<li><a href="{up or './'}"{' aria-current="page"' if path=="" else ""}>{label}{I["arrow"]}</a></li>' if href == "" else
+        f'<li><a href="{up}{href}"{' aria-current="page"' if key == current else ""}>{label}{I["arrow"]}</a></li>'
+        for href, label, key in MENU)
     extra_head = f'<script src="{up}assets/examples.js?v={VERSION}"></script>' if path.startswith("examples/") else ""
     full_title = title if title.startswith("ChatRetiree") else f"{title} · ChatRetiree"
     url = SITE if path == "" else f"{SITE}{path}/"
@@ -175,13 +192,19 @@ def page(path, title, description, body, current="", schema=None):
   <a class="brand" href="{up or './'}" aria-label="ChatRetiree home">{LOGO}<span><b>Chat</b>Retiree</span></a>
   <nav class="nav" aria-label="Main">
     <a class="nav-home" href="{up or './'}"{' aria-current="page"' if path=="" else ""}>Home</a>
-    <a class="nav-signin" href="{APP_SIGN_IN}" rel="nofollow">Sign in</a>
+    {nav("guides/", "Guides", "guides", "hide-sm")}
     {nav("about/", "About", "about", "hide-sm")}
-    {nav("privacy/", "Privacy", "privacy", "hide-sm")}
-    {nav("contact/", "Contact", "contact", "hide-sm")}
+    <a class="nav-signin" href="{APP_SIGN_IN}" rel="nofollow">Sign in</a>
     <a class="get-app" href="{up}app/"{' aria-current="page"' if current=="app" else ""}>Get the app</a>
     <button class="theme" type="button" hidden aria-label="Switch to dark" aria-pressed="false">{I["moon"]}{I["sun"]}</button>
+    <button class="menu-btn" type="button" hidden aria-expanded="false" aria-controls="site-menu">{I["menu"]}{I["close"]}<span>Menu</span></button>
   </nav>
+  <div class="menu" id="site-menu" hidden>
+    <nav aria-label="Menu"><ul>
+      {menu_items}
+      <li class="menu-signin"><a href="{APP_SIGN_IN}" rel="nofollow">Sign in<small>If you were invited to try the app</small>{I["arrow"]}</a></li>
+    </ul></nav>
+  </div>
 </div></header>
 <main id="main">
 {body}

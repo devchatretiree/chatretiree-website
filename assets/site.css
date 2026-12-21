@@ -946,3 +946,32 @@ html{scroll-padding-top:96px}
 @media (max-width:600px){.top .brand span{display:none}.nav{gap:2px}.nav a.nav-signin{padding:0 10px}}
 @media (max-width:360px){.nav a.nav-signin{padding:0 8px}.nav a.get-app{padding:0 12px;margin-left:2px}}
 @media (max-width:940px){.nav .hide-sm{display:none}}
+
+/* ===== Menu (Kevin 2026-12-21: "There isn't a menu on the site") =====
+   One labeled Menu button in the top bar opens big, one-tap rows. Solid colors, no frosted blur (iPhone Safari).
+   Without JavaScript the button stays hidden and the bar keeps its Sign in link; the footer lists every page. */
+.top .wrap{position:relative}
+.menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:0 18px 0 14px;margin-left:6px;border-radius:999px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);font-family:"Inter",sans-serif;font-weight:700;font-size:18px;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.menu-btn[hidden]{display:none}
+.menu-btn svg{width:24px;height:24px;flex-shrink:0}
+.menu-btn .i-close,.menu-btn[aria-expanded="true"] .i-menu{display:none}
+.menu-btn[aria-expanded="true"] .i-close{display:block}
+.menu-btn[aria-expanded="true"],.menu-btn:hover{background:var(--accent-soft)}
+.menu-btn:focus-visible,.menu a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.menu{position:absolute;top:calc(100% + 7px);right:max(12px,env(safe-area-inset-right,0px));width:min(420px,calc(100vw - 24px));max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow:auto;overscroll-behavior:contain;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 48px rgba(20,32,42,.18);padding:8px;z-index:30}
+.menu[hidden]{display:none}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li + li{border-top:1px solid var(--line)}
+.menu a{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 16px;border-radius:16px;color:var(--ink);text-decoration:none;font-family:"Inter",sans-serif;font-weight:700;font-size:21px;line-height:1.25}
+.menu a small{display:block;flex-basis:100%;order:2;font-weight:400;font-size:17px;color:var(--ink2);margin-top:2px}
+.menu li.menu-signin a{flex-wrap:wrap;row-gap:0}
+.menu a svg{width:22px;height:22px;margin-left:auto;color:var(--accent);flex-shrink:0}
+.menu li.menu-signin a svg{order:1}
+.menu a:hover{background:var(--accent-soft)}
+.menu a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+.menu a[aria-current="page"]::after{content:"You are here";order:3;flex-basis:100%;font-weight:400;font-size:17px;color:var(--ink2)}
+.menu a[aria-current="page"]{flex-wrap:wrap;row-gap:0}
+/* Phones: logo, Get the app, light/dark and Menu. Home, Guides, About and Sign in move into the menu. */
+@media (max-width:600px){html.js .nav a.nav-signin{display:none}.menu-btn{padding:0 14px 0 12px}.top .theme{margin-left:2px}}
+@media (max-width:360px){.menu-btn{padding:0 12px 0 10px;font-size:17px}.menu-btn svg{width:22px;height:22px}}
+@media (min-width:601px){.menu li.menu-signin{display:none}.menu li.menu-signin + li,.menu li:has(+ .menu-signin){border:0}}
