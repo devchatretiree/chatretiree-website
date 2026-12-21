@@ -996,3 +996,30 @@ html{scroll-padding-top:96px}
   .h-start a:active{background:#FFF6DF}
   .h-start a:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
 }
+
+/* ---------- Scams going around (/scams-going-around/) ---------- */
+.sg-updated{margin-top:18px;color:var(--deep-ink2);font-size:18px}
+.sg-layout{display:grid;gap:28px}
+@media (min-width:980px){.sg-layout{grid-template-columns:minmax(0,1fr) 340px;align-items:start}.sg-side{position:sticky;top:96px}}
+.sg-list{display:grid;gap:20px;min-width:0}
+.sg-card{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:28px 24px;box-shadow:var(--shadow);scroll-margin-top:96px}
+@media (min-width:700px){.sg-card{padding:36px 40px}}
+.sg-meta{font-size:17px;color:var(--ink2);font-weight:700}
+.sg-card h2{margin-top:10px;font-size:clamp(24px,3vw,30px);line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
+.sg-official{margin-top:8px;font-size:17px;color:var(--ink2);font-style:italic}
+.sg-sum{margin-top:14px;font-size:20px;line-height:1.55;color:var(--ink)}
+.sg-more{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}
+.sg-more summary{cursor:pointer;min-height:56px;display:flex;align-items:center;font-size:19px;font-weight:700;color:var(--accent);list-style:none}
+.sg-more summary::-webkit-details-marker{display:none}
+.sg-more summary::after{content:"+";margin-left:auto;font-size:28px;line-height:1}
+.sg-more[open] summary::after{content:"–"}
+.sg-more-in h3{margin-top:12px;font-size:19px;color:var(--ink)}
+.sg-more-in ul{margin:8px 0 6px;padding-left:1.2em;font-size:19px;line-height:1.55;color:var(--ink)}
+.sg-more-in li+li{margin-top:6px}
+.sg-orig{margin-top:16px;display:inline-flex;min-height:56px;align-items:center}
+.sg-side{display:grid;gap:20px}
+.sg-help h2{font-size:24px;line-height:1.25;color:var(--ink)}
+.sg-help p{margin:10px 0 18px;font-size:19px;line-height:1.5;color:var(--ink2)}
+.sg-band{display:flex;align-items:center;gap:16px;margin-bottom:28px;padding:24px 28px;min-height:56px;border-radius:24px;background:var(--glow-soft);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:19px;line-height:1.45}
+.sg-band b{display:block;font-size:22px;margin-bottom:4px}
+.sg-band svg{margin-left:auto;flex:none;width:24px;height:24px;color:var(--accent)}
