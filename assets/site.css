@@ -443,7 +443,7 @@ footer{margin-top:0;background:var(--sunk);border-top:1px solid var(--hair);padd
 .a-tint h2{margin-top:12px}
 .a-prose{min-width:0;max-width:36em}
 .a-prose p{font-size:21px;color:var(--ink2)}
-.a-prose p + p,.a-prose ul + p{margin-top:18px}
+.a-prose p + p,.a-prose ul + p,.a-prose ol + p{margin-top:18px}
 .a-src{margin:18px 0 0;padding-left:24px}
 .a-src li{margin-top:10px}
 .a-promises{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:20px}
