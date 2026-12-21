@@ -89,6 +89,7 @@ I = {
   "paste": ico('<rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 11h6M9 15h4"/>'),
   "menu": '<svg class="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   "close": '<svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  "book": ico('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8.5 7.5h7"/>'),
   "arrow": ico('<path d="M5 12h14M13 6l6 6-6 6"/>'),
   "back": ico('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
   "info": ico('<circle cx="12" cy="12" r="9.5"/><path d="M12 11v5M12 7.5h.01"/>'),
@@ -442,6 +443,12 @@ HOME = f'''
       <a class="h-pill" href="app/">{I["phone"]}Coming soon to iPhone and Android{I["arrow"]}</a>
       <div class="porch" aria-hidden="true"><span class="porch-halo"></span>{GLOW}</div>
       <h1 id="hero-h"><span>Always home.</span> <span>Always here to help.</span></h1>
+      <p class="h-lead-sm">Check a message before you act. Get plain answers from official sources.</p>
+      <nav class="h-start" aria-label="Where to start">
+        <a href="examples/check/"><span class="h-start-ic">{I["check"]}</span><span>Is this a scam?<small>See how we check a text or call</small></span>{I["arrow"]}</a>
+        <a href="examples/medicare/"><span class="h-start-ic">{I["medicare"]}</span><span>Medicare and Social Security<small>See plain answers</small></span>{I["arrow"]}</a>
+        <a href="guides/"><span class="h-start-ic">{I["book"]}</span><span>Free guides<small>What to do, step by step</small></span>{I["arrow"]}</a>
+      </nav>
       <p class="h-lead">One simple place for what’s on your mind: check a message before you act, get straight answers about Medicare, Social Security, taxes and other benefits, and get help if a scam already happened. In plain words, from sources you can trust.</p>
       <div class="h-actions">
         <a class="btn h-btn-light" href="#help">See it in action{I["arrow"]}</a>
