@@ -443,7 +443,7 @@ footer{margin-top:0;background:var(--sunk);border-top:1px solid var(--hair);padd
 .a-tint h2{margin-top:12px}
 .a-prose{min-width:0;max-width:36em}
 .a-prose p{font-size:21px;color:var(--ink2)}
-.a-prose p + p,.a-prose ul + p{margin-top:18px}
+.a-prose p + p,.a-prose ul + p,.a-prose ol + p{margin-top:18px}
 .a-src{margin:18px 0 0;padding-left:24px}
 .a-src li{margin-top:10px}
 .a-promises{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:20px}
@@ -452,6 +452,7 @@ footer{margin-top:0;background:var(--sunk);border-top:1px solid var(--hair);padd
 .a-promises svg{width:30px;height:30px;flex-shrink:0;color:var(--accent);margin-top:2px}
 .a-promises h3{font-size:23px}
 .a-promises p{margin-top:6px;color:var(--ink2)}
+.a-steps .a-num{flex-shrink:0;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accent);color:var(--accent-ink);font-family:"Inter",sans-serif;font-weight:800;font-size:20px}
 /* Phone screens "write out" when they scroll into view (added by site.js; nothing hidden without it) */
 .h-ph-screen{position:relative}
 .h-cover{position:absolute;left:0;right:0;bottom:0;background:#F7F1E9;z-index:1;--d:.2s}
@@ -946,3 +947,52 @@ html{scroll-padding-top:96px}
 @media (max-width:600px){.top .brand span{display:none}.nav{gap:2px}.nav a.nav-signin{padding:0 10px}}
 @media (max-width:360px){.nav a.nav-signin{padding:0 8px}.nav a.get-app{padding:0 12px;margin-left:2px}}
 @media (max-width:940px){.nav .hide-sm{display:none}}
+
+/* ===== Menu (Kevin 2026-12-21: "There isn't a menu on the site") =====
+   One labeled Menu button in the top bar opens big, one-tap rows. Solid colors, no frosted blur (iPhone Safari).
+   Without JavaScript the button stays hidden and the bar keeps its Sign in link; the footer lists every page. */
+.top .wrap{position:relative}
+.menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:0 18px 0 14px;margin-left:6px;border-radius:999px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);font-family:"Inter",sans-serif;font-weight:700;font-size:18px;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.menu-btn[hidden]{display:none}
+.menu-btn svg{width:24px;height:24px;flex-shrink:0}
+.menu-btn .i-close,.menu-btn[aria-expanded="true"] .i-menu{display:none}
+.menu-btn[aria-expanded="true"] .i-close{display:block}
+.menu-btn[aria-expanded="true"],.menu-btn:hover{background:var(--accent-soft)}
+.menu-btn:focus-visible,.menu a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.menu{position:absolute;top:calc(100% + 7px);right:max(12px,env(safe-area-inset-right,0px));width:min(420px,calc(100vw - 24px));max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow:auto;overscroll-behavior:contain;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 48px rgba(20,32,42,.18);padding:8px;z-index:30}
+.menu[hidden]{display:none}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li + li{border-top:1px solid var(--line)}
+.menu a{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 16px;border-radius:16px;color:var(--ink);text-decoration:none;font-family:"Inter",sans-serif;font-weight:700;font-size:21px;line-height:1.25}
+.menu a small{display:block;flex-basis:100%;order:2;font-weight:400;font-size:17px;color:var(--ink2);margin-top:2px}
+.menu li.menu-signin a{flex-wrap:wrap;row-gap:0}
+.menu a svg{width:22px;height:22px;margin-left:auto;color:var(--accent);flex-shrink:0}
+.menu li.menu-signin a svg{order:1}
+.menu a:hover{background:var(--accent-soft)}
+.menu a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+.menu a[aria-current="page"]::after{content:"You are here";order:3;flex-basis:100%;font-weight:400;font-size:17px;color:var(--ink2)}
+.menu a[aria-current="page"]{flex-wrap:wrap;row-gap:0}
+/* Phones: logo, Get the app, light/dark and Menu. Home, Guides, About and Sign in move into the menu. */
+@media (max-width:600px){html.js .nav a.nav-signin{display:none}.menu-btn{padding:0 14px 0 12px}.top .theme{margin-left:2px}}
+@media (max-width:360px){.menu-btn{padding:0 12px 0 10px;font-size:17px}.menu-btn svg{width:22px;height:22px}}
+@media (min-width:601px){.menu li.menu-signin{display:none}.menu li.menu-signin + li,.menu li:has(+ .menu-signin){border:0}}
+
+/* ===== Home first screen on phones (Kevin 2026-12-21: "hard to see what to do if you don't scroll") =====
+   Phones show the slogan, one short line and three big next steps right away. The "Coming soon" pill (Get the app is
+   in the top bar), the porch light, the long paragraph and the two buttons are left for bigger screens. Solid cards, no blur. */
+.h-lead-sm,.h-start{display:none}
+@media (max-width:699px){
+  .h-hero-in{padding-top:28px}
+  .h-hero .h-pill,.h-hero .porch,.h-hero .h-lead,.h-hero .h-actions{display:none}
+  .h-hero h1{margin-top:0;font-size:clamp(34px,10.2vw,42px)}
+  .h-lead-sm{display:block;margin-top:12px;font-size:20px;line-height:1.45;color:var(--sky-ink2)}
+  .h-start{display:grid;gap:10px;margin-top:18px}
+  .h-start a{display:flex;align-items:center;gap:14px;min-height:68px;padding:10px 14px;border-radius:20px;background:#FFFFFF;color:#14202A;text-decoration:none;font-family:"Inter",sans-serif;font-weight:700;font-size:19px;line-height:1.25;box-shadow:0 6px 18px rgba(20,32,42,.16)}
+  .h-start a small{display:block;margin-top:2px;font-weight:400;font-size:16px;color:#3D4950}
+  .h-start a > span:nth-child(2){flex:1;min-width:0}
+  .h-start a > svg{width:22px;height:22px;color:#2B2F63;flex-shrink:0}
+  .h-start-ic{width:44px;height:44px;border-radius:14px;background:#E8E8F4;color:#2B2F63;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .h-start-ic svg{width:26px;height:26px}
+  .h-start a:active{background:#FFF6DF}
+  .h-start a:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
+}
