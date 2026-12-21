@@ -452,6 +452,7 @@ footer{margin-top:0;background:var(--sunk);border-top:1px solid var(--hair);padd
 .a-promises svg{width:30px;height:30px;flex-shrink:0;color:var(--accent);margin-top:2px}
 .a-promises h3{font-size:23px}
 .a-promises p{margin-top:6px;color:var(--ink2)}
+.a-steps .a-num{flex-shrink:0;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accent);color:var(--accent-ink);font-family:"Inter",sans-serif;font-weight:800;font-size:20px}
 /* Phone screens "write out" when they scroll into view (added by site.js; nothing hidden without it) */
 .h-ph-screen{position:relative}
 .h-cover{position:absolute;left:0;right:0;bottom:0;background:#F7F1E9;z-index:1;--d:.2s}

@@ -5,7 +5,7 @@ import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "62"
+VERSION = "63"
 
 def ico(body, fill=False):
     if fill:
@@ -1243,8 +1243,8 @@ def orgs_body():
 
 <section class="a-sec a-tint" aria-labelledby="org-who-h">
   <div class="wrap">
-    <p class="h-eyebrow">Who We Work With</p>
-    <h2 id="org-who-h">Groups that look after retirees</h2>
+    <p class="h-eyebrow">Who It’s For</p>
+    <h2 id="org-who-h">Groups we’d love to work with</h2>
     <ul class="a-promises">{kinds}</ul>
   </div>
 </section>
@@ -1265,16 +1265,15 @@ def orgs_body():
 </section>
 
 <section class="a-sec" aria-labelledby="org-how-h">
-  <div class="wrap a-split">
-    <h2 id="org-how-h">How partnering works</h2>
-    <div class="a-prose">
-      <ol class="a-src">
-        <li><strong>Tell us about your group.</strong> Use the form below. A real person reads every note.</li>
-        <li><strong>We talk it through.</strong> What your members ask about most, and how you already reach them, like a newsletter, a class or a members’ page.</li>
-        <li><strong>Share what helps.</strong> Our free guides are ready to link to today. ChatRetiree is in testing with a small group right now, and partners hear first when it opens to more people.</li>
-      </ol>
-      <p>Every partnership is a conversation. We’ll shape it around the people you serve.</p>
-    </div>
+  <div class="wrap">
+    <p class="h-eyebrow">How Partnering Works</p>
+    <h2 id="org-how-h">Four simple steps, shaped around your members</h2>
+    <ol class="a-promises a-steps">
+      <li><span class="a-num" aria-hidden="true">1</span><div><h3>Reach out</h3><p>Send a short note with the form below. A real person on our team reads it and writes back.</p></div></li>
+      <li><span class="a-num" aria-hidden="true">2</span><div><h3>Tell us about your members</h3><p>What they ask about most, the scams they’re running into, and how you already reach them, like a newsletter, a class, a members’ page or the front desk.</p></div></li>
+      <li><span class="a-num" aria-hidden="true">3</span><div><h3>Plan it together</h3><p>We work out the simplest way to bring ChatRetiree to your members, in a way that fits how your group already works.</p></div></li>
+      <li><span class="a-num" aria-hidden="true">4</span><div><h3>Share something helpful right away</h3><p>Our free guides and one-page handout are ready to link to, print or pass along today.</p></div></li>
+    </ol>
   </div>
 </section>
 
