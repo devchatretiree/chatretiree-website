@@ -203,7 +203,7 @@ def page(path, title, description, body, current="", schema=None):
   <div class="menu" id="site-menu" hidden>
     <nav aria-label="Menu"><ul>
       {menu_items}
-      <li class="menu-signin"><a href="{APP_SIGN_IN}" rel="nofollow">Sign in<small>If you were invited to try the app</small>{I["arrow"]}</a></li>
+      <li class="menu-signin"><a href="{APP_SIGN_IN}" rel="nofollow">Sign in{I["arrow"]}</a></li>
     </ul></nav>
   </div>
 </div></header>
