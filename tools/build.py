@@ -1,11 +1,13 @@
 """Builds the site's pages from one shared header and footer.
 The finished .html files are committed, so the site needs no build step to be hosted.
 Run: python3 tools/build.py  (from the repository folder)"""
-import json, pathlib, re
+import json, pathlib, re, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import scams_page
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "61"
+VERSION = "62"
 
 def ico(body, fill=False):
     if fill:
@@ -176,6 +178,7 @@ def page(path, title, description, body, current="", schema=None):
   <nav class="nav" aria-label="Main">
     <a class="nav-home" href="{up or './'}"{' aria-current="page"' if path=="" else ""}>Home</a>
     <a class="nav-signin" href="{APP_SIGN_IN}" rel="nofollow">Sign in</a>
+    {nav("scams-going-around/", "Scams now", "scams-going-around", "hide-sm")}
     {nav("about/", "About", "about", "hide-sm")}
     {nav("privacy/", "Privacy", "privacy", "hide-sm")}
     {nav("contact/", "Contact", "contact", "hide-sm")}
@@ -196,6 +199,7 @@ def page(path, title, description, body, current="", schema=None):
     {nav("about/", "About us", "about")}
     {nav("privacy/", "Privacy policy", "privacy")}
     {nav("terms/", "Terms of Use", "terms")}
+    {nav("scams-going-around/", "Scams going around", "scams-going-around")}
     {nav("guides/", "Guides", "guides")}
     {nav("faq/", "Questions and answers", "faq")}
     <a href="{up}#partner">Partner with us</a>
@@ -573,6 +577,7 @@ HOME = f'''
           <li>{I["tick"]}<span>When the warnings don’t cover something, we say so instead of guessing</span></li>
           <li>{I["tick"]}<span>We never suggest paying a scammer anything</span></li>
         </ul>
+        <a class="h-link" href="scams-going-around/">See the scams going around now{I["arrow"]}</a>
         <a class="h-link" href="examples/scams/">See sample questions{I["arrow"]}</a>
       </div>
       <div class="h-row-art t-clay-bg"><figure class="h-ph"><div class="h-ph-screen"><img src="assets/app/scam-giftcards.webp?v={VERSION}" width="390" height="844" alt="Question: Why do scammers ask for gift cards? The app replies like a text conversation: Please don’t send them any money or gift cards, and don’t offer a smaller amount. If you already sent money or gift cards, call your bank or the gift card company right away. A box at the bottom lets you ask another question."></div></figure></div>
@@ -1213,6 +1218,7 @@ def guides_index():
   </div>
 </section>
 <section class="a-sec" aria-label="All guides">
+  <div class="wrap"><a class="sg-band" href="../scams-going-around/"><span><b>Scams going around now</b>The latest official scam warnings, in plain words. Updated daily.</span>{I["arrow"]}</a></div>
   <div class="wrap c-grid">{cards}</div>
   <div class="wrap"><p class="app-more">Have a question of your own? See our <a href="../faq/">questions and answers</a>.</p></div>
 </section>'''
@@ -1232,7 +1238,7 @@ page("examples/check", "Is This Text a Scam? Sample Message Checks", "See how Ch
      ex_page("check", "Check a message that feels off", "Paste a text or email, add a picture of your screen, or just tell us what happened. Here’s what ChatRetiree says back.", "Pick an example to try", CHECK_EX, "check"))
 page("examples/medicare", "Medicare Questions Answered in Plain Words", "Sample Medicare questions, like whether Medicare pays for hearing aids or dental care, with ChatRetiree’s answers from the official Medicare guides.",
      ex_page("medicare", "Medicare questions", "Ask in your own words. Answers come only from official Medicare guides, explained in plain language.", "Pick a question to try", MEDICARE_EX, "medicare"))
-page("examples/scams", "Scams Going Around Right Now", "Sample questions about common scams, like gift card and bail scams, answered from official FTC, FBI, IRS, Social Security and HHS warnings.",
+page("examples/scams", "Ask About a Scam: Sample Questions", "Sample questions about common scams, like gift card and bail scams, answered from official FTC, FBI, IRS, Social Security and HHS warnings.",
      ex_page("scams", "Scams going around", "We keep up with official scam warnings from the FTC, the FBI, the IRS, Social Security and the U.S. Department of Health and Human Services, and put them in plain words. You can also ask about a scam.", "Pick a question to try", SCAM_EX, "scams"))
 page("examples/trusted", "Ask Someone You Trust Before You Act", "See how ChatRetiree helps you send what you found to a family member or friend, so you can decide together.",
      ex_page("trusted", "Ask someone you trust", "Add a family member or friend in the app. After any check, one tap opens your own text or email app with a note to them, so you can decide together.", "Try it", TRUSTED_EX, "trusted"))
@@ -1246,6 +1252,10 @@ page("faq", "Questions and Answers", "Straight answers about ChatRetiree: how it
 page("guides", "Guides: Scams, Social Security and Medicare in Plain Words", "Short, plain guides to common questions: is this text a scam, what to do if you’ve been scammed, fake Social Security and Medicare calls, and gift card scams.", guides_index(), "guides")
 for _g in GUIDES:
     page(f"guides/{_g['slug']}", _g["title"], _g["desc"], guide_body(_g), "guides", guide_ld(_g))
+# "Scams going around": official warnings, refreshed daily by .github/workflows/scams-going-around.yml (tools/scams_page.py).
+page(scams_page.SLUG, "Scams Going Around Now: Official Warnings in Plain Words",
+     "The latest scam warnings from the FTC, the FBI, the IRS, Social Security and Medicare’s fraud investigators, in plain words, with a link to each original. Updated daily.",
+     scams_page.body(I), scams_page.SLUG, scams_page.schema(SITE))
 page("contact", "Contact Us", "Questions, ideas or something not working? Get in touch with the ChatRetiree team.", CONTACT, "contact")
 page("bot", "About Our Page Checker", "ChatRetiree-SourceCheck reads a fixed list of official pages, most about once a week, so ChatRetiree’s answers stay current. What it reads, why, and how to reach us.", BOT)
 page("404", "Page Not Found", "We couldn’t find that page.", NOT_FOUND)
@@ -1284,7 +1294,7 @@ Key facts:
 
 ## Main pages
 - [Home]({SITE}): What ChatRetiree does, with real screens from the app.
-{_section("about")}{_section("faq")}{_section("guides")}{_section("app")}{_section("contact")}
+{_section("about")}{_section("faq")}{_section("scams-going-around")}{_section("guides")}{_section("app")}{_section("contact")}
 ## Samples from the app
 {_section("examples/")}
 ## Common questions

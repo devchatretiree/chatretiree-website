@@ -1,0 +1,39 @@
+# Refreshes the "Scams going around" page (/scams-going-around/) every day from the official scam warnings the
+# ChatRetiree app already collects and summarizes (tools/fetch_alerts.py). No AI calls, no secrets: it reads the
+# app's public list of published warnings, checks each one again, rebuilds the site and commits only when the
+# warnings changed. If the list can't be read, the page keeps its last copy.
+name: Scams going around
+on:
+  schedule:
+    - cron: "17 14 * * *" # daily, about 8:17 AM Central, after the app's 6:37 AM warnings job
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/fetch_alerts.py", "tools/scams_page.py", ".github/workflows/scams-going-around.yml"]
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: scams-going-around
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the latest official warnings
+        run: python3 tools/fetch_alerts.py
+      - name: Rebuild the site
+        run: python3 tools/build.py
+      - name: Publish if the warnings changed
+        run: |
+          if git diff --quiet; then echo "No change."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data scams-going-around sitemap.xml llms.txt
+          git commit -m "Scams going around: latest official warnings"
+          git push
+          # Ask GitHub Pages to rebuild in case the push alone doesn't (harmless if it already is).
+          curl -s -o /dev/null -X POST -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" || true
