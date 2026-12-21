@@ -5,7 +5,7 @@ import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "63"
+VERSION = "64"
 
 def ico(body, fill=False):
     if fill:
@@ -118,6 +118,7 @@ APP_SIGN_IN = "https://app.chatretiree.com/sign-in"
 MENU = [
     ("", "Home", "home"),
     ("guides/", "Guides", "guides"),
+    ("organizations/", "For organizations", "organizations"),
     ("about/", "About us", "about"),
     ("faq/", "Questions and answers", "faq"),
     ("contact/", "Contact us", "contact"),
