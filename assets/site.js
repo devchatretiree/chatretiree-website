@@ -3,6 +3,7 @@
   var root=document.documentElement, key="cr-theme";
   function mode(){return root.getAttribute("data-site")==="dark"?"dark":"light"}
   function paint(){var m=mode();root.setAttribute("data-mode",m);var b=document.querySelector(".theme");if(b){b.setAttribute("aria-label",m==="dark"?"Switch to light":"Switch to dark");b.setAttribute("aria-pressed",m==="dark"?"true":"false")}}
+  root.classList.add("js");
   try{localStorage.removeItem(key)}catch(e){}
   paint();
   document.addEventListener("DOMContentLoaded",function(){
@@ -135,4 +136,19 @@ document.addEventListener("DOMContentLoaded",function(){
         .then(function(){busy=false;send.disabled=false});
     });
   });
+});
+
+// Menu button in the top bar: opens and closes the big menu. Escape, a tap outside, or picking a page closes it.
+document.addEventListener("DOMContentLoaded",function(){
+  var btn=document.querySelector(".menu-btn"),menu=document.getElementById("site-menu");
+  if(!btn||!menu)return;
+  btn.hidden=false;
+  function set(open){
+    btn.setAttribute("aria-expanded",open?"true":"false");menu.hidden=!open;
+    if(open){var a=menu.querySelector("a");if(a)a.focus()}
+  }
+  btn.addEventListener("click",function(){set(menu.hidden)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!menu.hidden){set(false);btn.focus()}});
+  document.addEventListener("click",function(e){if(!menu.hidden&&!menu.contains(e.target)&&!btn.contains(e.target))set(false)});
+  menu.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});
 });
