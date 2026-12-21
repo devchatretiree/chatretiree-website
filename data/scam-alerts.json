@@ -1,1 +1,639 @@
-{"alerts": []}
+{
+ "updated": "2026-12-21",
+ "alerts": [
+  {
+   "source": "ic3",
+   "publisher": "FBI Internet Crime Complaint Center",
+   "url": "https://www.ic3.gov/PSA/2026/PSA261217",
+   "title": "North Korean TraderTraitor Operated Fictitious Company \"CITA Lab\" to Target Blockchain and Cryptocurrency Company DevOps Employees",
+   "publishedOn": "2026-12-17",
+   "about": "Fake job offers used to install malware",
+   "summary": "People posing as recruiters from a company called CITA Lab reach out to employees in the blockchain and cryptocurrency fields. They offer fake jobs and ask candidates to complete a code review test. When the person downloads or runs the code provided, it installs hidden software that allows the scammers to steal information and digital assets.",
+   "signs": [
+    "Receiving unsolicited job offers or recruitment inquiries from unfamiliar cryptocurrency or blockchain firms.",
+    "Being asked to download, clone, or fork code repositories as part of a skills test or job interview.",
+    "Recruiters using domains that look very similar to real company websites."
+   ],
+   "tips": [
+    "Research any company thoroughly through independent sources before engaging with them.",
+    "Do not download or run code from unverified sources on your devices.",
+    "Verify a company's legitimacy through multiple independent channels, such as business registries or industry news.",
+    "Report suspicious recruitment attempts to your security team immediately.",
+    "File a complaint with the IC3 if you have been a victim of this scam."
+   ],
+   "categories": [
+    "Jobs and money-making",
+    "Pretending to be a company"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/scammers-are-still-pretending-be-chairman-andrew-ferguson",
+   "title": "Scammers are still pretending to be Chairman Andrew Ferguson",
+   "publishedOn": "2026-12-16",
+   "about": "Scammers pretending to be FTC Chairman Andrew Ferguson",
+   "summary": "Scammers are calling or texting people while pretending to be FTC Chairman Andrew Ferguson. They claim there is a problem with your accounts and offer to help you secure your money. They then ask you to withdraw your cash, put it in a shoebox, and mail it to them. This is a lie intended to steal your money.",
+   "signs": [
+    "Someone calls or texts claiming to be FTC Chairman Andrew Ferguson.",
+    "They claim you are in trouble and need to clear your name.",
+    "They ask you to put your money in a shoebox and mail it to them."
+   ],
+   "tips": [
+    "Know that no one from the FTC will ever ask you to mail money or give it to a courier.",
+    "Do not share financial information or your Social Security number with someone who contacts you unexpectedly.",
+    "If you get a strange call or message from the government, hang up and check their official website for contact information.",
+    "Report suspected FTC impersonation scams to the FTC."
+   ],
+   "categories": [
+    "Pretending to be the government",
+    "Pretending to be a company"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/avoiding-work-home-scams-holiday-season",
+   "title": "Avoiding work-from-home scams this holiday season",
+   "publishedOn": "2026-12-14",
+   "about": "Fake remote job offers",
+   "summary": "Scammers send messages through texts, email, or social media offering fake remote jobs like data entry or reshipping packages. They promise a flexible schedule and high salary to get your attention. They may send you a fake check and ask you to use that money to buy supplies or pay a vendor. Once you send the money, the check bounces and you are responsible for the full amount.",
+   "signs": [
+    "You receive an unexpected message about a job offer through text, WhatsApp, or Telegram.",
+    "The employer asks you to buy office equipment or supplies for the job.",
+    "You are asked to deposit a check and then send some of that money to a vendor or another person."
+   ],
+   "tips": [
+    "Ignore unexpected job messages, as real employers do not contact people this way.",
+    "Research the company name online along with words like complaint, review, or scam.",
+    "Never deposit a check from a potential employer if they ask you to send part of the money back.",
+    "Talk to someone you trust about the job offer before you accept it.",
+    "Report job scams to the FTC."
+   ],
+   "categories": [
+    "Jobs and money-making",
+    "Unusual payment requests"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/looking-seasonal-work-steer-clear-job-scams",
+   "title": "Looking for seasonal work? Steer clear of job scams",
+   "publishedOn": "2026-12-10",
+   "about": "Fake seasonal job postings",
+   "summary": "Scammers post fake job ads on websites and social media pretending to be well-known companies. When you click to apply, you are often sent to a different website that does not belong to the employer. They use these fake applications to collect your personal information, such as your bank account or Social Security number. There is no actual job, and they are only trying to steal your private data.",
+   "signs": [
+    "You are redirected to a website that has nothing to do with the company you thought you were applying to.",
+    "The application asks for sensitive information like your driver’s license, Social Security number, or bank account number before you receive a job offer."
+   ],
+   "tips": [
+    "Check the website URL carefully to confirm it is the official employer website before entering any information.",
+    "Contact the employer directly using a phone number or email address you know is real, rather than using information from the job posting.",
+    "Talk to someone you trust about the job offer to get a second opinion and take time to research the company."
+   ],
+   "categories": [
+    "Jobs and money-making",
+    "Identity theft"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/home-warranty-letter-may-not-be-what-it-seems",
+   "title": "That home warranty letter may not be what it seems",
+   "publishedOn": "2026-12-03",
+   "about": "Fake home warranty letters in the mail",
+   "summary": "You may receive letters in the mail about a home warranty that appear to be from your mortgage or utility company. These letters often use urgent language to make you think you need to act right away. Scammers lie by claiming they have a relationship with your actual service providers to trick you into buying a service contract you do not need. Always check with your known service provider before responding to these letters.",
+   "signs": [
+    "The letter uses urgent language like \"final notice\" or \"immediate response required\" at the top.",
+    "The letter claims to have a relationship with your mortgage or utility company when they do not.",
+    "The letter falsely states that you are required to have home warranty coverage."
+   ],
+   "tips": [
+    "Call your mortgage or utility company using a number you know is true to verify if the letter is real.",
+    "Ignore the letter if your mortgage or utility company confirms they do not require a warranty.",
+    "Report misleading claims to the FTC.",
+    "If you want a warranty, research the company and ask friends or family for referrals before signing anything."
+   ],
+   "categories": [
+    "Pretending to be a company"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/family-dollar-shoppers-you-may-be-eligible-receive-money",
+   "title": "Family Dollar shoppers: You may be eligible to receive money",
+   "publishedOn": "2026-12-03",
+   "about": "Settlement payments for Family Dollar shoppers",
+   "summary": "Family Dollar has agreed to a settlement after being charged with overcharging customers at the register. Eligible shoppers who bought items between January 1, 2023, and October 1, 2026, can submit a claim to receive a five dollar store gift card. You can file a claim through the official settlement website or by calling the provided phone number. The program is limited to one gift card per customer and four per household.",
+   "signs": [
+    "Offers of a five dollar gift card for past purchases at Family Dollar.",
+    "Requests to submit a claim to receive settlement money."
+   ],
+   "tips": [
+    "File your claim before the May 31, 2027 deadline, noting that funds may run out sooner."
+   ],
+   "categories": [
+    "Online shopping",
+    "Unusual payment requests"
+   ]
+  },
+  {
+   "source": "ic3",
+   "publisher": "FBI Internet Crime Complaint Center",
+   "url": "https://www.ic3.gov/PSA/2026/PSA261201",
+   "title": "Investment Fraud Scheme Involving Cryptocurrency and Travel to Europe",
+   "publishedOn": "2026-12-01",
+   "about": "Fake venture capitalists targeting startup businesses",
+   "summary": "Criminals are pretending to be European venture capitalists to target technology startup businesses. They reach out through unsolicited emails and spend months negotiating fake contracts to build trust. Eventually, they ask the business owners to travel to Europe to finalize the deal and demand proof of funds using cryptocurrency. Once the victim provides access to their cryptocurrency, the criminals steal the funds and stop communicating.",
+   "signs": [
+    "Unsolicited emails from people claiming to be venture capitalists wanting to invest in your business.",
+    "Requests to meet in cities like Amsterdam or Barcelona to finalize investment terms.",
+    "Demands for proof of funds in cryptocurrency to establish an escrow account or pay loan interest.",
+    "Claims that an unusual investment process is just how business is done in Europe."
+   ],
+   "tips": [
+    "Verify the identity of investors through independent third parties.",
+    "Be wary of anyone who insists on using cryptocurrency instead of traditional banking methods.",
+    "Do not provide proof of a lump sum for escrow or interest prepayment, as this is not standard practice.",
+    "Research the investment company thoroughly and look for signs of fake websites or biographies.",
+    "Report the incident to the IC3 if you believe you have been targeted."
+   ],
+   "categories": [
+    "Investments and crypto",
+    "Pretending to be a company"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/buying-something-online-here-are-some-ways-protect-yourself",
+   "title": "Buying something online? Here are some ways to protect yourself",
+   "publishedOn": "2026-11-25",
+   "about": "Online retailers failing to deliver orders",
+   "summary": "Some online retailers may claim to ship items quickly but fail to deliver them on time or at all. These companies might not notify you about delays or offer a refund when required by law. They may also make it difficult to reach customer service to resolve these issues. It is important to research companies before buying and keep your order records.",
+   "signs": [
+    "The company claims shipping is \"lightning fast\" but you experience long delays.",
+    "The company does not notify you when your order is delayed.",
+    "Customer service is unreachable, cuts off during chats, or provides only generic responses."
+   ],
+   "tips": [
+    "Search online for the company name plus words like \"issue\" or \"complaint\" to see what others say.",
+    "Keep your receipt and order confirmation in case you need to file a dispute.",
+    "Report companies that do not live up to their delivery promises to the FTC."
+   ],
+   "categories": [
+    "Online shopping",
+    "Unusual payment requests"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/buy-small-businesses-not-scammers-saturday",
+   "title": "Buy from small businesses — not scammers — this Saturday",
+   "publishedOn": "2026-11-24",
+   "about": "Scammers pretending to be small businesses",
+   "summary": "Some scammers create fake websites or ads to look like real small businesses. They do this to trick you into sending them money for items that do not exist. You can protect yourself by researching a company before you buy and being careful with how you pay. These scammers want to take your money through methods that are hard to get back.",
+   "signs": [
+    "The website or ad is for a business you do not know and has no reviews.",
+    "The seller insists that you pay only by wire transfer, gift card, cryptocurrency, or a payment app."
+   ],
+   "tips": [
+    "Search the company name online with the word scam or complaint before you buy.",
+    "Scroll past paid search results to find the real website for the business.",
+    "Check the return and exchange policy if you are shopping at a new store.",
+    "Report impersonators to the FTC."
+   ],
+   "categories": [
+    "Online shopping",
+    "Pretending to be a company",
+    "Unusual payment requests"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/how-avoid-holiday-shopping-scams-your-search-results",
+   "title": "How to avoid holiday shopping scams in your search results",
+   "publishedOn": "2026-11-19",
+   "about": "Fake online shopping search results",
+   "summary": "Scammers use paid search ads to appear at the top of your online search results. These ads can look like real companies, but they lead to fake websites. If you click these links, you might pay for items you will never receive or share your personal bank information. This can lead to identity theft.",
+   "signs": [
+    "The top search result is a paid advertisement rather than a result ranked by relevance.",
+    "A website that looks like a store but is not the official company site."
+   ],
+   "tips": [
+    "Scroll past the top search results to find organic links.",
+    "Type the company web address directly into your browser.",
+    "Search for the company name plus the word complaint or scam to see what others say.",
+    "Report search scams to the FTC."
+   ],
+   "categories": [
+    "Online shopping",
+    "Identity theft"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/share-your-scam-story-global-fraud-networks-and-you",
+   "title": "Share your scam story: Global fraud networks and you",
+   "publishedOn": "2026-11-18",
+   "about": "Calls about fake prizes, jury duty, or investments",
+   "summary": "Scammers often call, text, or email people pretending to be officials or businesses. They may claim you missed jury duty, won a sweepstakes, are owed an inheritance, or have a crypto investment opportunity. These callers are often part of global fraud networks trying to steal your money. They will demand immediate payment and ask you to keep the conversation a secret.",
+   "signs": [
+    "The caller says you have a problem or a prize and demands immediate payment.",
+    "They insist you pay only by gift card, money transfer, crypto, or bank transfer.",
+    "The caller tells you to keep the conversation a secret."
+   ],
+   "tips": [
+    "Remember that no legitimate person will reach out by phone, text, or email to demand money for these issues.",
+    "Talk about your experiences with scams to help others learn how to avoid them.",
+    "Report scams to the Federal Trade Commission."
+   ],
+   "categories": [
+    "Pretending to be a company",
+    "Prizes and sweepstakes",
+    "Investments and crypto"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/grandpa-i-need-your-help-how-spot-and-avoid-grandkid-scams",
+   "title": "“Grandpa, I need your help!” How to spot and avoid grandkid scams",
+   "publishedOn": "2026-11-18",
+   "about": "Callers pretending to be family in trouble",
+   "summary": "Scammers call and pretend to be a family member who is in an emergency. They may use technology to copy a loved one's voice or fake a video call. The caller claims they need money immediately for things like bail or car repairs and tells you to keep the request a secret. They want you to panic and send money before you have time to check the story.",
+   "signs": [
+    "The caller says, \"Grandpa, I’m in trouble. I need money now — but don’t tell anyone.\"",
+    "The caller insists you send money immediately for an emergency like bail or car repairs.",
+    "The caller asks you to pay using a wire transfer, cryptocurrency, a payment app, or a gift card.",
+    "The caller tells you to keep the request a secret from other family members."
+   ],
+   "tips": [
+    "Slow down and hang up, then call another family member or friend to check if the story is true.",
+    "Never send money if someone insists you pay only with a wire transfer, cryptocurrency, a payment app, or a gift card.",
+    "If you already sent money, act quickly to try and get it back.",
+    "Report the scam to the FTC."
+   ],
+   "categories": [
+    "Family emergency",
+    "Pretending to be a company",
+    "Unusual payment requests"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/three-new-tactics-scammers-use-go-after-va-benefits",
+   "title": "Three new tactics scammers use to go after VA benefits",
+   "publishedOn": "2026-11-16",
+   "about": "Scammers pretending to be the Department of Veterans Affairs",
+   "summary": "Scammers are contacting veterans by phone, text, social media, and mail while pretending to be from the U.S. Department of Veterans Affairs. They make false promises about disability ratings and benefits to trick people into paying illegal fees or sharing personal information. Their goal is to steal money, bank details, or your Social Security number. Always be cautious of anyone asking for payment or sensitive data regarding your benefits.",
+   "signs": [
+    "Callers who pressure you to pay for services that are actually free through the VA.",
+    "Social media ads for fake veterans grant programs that ask for your direct deposit information.",
+    "Postcards in the mail about a Veterans Savings Program that does not exist."
+   ],
+   "tips": [
+    "Only apply for benefits through the official VA website or in person at a regional office.",
+    "Use the VA Accreditation Search Tool to verify that anyone helping you with a claim is recognized by the VA.",
+    "Never pay upfront for help with a benefits claim, as accredited agents do not charge for this service.",
+    "Report suspected scams to the VSAFE Fraud Hotline."
+   ],
+   "categories": [
+    "Pretending to be the government",
+    "Pretending to be a company",
+    "Identity theft"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/how-spot-fake-ftc-websites-and-ftc-impersonators",
+   "title": "How to spot fake FTC websites and FTC impersonators",
+   "publishedOn": "2026-11-10",
+   "about": "Scammers pretending to be the Federal Trade Commission",
+   "summary": "Scammers are impersonating the Federal Trade Commission to steal your money and personal information. They create fake websites that copy the official logo and design, and they may contact you through calls, texts, emails, or social media. These imposters might even show fake badges to gain your trust. Their goal is to trick you into giving them access to your accounts or money.",
+   "signs": [
+    "Websites that claim to be the official FTC but end in .com, .org, .us, or .online instead of .gov.",
+    "Someone claiming to be an FTC agent who tells you that you must protect your money by transferring it or giving them cash.",
+    "People showing you fake FTC credentials like a badge to prove they are real employees."
+   ],
+   "tips": [
+    "Check that any website you visit ends in .gov before entering personal information.",
+    "Report any suspected imposter scams to the Federal Trade Commission."
+   ],
+   "categories": [
+    "Pretending to be the government",
+    "Pretending to be a company"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/veterans-day-reminder-how-spot-scams-social-media",
+   "title": "A Veterans Day reminder on how to spot scams on social media",
+   "publishedOn": "2026-11-10",
+   "about": null,
+   "summary": "Scammers use details from your social media profile to contact you about fake veteran grant programs. They may also use fake profiles to offer investment advice. These people often pretend to work for the Department of Veterans Affairs to steal your personal information.",
+   "signs": [],
+   "tips": [
+    "Limit who can see your posts and contacts in your social media privacy settings.",
+    "Do not let someone you met on social media direct your investment decisions.",
+    "Verify offers for benefits through official government websites."
+   ],
+   "categories": [
+    "Pretending to be the government",
+    "Pretending to be a company",
+    "Investments and crypto"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/ftc-says-progress-residential-charged-renters-hidden-fees",
+   "title": "FTC says Progress Residential charged renters hidden fees",
+   "publishedOn": "2026-11-06",
+   "about": "Hidden fees and unfair rental practices",
+   "summary": "Some property managers may advertise a monthly rent price that does not include all mandatory costs. These hidden charges, such as fees for smart home features or utility maintenance, can add up over time. Additionally, some landlords may unfairly keep security deposits for normal wear and tear or pre-existing damage. It is important to confirm all costs in writing before signing a lease and to document the condition of a home when moving in and out.",
+   "signs": [
+    "Mandatory fees that are not included in the advertised monthly rental price.",
+    "Fees buried in footnotes, hyperlinks, or fine print.",
+    "Withholding security deposits for normal wear and tear or damage that was already present."
+   ],
+   "tips": [
+    "Take photos of the unit as soon as you move in and again when you move out to document its condition.",
+    "Request a pre-moveout inspection to identify potential deductions from your security deposit.",
+    "Ask the landlord for an itemized list of any deductions taken from your security deposit refund.",
+    "Report deceptive rental practices to the FTC."
+   ],
+   "categories": [
+    "Other"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/booking-holiday-travel-hidden-fees-can-cost-you",
+   "title": "Booking holiday travel? Hidden fees can cost you",
+   "publishedOn": "2026-11-03",
+   "about": "Hidden fees on travel booking apps",
+   "summary": "Some travel apps and websites add extra charges to your bill that are hard to see. These companies may pre-select add-on services that increase the final price without you realizing it. They often hide these costs below the main buttons on your screen, hoping you will not notice them before you pay. Always check your final total carefully before you confirm any travel purchase.",
+   "signs": [
+    "The final price at checkout is higher than the price you saw earlier.",
+    "There are pre-selected add-on charges or services that you did not choose.",
+    "Important details or extra costs are hidden below the main 'Book' or 'Swipe to Book Flight' buttons."
+   ],
+   "tips": [
+    "Review every checkbox and toggle to deselect any options you did not choose.",
+    "Report hidden fees to the FTC."
+   ],
+   "categories": [
+    "Online shopping"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/tell-ftc-about-imposter-ads-online",
+   "title": "Tell the FTC about imposter ads online",
+   "publishedOn": "2026-11-02",
+   "about": "Fake ads impersonating businesses or government",
+   "summary": "Scammers create fake advertisements that look like they come from well-known businesses or government agencies. These ads appear in your social media feeds, search results, and on shopping websites. The scammers pay to place these ads to trick you into clicking on them. They use these fake ads to steal money from people.",
+   "signs": [
+    "Ads that appear in your social media feed or search results that look like they are from a real business or government agency.",
+    "Ads that use your personal information, such as your age or browsing history, to target you specifically."
+   ],
+   "tips": [
+    "Report ads that you think are impersonating a business or the government to the platform where you saw them.",
+    "Be cautious when clicking on advertisements while browsing online or shopping."
+   ],
+   "categories": [
+    "Pretending to be the government",
+    "Pretending to be a company",
+    "Online shopping"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/10/spot-scammers-impersonating-well-known-charities-and-sweepstakes",
+   "title": "Spot scammers impersonating well-known charities and sweepstakes",
+   "publishedOn": "2026-10-26",
+   "about": "Fake charity sweepstakes prize claims",
+   "summary": "Scammers pretend to be charities you support to tell you that you have won a sweepstakes prize. They reach out by phone or through ads on social media. They try to trick you into paying money or giving them personal information to claim your winnings. Real prizes are always free, and you should never pay to receive one.",
+   "signs": [
+    "Someone tells you that you must pay money to claim a prize you have won.",
+    "A caller asks for personal information like your Social Security number to give you a prize.",
+    "You receive a call about a sweepstakes contest from someone claiming to be with a charity you support."
+   ],
+   "tips": [
+    "Never pay money or buy anything to claim a prize.",
+    "Do not trust caller ID, as scammers can fake the name or number shown.",
+    "Research the charity or contest name online using words like complaint or review, but scroll past paid ads to find real information."
+   ],
+   "categories": [
+    "Charity",
+    "Prizes and sweepstakes",
+    "Pretending to be a company"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/10/ftc-not-calling-deactivate-your-phone-number",
+   "title": "The FTC is not calling to deactivate your phone number",
+   "publishedOn": "2026-10-22",
+   "about": "Callers pretending to be FTC officials",
+   "summary": "Scammers are calling people and pretending to be from the FTC. They claim your phone number was used to commit crimes in another country and threaten to deactivate your service. They may transfer you to a fake police officer to make the story seem real. They eventually demand money for a security deposit to avoid arrest.",
+   "signs": [
+    "A caller claims your phone number is being used to commit scams in another country.",
+    "They threaten to deactivate your phone number if you do not cooperate.",
+    "They ask for your ID and personal information for a report.",
+    "They claim you are under arrest and must send money for a security deposit."
+   ],
+   "tips": [
+    "Know that a real FTC employee will never ask you to send money.",
+    "Understand that the FTC will never threaten to disconnect your phone.",
+    "Do not keep conversations secret, as a real official will never ask you to do this.",
+    "Report these scams to the FTC."
+   ],
+   "categories": [
+    "Pretending to be the government",
+    "Pretending to be a company",
+    "Unusual payment requests"
+   ]
+  },
+  {
+   "source": "ssa_oig",
+   "publisher": "Social Security Administration, Office of the Inspector General",
+   "url": "https://oig.ssa.gov/scam-alerts/2026-10-21-social-security-2027-cola-announced-beneficiaries-are-not-the-only-ones-looking-forward-to-the-cola/",
+   "title": "Social Security 2027 COLA Announced: Beneficiaries Are Not the Only Ones Looking Forward to the COLA",
+   "publishedOn": "2026-10-21",
+   "about": "Scammers pretending to help with Social Security COLA increases",
+   "summary": "Scammers are contacting people by phone, text, email, social media, or mail to trick them about their Social Security cost-of-living adjustment. They pretend to be government employees and claim they can help you activate or increase your benefit payments. In reality, these adjustments are automatic and require no action from you. The scammers are trying to steal your money or your personal and financial information.",
+   "signs": [
+    "Someone claims you need to register, apply, or activate your cost-of-living adjustment.",
+    "A person asks you to pay a fee to receive your benefit increase.",
+    "You are told to change your direct deposit information or share personal details.",
+    "You receive messages asking you to download software or click links to websites that look official."
+   ],
+   "tips": [
+    "Remember that the cost-of-living adjustment is automatic and you do not need to take any action.",
+    "Stop and think if you receive an unexpected call, text, email, or letter.",
+    "Sign up for a personal account on the official Social Security website to manage your benefits.",
+    "Report suspected scams to the Social Security Administration Office of the Inspector General."
+   ],
+   "categories": [
+    "Pretending to be the government",
+    "Social Security",
+    "Pretending to be a company"
+   ]
+  },
+  {
+   "source": "ic3",
+   "publisher": "FBI Internet Crime Complaint Center",
+   "url": "https://www.ic3.gov/PSA/2026/PSA261013",
+   "title": "North Korean IT Workers Expanding Use of Facilitators, Broadening Recruitment",
+   "publishedOn": "2026-10-13",
+   "about": "Fake job offers from foreign IT workers",
+   "summary": "State-controlled IT workers from North Korea are using fake job postings to recruit Americans to help them hide their identity. They often target people under financial stress with requests to interview for jobs, host equipment, or provide account access. These workers use stolen identities and may use threats of violence to keep people involved in their illegal activities.",
+   "signs": [
+    "Job postings that ask you to interview on someone else's behalf or host laptops in your home.",
+    "Requests to provide personal information, financial details, or account logins in exchange for payment.",
+    "Stories claiming to be foreign nationals in need of a temporary U.S. presence or people displaced by war."
+   ],
+   "tips": [
+    "Be cautious of freelance job offers that involve simple tasks like hosting equipment or interviewing for others.",
+    "If you receive a threat to your life or safety, call 911."
+   ],
+   "categories": [
+    "Jobs and money-making",
+    "Pretending to be a company",
+    "Identity theft"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/10/how-avoid-deceptive-sextortion-assistance-services-and-find-real-help",
+   "title": "How to avoid deceptive sextortion assistance services and find real help",
+   "publishedOn": "2026-10-13",
+   "about": "Fake services offering help with sextortion",
+   "summary": "Some companies claim they can stop sextortion threats and remove intimate images from the internet for a fee. These businesses often fail to deliver on their promises after charging customers thousands of dollars. They add a heavy financial burden to people already dealing with a stressful situation. It is important to be careful when looking for help with these threats.",
+   "signs": [
+    "Companies that promise to stop sextortion threats or prevent images from spreading online for a fee.",
+    "Services that claim they will report perpetrators to criminal authorities on your behalf."
+   ],
+   "tips": [
+    "Ignore and block the person making the threats and do not pay them.",
+    "Report the crime to your local police or the FBI.",
+    "Use free tools to report intimate images directly to the online platform for removal.",
+    "Research any company claiming to help by searching their name with words like scam, review, or complaint."
+   ],
+   "categories": [
+    "Pretending to be a company",
+    "Identity theft"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/10/did-someone-share-explicit-image-your-child-online-take-these-steps",
+   "title": "Did someone share an explicit image of your child online? Take these steps",
+   "publishedOn": "2026-10-06",
+   "about": "Sharing explicit images of children online",
+   "summary": "Sharing or possessing explicit images of children, including AI-generated deepfakes, is a serious crime. If this happens to your child, you should report the person responsible to law enforcement immediately. You should also contact online platforms to request the removal of the images. Taking these steps quickly helps protect your child and limits further harm.",
+   "signs": [
+    "The presence of explicit images of a child online.",
+    "The use of AI-generated deepfakes to create explicit images of a child."
+   ],
+   "tips": [
+    "Contact your local police department to report the perpetrator.",
+    "Report the incident to the National Center for Missing and Exploited Children’s CyberTipline.",
+    "Use the platform's report option to request the removal of the image.",
+    "Use the Take It Down service to create a digital fingerprint of the image to help stop it from spreading."
+   ],
+   "categories": [
+    "Identity theft"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/09/what-know-ahead-open-enrollment-avoid-health-insurance-scams",
+   "title": "What to know ahead of Open Enrollment to avoid health insurance scams",
+   "publishedOn": "2026-09-28",
+   "about": "Fake health insurance websites and ads",
+   "summary": "Scammers create fake websites that look like official government pages to trick you during Open Enrollment. They pay to have these fake sites appear at the top of your search results. If you click these links, you might pay for a plan that is not real insurance or have your personal information stolen. Always be careful when searching for health plans online.",
+   "signs": [
+    "Search results that have small labels saying Ad or Sponsored next to them.",
+    "Websites that use official-looking logos but do not end in .gov."
+   ],
+   "tips": [
+    "Type the name of the official website directly into your browser instead of clicking search results.",
+    "Look for the .gov ending on any website you visit.",
+    "Scroll past paid ads in your search results.",
+    "Get help comparing plans from your State Health Insurance Assistance Program or local Senior Medicare Patrol.",
+    "Report suspected scams to the FTC or your state attorney general."
+   ],
+   "categories": [
+    "Medicare and health",
+    "Pretending to be a company",
+    "Identity theft"
+   ]
+  },
+  {
+   "source": "ssa_oig",
+   "publisher": "Social Security Administration, Office of the Inspector General",
+   "url": "https://oig.ssa.gov/scam-alerts/2026-09-28-think-before-you-scan-beware-of-qr-code-phishing/",
+   "title": "Think Before You Scan - Beware of QR Code Phishing",
+   "publishedOn": "2026-09-28",
+   "about": "Scammers using barcodes and QR codes for payment",
+   "summary": "Scammers call or text pretending to be police officers or federal agents. They claim you owe a debt or that a family member has been arrested and needs bail money. They may even use voice cloning to sound like your relative. Instead of asking for cash, they send a barcode or QR code and tell you to load money onto it at a retail store.",
+   "signs": [
+    "Someone claiming to be a police officer, sheriff's deputy, or federal agent.",
+    "A request to load money onto a barcode or QR code at a retail store.",
+    "A claim that a family member has been arrested and needs bail money."
+   ],
+   "tips": [
+    "Hang up or ignore the message if someone tells you to load money onto a barcode or QR code.",
+    "Pause and take time to think, as scammers create urgency to stop you from talking to others.",
+    "Never trust a call transfer; hang up and call the agency directly using a number from their official website.",
+    "Report scams involving the Social Security Administration to the SSA OIG or the FTC."
+   ],
+   "categories": [
+    "Pretending to be the government",
+    "Unusual payment requests",
+    "Pretending to be a company"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/09/how-report-platform-doesnt-take-down-your-intimate-images",
+   "title": "How to report a platform that doesn't take down your intimate images",
+   "publishedOn": "2026-09-23",
+   "about": "Reporting platforms that keep intimate images online",
+   "summary": "If an online platform fails to remove intimate photos or videos shared without your consent within 48 hours, you can report them. This process helps hold platforms accountable for following the Take It Down Act. You can provide details about the platform and where the image was posted to the FTC. Resources are also available to help stop the spread of these images and connect you with support organizations.",
+   "signs": [
+    "A platform fails to respond to your request to remove intimate images within 48 hours.",
+    "Intimate photos or videos are shared online without your consent."
+   ],
+   "tips": [
+    "Report the platform to the FTC if they do not take down the images or respond within 48 hours.",
+    "Provide the name of the platform and details about where the image was posted.",
+    "Use available resources to help stop the images from spreading and to connect with support organizations.",
+    "Report the person who posted the images to law enforcement."
+   ],
+   "categories": [
+    "Identity theft"
+   ]
+  }
+ ]
+}
