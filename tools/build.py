@@ -870,7 +870,8 @@ BOT = f'''
     <h2 id="bot-how-h">What it reads, and how often</h2>
     <div class="a-prose">
       <ul>
-        <li><strong>Only a fixed list of named pages.</strong> Each official guide or page our answers use is listed by its exact address. The checker doesn’t follow links, explore a site, sign in or fill in forms.</li>
+        <li><strong>Only a fixed list of named pages.</strong> Each official guide or page our answers use is listed by its exact address. The checker doesn’t explore a site, sign in or fill in forms.</li>
+        <li><strong>Agency update emails:</strong> we subscribe to a few agencies’ public update emails. When one points to an official page on a site we already read, the checker opens that one page once to see what changed. It never opens links to other sites, or to sites that turn away automatic readers.</li>
         <li><strong>Guides and official pages:</strong> about once a week, and again when we update the app. It asks the site whether a page has changed since last time, so an unchanged page usually isn’t downloaded again.</li>
         <li><strong>Official scam warning lists</strong> (like the FTC’s consumer alerts): once a day, reading the list and any new warning on it.</li>
         <li><strong>A few links in the app</strong> are checked to make sure they still open the right official page.</li>
