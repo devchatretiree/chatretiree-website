@@ -1012,3 +1012,22 @@ html{scroll-padding-top:96px}
 .sg-band{display:flex;align-items:center;gap:16px;margin-bottom:28px;padding:24px 28px;min-height:56px;border-radius:24px;background:var(--glow-soft);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:19px;line-height:1.45}
 .sg-band b{display:block;font-size:22px;margin-bottom:4px}
 .sg-band svg{margin-left:auto;flex:none;width:24px;height:24px;color:var(--accent)}
+
+/* 2026-12-22 mobile design pass. */
+/* Two-line buttons on phones: room above and below, centered words, and icons and arrows that never shrink. */
+.btn{padding-top:12px;padding-bottom:12px;line-height:1.25;text-align:center}
+.btn svg,.h-link svg,.more svg{flex-shrink:0}
+/* The logo is Home: as wide as a thumb even where only the mark shows. */
+.brand{min-width:44px}
+@media (max-width:600px){
+  /* Store cards: the name gets its own full line, with "Coming soon" under it. */
+  .store > div{flex:1 1 calc(100% - 72px)}
+  .store-soon{margin-left:72px}
+  /* Footer links line up with the words around them. */
+  footer nav{margin-left:-12px}
+}
+@media (max-width:699px){
+  /* On phones the headline starts right under the top bar, so the sun, moon and clouds sit by the app pictures instead of behind the words. */
+  .h-hero .sky-body{top:auto;bottom:calc(585px - var(--y,.06) * 300px)}
+  .h-hero .c1{top:auto;bottom:575px}.h-hero .c2{top:auto;bottom:530px}
+}
