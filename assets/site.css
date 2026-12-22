@@ -400,6 +400,7 @@ a.card h3{color:var(--ink)}
 
 /* Coming soon and partners */
 .h-end{padding:24px 0 96px}
+#join{scroll-margin-top:96px}
 .h-end-grid{display:grid;gap:20px}
 @media (min-width:860px){.h-end-grid{grid-template-columns:1fr 1fr}}
 .h-end-card{border-radius:32px;padding:36px 28px;border:1px solid var(--line);background:var(--surface);min-width:0}
@@ -967,8 +968,8 @@ html{scroll-padding-top:96px}
 @media (min-width:601px){.menu li.menu-signin{display:none}.menu li.menu-signin + li,.menu li:has(+ .menu-signin){border:0}}
 
 /* ===== Home first screen on phones (Kevin 2026-12-21: "hard to see what to do if you don't scroll") =====
-   Phones show the slogan, one short line and three big next steps right away. The "Coming soon" pill (Get the app is
-   in the top bar), the porch light, the long paragraph and the two buttons are left for bigger screens. Solid cards, no blur. */
+   Phones show the slogan, one short line and three big next steps right away. The beta pill (the last
+   row says the same), the porch light, the long paragraph and the two buttons are left for bigger screens. Solid cards, no blur. */
 .h-lead-sm,.h-start{display:none}
 @media (max-width:699px){
   .h-hero-in{padding-top:28px}

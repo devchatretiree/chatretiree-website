@@ -80,7 +80,7 @@ def body(I):
       <div class="c-card sg-help">
         <h2>Got a message like one of these?</h2>
         <p>ChatRetiree can look at a text, email or call with you before you act, and tell you what to do next.</p>
-        <a class="btn btn-primary" href="../app/">Get the app{I["arrow"]}</a>
+        <a class="btn btn-primary" href="../#join">Ask to join the beta{I["arrow"]}</a>
       </div>
       <div class="c-card sg-help">
         <h2>Already paid or shared something?</h2>

@@ -1,6 +1,6 @@
 # ChatRetiree
 
-> ChatRetiree is an independent app that helps retirees check a text, email or call before they act, and get plain-language answers about Medicare, Social Security and other benefits from official government sources. Slogan: "Always home. Always here to help." Coming soon to iPhone and Android; not yet in the app stores.
+> ChatRetiree is an independent app that helps retirees check a text, email or call before they act, and get plain-language answers about Medicare, Social Security and other benefits from official government sources. Slogan: "Always home. Always here to help." In beta by invitation, in the web browser on a phone, tablet or computer; anyone can ask to join at https://chatretiree.com/#join. Coming soon to iPhone and Android; not yet in the app stores.
 
 Key facts:
 - ChatRetiree is an independent service run by ChatRetiree LLC. It is not part of or approved by Medicare, Social Security, the VA, the IRS or any other government agency. It shares general information, not legal, medical, tax or financial advice. Answers are made with help from AI, which can make mistakes; users should confirm important details with the official source.
@@ -36,7 +36,7 @@ Key facts:
 ## Common questions
 - What is ChatRetiree? ChatRetiree is an app that helps you check a text, email or phone call before you act, and get plain-language answers about Medicare, Social Security and other benefits from official government sources.
 - Is ChatRetiree part of Medicare, Social Security or the government? No. ChatRetiree is an independent service, not part of or approved by Medicare, Social Security, the VA, the IRS or any other government agency.
-- When can I get the ChatRetiree app? ChatRetiree is coming soon to iPhone and Android. We’re trying it with a small group of people first, so it isn’t in the app stores yet.
+- When can I get the ChatRetiree app? ChatRetiree is in beta now, and you can ask to join. It’s free during the beta and works in the web browser on your phone, tablet or computer, with nothing to download.
 - Is ChatRetiree easy to use? Yes. There’s one box: type a question, paste a message that seems off, add a picture of your screen, or just say it out loud.
 - How can I tell if a text message is a scam? The surest way is to contact the company or agency yourself, using a phone number or website you already know is real, not the one in the message.
 - How does ChatRetiree check a message? ChatRetiree looks for the warning signs scammers rely on, checks any links against Google’s list of known dangerous websites without opening them, and looks at what the message asks you to do. If the message looks like a scam the FTC, the FBI, the IRS, Social Security or the U.S. Department of Health and Human Services has warned about, it shows you that official warning too.

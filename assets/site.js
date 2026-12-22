@@ -125,9 +125,13 @@ document.addEventListener("DOMContentLoaded",function(){
       e.preventDefault();
       if(busy||!check())return;
       busy=true;send.disabled=true;status.textContent="Sending…";
-      var body={kind:kind,email:field("email").value.trim(),website:field("website").value,seconds:Math.round((Date.now()-started)/1000)};
+      var body={kind:kind,email:field("email").value.trim(),website:field("website").value};
       ["name","organization","message"].forEach(function(n){var f=field(n);if(f)body[n]=f.value});
-      fetch(form.getAttribute("action"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body),credentials:"omit",referrerPolicy:"no-referrer"})
+      // The server ignores sends within a few seconds of the page opening (a bot check), so a quick sender waits out the rest.
+      var wait=Math.max(0,3500-(Date.now()-started));
+      new Promise(function(go){setTimeout(go,wait)}).then(function(){
+        body.seconds=Math.round((Date.now()-started)/1000);
+        return fetch(form.getAttribute("action"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body),credentials:"omit",referrerPolicy:"no-referrer"})})
         .then(function(r){
           if(r.ok){form.hidden=true;done.hidden=false;done.focus();return}
           status.textContent=r.status===429?LIMIT:FAIL;
