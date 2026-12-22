@@ -7,7 +7,7 @@ import scams_page
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "73"
+VERSION = "74"
 
 def ico(body, fill=False):
     if fill:
@@ -117,6 +117,10 @@ APP_SIGN_IN = "https://app.chatretiree.com/sign-in"
 # (link, label, key). Keep it short: big rows, one tap each. A new main page gets one line here, in this order:
 # Home, Guides, Scams going around, Partner with us, About us, Questions and answers, then Sign in and
 # Get the app at the bottom (they're added in page()).
+# Kevin 2026-12-21: until the store apps are out, the big top-bar button is Sign in (for invited testers) and
+# "Get the app" (the coming-soon page) moves into the menu. When the apps are in the stores, set this to True
+# and rebuild: Get the app goes back to the big button and Sign in becomes a plain link beside it again.
+STORE_APPS_LIVE = False
 MENU = [
     ("", "Home", "home"),
     ("guides/", "Guides", "guides"),
@@ -148,6 +152,16 @@ def page(path, title, description, body, current="", schema=None):
         f'<li><a href="{up or './'}"{' aria-current="page"' if path=="" else ""}>{label}{I["arrow"]}</a></li>' if href == "" else
         f'<li><a href="{up}{href}"{' aria-current="page"' if key == current else ""}>{label}{I["arrow"]}</a></li>'
         for href, label, key in MENU)
+    app_cur = ' aria-current="page"' if current == "app" else ""
+    if STORE_APPS_LIVE:
+        bar_buttons = (f'<a class="nav-signin" href="{APP_SIGN_IN}" rel="nofollow">Sign in</a>\n'
+                       f'    <a class="get-app" href="{up}app/"{app_cur}>Get the app</a>')
+        menu_last = f'<li class="menu-signin"><a href="{APP_SIGN_IN}" rel="nofollow">Sign in{I["arrow"]}</a></li>'
+    else:
+        bar_buttons = f'<a class="get-app" href="{APP_SIGN_IN}" rel="nofollow">Sign in</a>'
+        menu_last = f'<li><a href="{up}app/"{app_cur}>Get the app{I["arrow"]}</a></li>'
+    # Kevin 2026-12-21: Sign in also goes first in the menu, so it's easy to find there too.
+    menu_first = "" if STORE_APPS_LIVE else f'<li class="menu-first"><a href="{APP_SIGN_IN}" rel="nofollow">Sign in{I["arrow"]}</a></li>\n      '
     extra_head = f'<script src="{up}assets/examples.js?v={VERSION}"></script>' if path.startswith("examples/") else ""
     full_title = title if title.startswith("ChatRetiree") else f"{title} · ChatRetiree"
     url = SITE if path == "" else f"{SITE}{path}/"
@@ -199,15 +213,14 @@ def page(path, title, description, body, current="", schema=None):
     <a class="nav-home" href="{up or './'}"{' aria-current="page"' if path=="" else ""}>Home</a>
     {nav("guides/", "Guides", "guides", "hide-sm")}
     {nav("about/", "About", "about", "hide-sm")}
-    <a class="nav-signin" href="{APP_SIGN_IN}" rel="nofollow">Sign in</a>
-    <a class="get-app" href="{up}app/"{' aria-current="page"' if current=="app" else ""}>Get the app</a>
+    {bar_buttons}
     <button class="theme" type="button" hidden aria-label="Switch to dark" aria-pressed="false">{I["moon"]}{I["sun"]}</button>
     <button class="menu-btn" type="button" hidden aria-expanded="false" aria-controls="site-menu">{I["menu"]}{I["close"]}<span>Menu</span></button>
   </nav>
   <div class="menu" id="site-menu" hidden>
     <nav aria-label="Menu"><ul>
-      {menu_items}
-      <li class="menu-signin"><a href="{APP_SIGN_IN}" rel="nofollow">Sign in{I["arrow"]}</a></li>
+      {menu_first}{menu_items}
+      {menu_last}
     </ul></nav>
   </div>
 </div></header>
