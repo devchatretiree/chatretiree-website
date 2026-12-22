@@ -7,7 +7,7 @@ import scams_page
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "66"
+VERSION = "67"
 
 def ico(body, fill=False):
     if fill:
@@ -296,7 +296,7 @@ def ex_page(slug, title, lead, chips_title, examples, current):
   {NOTE}
   <div class="pick">
     <h2>{chips_title}</h2>
-    <div class="chips" role="group" aria-label="{chips_title}"></div>
+    {f'<div class="chips" role="group" aria-label="{chips_title}"></div>' if len(examples) > 1 else ""}
     <div class="examples" aria-live="polite">
       {"".join(examples)}
     </div>
@@ -317,22 +317,20 @@ EX_LINKS = [
 WHATS_NEXT = "What we’d do next"
 WHY = "Why we think so"
 
-APP_H = {'ask': 844, 'bank': 1718, 'bank-input': 844, 'call': 1559, 'call-input': 844, 'doctor': 1236, 'doctor-input': 844, 'help': 844, 'home': 844, 'home-night': 844, 'medicare-dental': 844, 'medicare-hearing': 844, 'medicare-signup': 844, 'package': 1492, 'package-input': 844, 'protect': 844, 'scam-bail': 844, 'scam-giftcards': 844, 'scam-haggle': 844, 'ss': 844, 'trusted': 844}
+APP_H = {'ask': 844, 'bank': 1718, 'call': 1559, 'doctor': 1236, 'help': 844, 'home': 844, 'home-night': 844, 'medicare-dental': 844, 'medicare-hearing': 844, 'medicare-signup': 844, 'package': 1492, 'protect': 844, 'scam-bail': 844, 'scam-giftcards': 844, 'scam-haggle': 844, 'ss': 844, 'trusted': 844}
 
 def device(img, alt, cls=""):
     return (f'<figure class="device {cls}"><div class="device-screen" tabindex="0" role="group" aria-label="App screen. Scroll to see more.">'
             f'<img src="../../assets/app/{img}.webp?v={VERSION}" alt="{alt}" width="390" height="{APP_H[img]}"></div></figure>')
 
-def phone_ex(eid, chip, label, result_img, result_alt, input_img=None, input_alt="", button="Send it", after="", thinking="Looking at it with you…"):
-    first = (device(input_img, input_alt, "step-in") + f'<button class="btn btn-primary go" type="button">{button}{I["arrow"]}</button>'
-             f'<p class="thinking" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span>{thinking}</p>') if input_img else ""
-    ans_cls = "answer" if input_img else "answer shown"
+def phone_ex(eid, chip, label, result_img, result_alt, after=""):
+    # The picture must differ from the other examples near its top: only the top of the phone shows on a small screen.
     return f"""
 <article class="ex" id="{eid}" data-chip="{chip}">
   <h2 class="ex-h">{chip}</h2>
   <p class="who-label">{label}</p>
   <div class="ex-row">
-    <div class="ex-phone">{first}<div class="{ans_cls}" tabindex="-1">{device(result_img, result_alt)}<p class="scroll-hint">Scroll inside the phone to see more.</p></div></div>
+    <div class="ex-phone">{device(result_img, result_alt)}<p class="scroll-hint">Scroll inside the phone to see more.</p></div>
     {f'<div class="ex-side">{after}</div>' if after else ''}
   </div>
 </article>"""
@@ -340,18 +338,14 @@ def phone_ex(eid, chip, label, result_img, result_alt, input_img=None, input_alt
 CHECK_NOTE = '<p>The app looks for the warning signs scammers rely on, checks links against Google’s list of known harmful websites without opening them, and tells you what to do next.</p><p style="margin-top:12px">It never calls something “safe.” When it can’t tell, it says so and helps you check another way.</p>'
 
 CHECK_EX = [
-  phone_ex("package", "A text about a package", "Someone pastes a text they got into the message bar, then taps send.",
-    "package", "In Scam check, the app answers: This has the signs of a scam. We’d stop here. Don’t reply, click or pay. If you’re unsure, check with them on a number you already have. Why I think so: It asks for a small fee. Fake delivery notices do this to collect card details. It warns that something bad will happen. It pushes you to act right away. What I’d do: Don’t reply, click links or pay. Contact the company using a phone number or website you already trust.",
-    "package-input", "Scam check with a pasted text in the message bar: PARCEL NOTICE: Your package is on hold due to an unpaid $1.99 redelivery fee. Pay now to avoid return to sender, with a link.", after=CHECK_NOTE),
-  phone_ex("bank", "A picture of a bank text", "Someone taps + and adds a screenshot. The app reads the words right on the phone, and only the words are checked.",
-    "bank", "In Scam check, the app answers: This has the signs of a scam. We’d stop here. Don’t reply, click or pay. If you’re unsure, check with them on a number you already have. Why I think so: It asks you to move money to a so-called safe account. Real banks never ask you to do this. It tells you to keep it secret. It warns that something bad will happen to your account. What I’d do: Don’t reply or move any money. Call your bank using the number on the back of your card or on your statement.",
-    "bank-input", "The app’s message bar holding the words it read from a screenshot of a text from First Harbor Bank, ready to send.", after=CHECK_NOTE),
-  phone_ex("call", "A worrying phone call", "Someone types or says what happened on a call.",
-    "call", "In Scam check, the app answers: This has the signs of a scam. We’d stop here. Don’t reply, click or pay. If you’re unsure, check with them on a number you already have. Why I think so: It asks for payment with gift cards. Only scammers ask to be paid this way. It tells you to keep it secret. It describes a family emergency that needs money fast. What I’d do: Don’t send money. Hang up and call your family member, or another relative, on a number you already have.",
-    "call-input", "Scam check with a description in the message bar: a young man called saying he was my grandson, in jail, needing $3,000 bail paid in gift cards.", after=CHECK_NOTE),
-  phone_ex("doctor", "A message from a doctor’s office", "Not everything is a scam. When we can’t tell, we say so.",
-    "doctor", "In Scam check, the app answers: I’m not sure about this one. It could be real, or it could be a scam. I can’t tell from the message alone, so it’s worth one quick check first. Why I think so: It asks you to respond, but doesn’t say anything we can check. Scammers sometimes start this way too. What I’d do: Before you respond, contact them yourself using a phone number or website you already have, not one from the message.",
-    "doctor-input", "Scam check with a pasted text in the message bar: Hi, this is Dr. Patel’s office calling about your recent test results. Please call us back.", after=CHECK_NOTE),
+  phone_ex("package", "Package text", "Someone pastes in a text they got. ChatRetiree answers right below it.",
+    "package", "The message: PARCEL NOTICE: Your package is on hold due to an unpaid $1.99 redelivery fee. Pay now to avoid return to sender, with a link. The app answers: This has the signs of a scam. We’d stop here. Don’t reply, click or pay. If you’re unsure, check with them on a number you already have. Why I think so: It asks for a small fee. Fake delivery notices do this to collect card details. It warns that something bad will happen. It pushes you to act right away. What I’d do: Don’t reply, click links or pay. Contact the company using a phone number or website you already trust.", after=CHECK_NOTE),
+  phone_ex("bank", "Bank text", "Someone adds a picture of a text. The app reads the words right on the phone, and only the words are checked.",
+    "bank", "The words from the picture: First Harbor Bank alert: Your account has been compromised. To protect your savings you must move your funds today to a new safe account. Do not tell branch staff. The app answers: This has the signs of a scam. We’d stop here. Don’t reply, click or pay. If you’re unsure, check with them on a number you already have. Why I think so: It asks you to move money to a so-called safe account. Real banks never ask you to do this. It tells you to keep it secret. It warns that something bad will happen to your account. What I’d do: Don’t reply or move any money. Call your bank using the number on the back of your card or on your statement.", after=CHECK_NOTE),
+  phone_ex("call", "Phone call", "Someone types or says what happened on a call. ChatRetiree answers right below it.",
+    "call", "What they typed: A young man called crying and said he was my grandson. He said he was in jail and needed $3,000 for bail, paid with gift cards, and not to tell his parents. The app answers: This has the signs of a scam. We’d stop here. Don’t reply, click or pay. If you’re unsure, check with them on a number you already have. Why I think so: It asks for payment with gift cards. Only scammers ask to be paid this way. It tells you to keep it secret. It describes a family emergency that needs money fast. What I’d do: Don’t send money. Hang up and call your family member, or another relative, on a number you already have.", after=CHECK_NOTE),
+  phone_ex("doctor", "Doctor’s office", "Not everything is a scam. When we can’t tell, we say so.",
+    "doctor", "The message: Hi, this is Dr. Patel’s office calling about your recent test results. Please call us back when you get a chance. The app answers: I’m not sure about this one. It could be real, or it could be a scam. I can’t tell from the message alone, so it’s worth one quick check first. Why I think so: It asks you to respond, but doesn’t say anything we can check. Scammers sometimes start this way too. What I’d do: Before you respond, contact them yourself using a phone number or website you already have, not one from the message.", after=CHECK_NOTE),
 ]
 
 MED_NOTE = '<p>Answers come only from the official Medicare guides. Tap “Tell me more” in the app to see the guide’s exact words and page.</p><p style="margin-top:12px">For questions about your own plan, the app points you to 1-800-MEDICARE or your free local SHIP counselor.</p>'
@@ -1474,13 +1468,13 @@ def guide_ld(g):
               {"@type": "ListItem", "position": 3, "name": g["title"], "item": url}]}]
 
 page("examples/check", "Is This Text a Scam? Sample Message Checks", "See how ChatRetiree checks a text, email or phone call that feels off, with real answers from the app to sample messages.",
-     ex_page("check", "Check a message that feels off", "Paste a text or email, add a picture of your screen, or just tell us what happened. Here’s what ChatRetiree says back.", "Pick an example to try", CHECK_EX, "check"))
+     ex_page("check", "Check a message that feels off", "Paste a text or email, add a picture of your screen, or just tell us what happened. Here’s what ChatRetiree says back.", "Tap an example to see what ChatRetiree says", CHECK_EX, "check"))
 page("examples/medicare", "Medicare Questions Answered in Plain Words", "Sample Medicare questions, like whether Medicare pays for hearing aids or dental care, with ChatRetiree’s answers from the official Medicare guides.",
-     ex_page("medicare", "Medicare questions", "Ask in your own words. Answers come only from official Medicare guides, explained in plain language.", "Pick a question to try", MEDICARE_EX, "medicare"))
+     ex_page("medicare", "Medicare questions", "Ask in your own words. Answers come only from official Medicare guides, explained in plain language.", "Tap a question to see the answer", MEDICARE_EX, "medicare"))
 page("examples/scams", "Ask About a Scam: Sample Questions", "Sample questions about common scams, like gift card and bail scams, answered from official FTC, FBI, IRS, Social Security and HHS warnings.",
-     ex_page("scams", "Scams going around", "We keep up with official scam warnings from the FTC, the FBI, the IRS, Social Security and the U.S. Department of Health and Human Services, and put them in plain words. You can also ask about a scam.", "Pick a question to try", SCAM_EX, "scams"))
+     ex_page("scams", "Scams going around", "We keep up with official scam warnings from the FTC, the FBI, the IRS, Social Security and the U.S. Department of Health and Human Services, and put them in plain words. You can also ask about a scam.", "Tap a question to see the answer", SCAM_EX, "scams"))
 page("examples/trusted", "Ask Someone You Trust Before You Act", "See how ChatRetiree helps you send what you found to a family member or friend, so you can decide together.",
-     ex_page("trusted", "Ask someone you trust", "Add a family member or friend in the app. After any check, one tap opens your own text or email app with a note to them, so you can decide together.", "Try it", TRUSTED_EX, "trusted"))
+     ex_page("trusted", "Ask someone you trust", "Add a family member or friend in the app. After any check, one tap opens your own text or email app with a note to them, so you can decide together.", "Here’s how it looks", TRUSTED_EX, "trusted"))
 page("", "ChatRetiree: Check a Scam Text, Get Medicare and Social Security Answers",
      "ChatRetiree is like a friend you can ask when a text, email or call doesn’t feel right, with plain answers about Medicare, Social Security and benefits from official sources. Coming soon to iPhone and Android.", HOME)
 page("privacy", "Privacy Policy", "How the ChatRetiree app handles your information.", privacy_body(), "privacy")

@@ -194,22 +194,13 @@ a.card h3{color:var(--ink)}
 .shot-from b{display:block;color:#1C1C1E;font-size:16px}
 .shot-msg{background:#E5E5EA;border-radius:18px;border-bottom-left-radius:4px;padding:10px 14px;font-size:16px;line-height:1.4;color:#1C1C1E}
 .read-note{margin-top:16px;font-size:18px;color:var(--ink2)}
-.go{margin-top:20px;width:100%;border:0;cursor:pointer}
 .no-js-only{display:block}
 .js .no-js-only{display:none}
-.go{display:none}
-.js .go{display:inline-flex}
-.thinking{display:none;align-items:center;gap:12px;margin-top:20px;color:var(--ink2);font-size:19px}
-.thinking.on{display:flex}
 .dots{display:inline-flex;gap:6px}
 .dots i{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:dot 1s infinite ease-in-out}
 .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
 @keyframes dot{0%,80%,100%{opacity:.25}40%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.dots i{animation:none}a.card{transition:none}}
-.answer{margin-top:24px}
-.js .answer{display:none}
-.js .answer.shown{display:block}
-.answer > * + *{margin-top:16px}
 .verdict{border-radius:24px;padding:20px}
 .verdict .top{display:flex;align-items:center;gap:14px}
 .verdict .badge{width:56px;height:56px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -245,7 +236,6 @@ a.card h3{color:var(--ink)}
 .next-list a{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 18px;background:var(--surface);border-radius:18px;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);font-weight:700}
 .next-list .icon{width:44px;height:44px;border-radius:14px;margin:0;flex-shrink:0}
 .next-list .icon svg{width:24px;height:24px}
-.js .go[hidden]{display:none}
 
 /* Hero: a sample of the app */
 .phone{margin:0 auto;width:100%;max-width:400px}
@@ -274,9 +264,7 @@ a.card h3{color:var(--ink)}
 .device-screen{border:10px solid #14202A;border-radius:40px;overflow-y:auto;overflow-x:hidden;height:min(640px,72vh);background:#F7F1E9;box-shadow:0 18px 48px rgba(31,42,46,.18);scrollbar-width:thin}
 .device-screen img{display:block;width:100%;height:auto}
 .device-screen:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.ex-phone .go{margin-top:20px;width:100%}
 .scroll-hint{text-align:center;color:var(--ink2);font-size:17px;margin-top:10px}
-.js .step-in.done{display:none}
 .ex-side p{color:var(--ink2)}
 .ex-side{background:var(--surface);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
 .ex-page{max-width:980px}
