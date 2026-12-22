@@ -7,7 +7,7 @@ import scams_page
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "76"
+VERSION = "77"
 
 def ico(body, fill=False):
     if fill:
@@ -110,15 +110,14 @@ I = {
 # Where the site lives. Search engines and AI answer engines use this for canonical links, the sitemap and social cards.
 # When the chatretiree.com CNAME is added, change this one line to "https://chatretiree.com/" and rebuild.
 SITE = "https://chatretiree.com/"
-# Where invited testers sign in to the app (its web version). Invite-only: people who weren't invited get a kind
-# message there. Change this one line when the app moves to its own address (for example app.chatretiree.com).
+# Where people join and sign in to the app (its web version). When every spot is taken it offers a waiting list. Change this one line when the app moves to its own address (for example app.chatretiree.com).
 APP_SIGN_IN = "https://app.chatretiree.com/sign-in"
 # The Menu button in the top bar (Kevin 2026-12-21: "There isn't a menu on the site").
 # (link, label, key). Keep it short: big rows, one tap each. A new main page gets one line here, in this order:
 # Home, Guides, Scams going around, Partner with us, About us, Questions and answers, then Sign in and
 # Get the app at the bottom (they're added in page()).
-# Kevin 2026-12-22: the web app is an invite-only beta people can ask to join. "Ask to join the beta" is second in
-# the menu and goes to the form on Home (#join). The Get the app page stays "coming soon" until the store apps are out.
+# Kevin 2026-12-22: anyone can join the beta in the web app while there are open spots, then there's a waiting
+# list in the app. "Join the beta" is second in the menu and goes to the card on Home (#join). The Get the app page stays "coming soon" until the store apps are out.
 # Kevin 2026-12-21: until the store apps are out, the big top-bar button is Sign in (for invited testers) and
 # "Get the app" (the coming-soon page) moves into the menu. When the apps are in the stores, set this to True
 # and rebuild: Get the app goes back to the big button and Sign in becomes a plain link beside it again.
@@ -163,7 +162,7 @@ def page(path, title, description, body, current="", schema=None):
         bar_buttons = f'<a class="get-app" href="{APP_SIGN_IN}" rel="nofollow">Sign in</a>'
         menu_last = f'<li><a href="{up}app/"{app_cur}>Get the app{I["arrow"]}</a></li>'
     # Kevin 2026-12-21: Sign in also goes first in the menu, so it's easy to find there too.
-    menu_first = "" if STORE_APPS_LIVE else f'<li class="menu-first"><a href="{APP_SIGN_IN}" rel="nofollow">Sign in{I["arrow"]}</a></li>\n      <li><a href="{up}#join">Ask to join the beta{I["arrow"]}</a></li>\n      '
+    menu_first = "" if STORE_APPS_LIVE else f'<li class="menu-first"><a href="{APP_SIGN_IN}" rel="nofollow">Sign in{I["arrow"]}</a></li>\n      <li><a href="{up}#join">Join the beta{I["arrow"]}</a></li>\n      '
     extra_head = f'<script src="{up}assets/examples.js?v={VERSION}"></script>' if path.startswith("examples/") else ""
     full_title = title if title.startswith("ChatRetiree") else f"{title} · ChatRetiree"
     url = SITE if path == "" else f"{SITE}{path}/"
@@ -412,15 +411,12 @@ _FORM_FIELDS = {
     "general": [("name", "Your name", "text", "name", False, "optional"), ("email", "Your email", "email", "email", True, ""), ("message", "Your message", "textarea", "off", True, "")],
     "partner": [("name", "Your name", "text", "name", True, ""), ("organization", "Your organization", "text", "organization", True, ""), ("email", "Your work email", "email", "email", True, ""), ("message", "Tell us a little about your organization and the people you serve", "textarea", "off", True, "")],
     "notify": [("email", "Your email", "email", "email", True, "")],
-    # The same request as "Ask for an invitation" in the web app: the server takes only an email address.
-    "invite": [("email", "Your email", "email", "email", True, "")],
 }
-_FORM_SEND = {"general": "Send message", "partner": "Send to our team", "notify": "Tell me when it’s ready", "invite": "Ask to join"}
+_FORM_SEND = {"general": "Send message", "partner": "Send to our team", "notify": "Tell me when it’s ready"}
 _FORM_DONE = {
     "general": ("Thank you. Your message is on its way.", "A real person reads every message. We’ll write back to you by email soon."),
     "partner": ("Thank you for reaching out.", "Your note is with our team. We’ll write back to you by email soon."),
     "notify": ("You’re on the list.", "We’ll email you when ChatRetiree is in the app stores, and only for that."),
-    "invite": ("Thanks, we got your request.", "We’ll email you when your invitation is ready. Keep an eye on your junk or spam folder too, just in case."),
 }
 _form_n = [0]
 
@@ -441,9 +437,7 @@ def contact_form(kind, label, btn_class="btn btn-primary", icon="mail", open_=Fa
             field = f'<input {attrs} type="{typ}" maxlength="{mx}"{extra}>'
         rows.append(f'<div class="cf-row"><label for="{iid}">{text}{opt}</label>{field}<p class="cf-err" id="{iid}-err" hidden></p></div>')
     head, body = _FORM_DONE[kind]
-    note = ("" if kind == "notify" else
-            '<p class="cf-note">You need to be 18 or older and in the United States. We only use your email address to send your invitation.</p>' if kind == "invite" else
-            '<p class="cf-note">Please don’t include passwords, account numbers, or your Social Security or Medicare number.</p>')
+    note = ("" if kind == "notify" else '<p class="cf-note">Please don’t include passwords, account numbers, or your Social Security or Medicare number.</p>')
     open_attr = " data-open" if open_ else ""
     return (f'<div class="cf" data-cf="{kind}"{open_attr}>'
             f'<a class="{btn_class} cf-open" href="{SITE}contact/" aria-controls="{fid}" aria-expanded="false">{I[icon]}{label}</a>'
@@ -465,7 +459,7 @@ HOME = f'''
   <script>window.crSky&&crSky()</script>
   <div class="h-hero-in">
     <div class="h-hero-copy">
-      <a class="h-pill" href="#join">{I["phone"]}Now in beta. Ask to join.{I["arrow"]}</a>
+      <a class="h-pill" href="#join">{I["phone"]}Now in beta. Try it free.{I["arrow"]}</a>
       <div class="porch" aria-hidden="true"><span class="porch-halo"></span>{GLOW}</div>
       <h1 id="hero-h"><span>Always home.</span> <span>Always here to help.</span></h1>
       <p class="h-lead-sm">Check a message before you act. Get plain answers from official sources.</p>
@@ -473,7 +467,7 @@ HOME = f'''
         <a href="examples/check/"><span class="h-start-ic">{I["check"]}</span><span>Is this a scam?<small>See how we check a text or call</small></span>{I["arrow"]}</a>
         <a href="examples/medicare/"><span class="h-start-ic">{I["medicare"]}</span><span>Medicare and Social Security<small>See plain answers</small></span>{I["arrow"]}</a>
         <a href="guides/"><span class="h-start-ic">{I["book"]}</span><span>Free guides<small>What to do, step by step</small></span>{I["arrow"]}</a>
-        <a href="#join"><span class="h-start-ic">{I["phone"]}</span><span>Now in beta. Ask to join.<small>Free, with nothing to download</small></span>{I["arrow"]}</a>
+        <a href="#join"><span class="h-start-ic">{I["phone"]}</span><span>Now in beta. Try it free.<small>Nothing to download</small></span>{I["arrow"]}</a>
       </nav>
       <p class="h-lead">One simple place for what’s on your mind: check a message before you act, get straight answers about Medicare, Social Security, taxes and other benefits, and get help if a scam already happened. In plain words, from sources you can trust.</p>
       <div class="h-actions">
@@ -688,9 +682,12 @@ HOME = f'''
   <div class="wrap h-end-grid">
     <div class="h-end-card h-end-soon" id="join">
       <p class="h-eyebrow">Now in Beta</p>
-      <h2>Ask to join</h2>
-      <p>Free during the beta, on your phone, tablet or computer, with nothing to download. We’re inviting a small group at a time. Leave your email and we’ll write when your invitation is ready.</p>
-      {contact_form("invite", "Ask to join", "btn h-btn-light", open_=True)}
+      <h2>Try it free</h2>
+      <p>Type your email, get a code, and start right away. There’s nothing to download.</p>
+      <p><strong>It works best on your phone.</strong> You can use a tablet or computer too.</p>
+      <a class="btn h-btn-light" href="{APP_SIGN_IN}" rel="nofollow">Get started{I["arrow"]}</a>
+      <p class="join-note"><span class="on-computer">On a computer? Open chatretiree.com on your phone. </span>Beta spots are limited. If they’re all taken, you can join the waiting list. You need to be 18 or older and in the United States.</p>
+      <a class="h-link join-link" href="faq/#how-do-i-put-chatretiree-on-my-phones-home-screen">Put it on your Home Screen{I["arrow"]}</a>
     </div>
     <div class="h-end-card" id="partner">
       <p class="h-eyebrow">Partner with Us</p>
@@ -807,8 +804,8 @@ GETAPP = f'''
       <p>Leave your email and we’ll write when ChatRetiree is in the app stores. We’ll only use your address for that.</p>
       {contact_form("notify", "Tell me when it’s ready", "btn h-btn-light")}
     </div>
-    <p class="app-more">Already invited to try it? <a href="{APP_SIGN_IN}" rel="nofollow">Sign in here</a> with the email your invitation went to.</p>
-    <p class="app-more">Until then, you can <a href="../#help">see what the app does</a> with sample screens from the app.</p>
+    <p class="app-more">Don’t want to wait? <a href="../#join">Try the beta free</a> in your phone’s web browser.</p>
+    <p class="app-more">You can also <a href="../#help">see what the app does</a> with sample screens from the app.</p>
   </div>
 </section>
 '''
@@ -1009,9 +1006,13 @@ FAQS = [
      "<p>No. ChatRetiree is an independent service, not part of or approved by Medicare, Social Security, the VA, the IRS or any other government agency.</p>"
      "<p>Its answers are drawn from those agencies’ own public guides, and each answer shows where it came from. We work hard to be accurate, but answers are made with help from AI and can be wrong, so check anything important with the agency. What we share is general information, not legal, medical, tax or financial advice.</p>"),
     ("When can I get the ChatRetiree app?",
-     "<p>ChatRetiree is in beta now, and you can ask to join. It’s free during the beta and works in the web browser on your phone, tablet or computer, with nothing to download.</p>"
-     "<p>We’re inviting a small group of people at a time. <a href=\"../#join\">Ask to join the beta</a>, and we’ll email you when your invitation is ready.</p>"
+     "<p>ChatRetiree is in beta now, and you can try it free right away. Type your email, get a code, and start. It works best on your phone, and on a tablet or computer too, with nothing to download.</p>"
+     "<p>Beta spots are limited. <a href=\"../#join\">Join the beta</a>, and if every spot is taken you can join the waiting list.</p>"
      "<p>The iPhone and Android apps are coming soon. If you’d like to hear when they’re in the app stores, <a href=\"../app/\">let us know on the Get the app page</a>.</p>"),
+    ("How do I put ChatRetiree on my phone’s Home Screen?",
+     "<p>Open app.chatretiree.com in your phone’s web browser, then add it to your Home Screen from the browser’s menu. It opens like any other app.</p>"
+     "<p><strong>On an iPhone, in Safari:</strong> tap the Share button (a square with an arrow pointing up). If you don’t see it, tap the three dots first. Then scroll down, tap Add to Home Screen, then tap Add. The first time you open it from there, you may need to sign in once more.</p>"
+     "<p><strong>On an Android phone, in Chrome:</strong> tap the three dots at the top, tap Add to Home screen, then follow the steps.</p>"),
     ("Is ChatRetiree easy to use?",
      "<p>Yes. There’s one box: type a question, paste a message that seems off, add a picture of your screen, or just say it out loud.</p>"
      "<p>The text is large, every button is big enough to tap easily, and it works in English or Spanish.</p>"),
@@ -1409,7 +1410,19 @@ def orgs_body():
   </div>
 </section>
 
-<section class="a-sec a-tint" aria-labelledby="org-who-h">
+<section class="a-sec a-tint" id="try" aria-labelledby="org-try-h">
+  <div class="wrap a-split">
+    <h2 id="org-try-h">Try it yourself first</h2>
+    <div class="a-prose">
+      <p>The best way to see if ChatRetiree is right for your members is to use it. It’s free during the beta: type your email, get a code, and start right away. It works best on your phone, with nothing to download.</p>
+      <p>Ask it something your members ask you, or paste in a text that looks off.</p>
+      <p><a class="btn btn-primary" href="{APP_SIGN_IN}" rel="nofollow">Try it free{I["arrow"]}</a></p>
+      <p>If every beta spot is taken, <a href="#talk">write to us</a> and we’ll save one for you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="a-sec" aria-labelledby="org-who-h">
   <div class="wrap">
     <p class="h-eyebrow">Who It’s For</p>
     <h2 id="org-who-h">Groups we’d love to work with</h2>
@@ -1417,7 +1430,7 @@ def orgs_body():
   </div>
 </section>
 
-<section class="a-sec" aria-labelledby="org-trust-h">
+<section class="a-sec a-tint" aria-labelledby="org-trust-h">
   <div class="wrap">
     <p class="h-eyebrow">Why You Can Trust It</p>
     <h2 id="org-trust-h">Built so you can recommend it with confidence</h2>
@@ -1440,7 +1453,7 @@ def orgs_body():
       <li><span class="a-num" aria-hidden="true">1</span><div><h3>Reach out</h3><p>Send a short note with the form below. A real person on our team reads it and writes back.</p></div></li>
       <li><span class="a-num" aria-hidden="true">2</span><div><h3>Tell us about your members</h3><p>What they ask about most, the scams they’re running into, and how you already reach them, like a newsletter, a class, a members’ page or the front desk.</p></div></li>
       <li><span class="a-num" aria-hidden="true">3</span><div><h3>Plan it together</h3><p>We work out the simplest way to bring ChatRetiree to your members, in a way that fits how your group already works.</p></div></li>
-      <li><span class="a-num" aria-hidden="true">4</span><div><h3>Share something helpful right away</h3><p>Our free guides and one-page handout are ready to link to, print or pass along today.</p></div></li>
+      <li><span class="a-num" aria-hidden="true">4</span><div><h3>Share something helpful right away</h3><p>Our free guides and one-page handout are ready to link to, print or pass along today. And you can <a href="#try">try ChatRetiree yourself</a>.</p></div></li>
     </ol>
   </div>
 </section>
@@ -1505,7 +1518,7 @@ page("examples/scams", "Ask About a Scam: Sample Questions", "Sample questions a
 page("examples/trusted", "Ask Someone You Trust Before You Act", "See how ChatRetiree helps you send what you found to a family member or friend, so you can decide together.",
      ex_page("trusted", "Ask someone you trust", "Add a family member or friend in the app. After any check, one tap opens your own text or email app with a note to them, so you can decide together.", "Here’s how it looks", TRUSTED_EX, "trusted"))
 page("", "ChatRetiree: Check a Scam Text, Get Medicare and Social Security Answers",
-     "ChatRetiree is like a friend you can ask when a text, email or call doesn’t feel right, with plain answers about Medicare, Social Security and benefits from official sources. Now in beta: ask to join.", HOME)
+     "ChatRetiree is like a friend you can ask when a text, email or call doesn’t feel right, with plain answers about Medicare, Social Security and benefits from official sources. Now in beta: try it free.", HOME)
 page("privacy", "Privacy Policy", "How the ChatRetiree app handles your information.", privacy_body(), "privacy")
 page("terms", "Terms of Use", "The terms for using the ChatRetiree app and website, in plain words.", terms_body(), "terms")
 page("about", "About Us", "Why we built ChatRetiree, what we believe, and the official sources our answers come from.", ABOUT, "about")
@@ -1545,7 +1558,7 @@ def _section(prefix):
 faq_lines = "".join(f"- {q} {_plain(a.split('</p>')[0])}\n" for _, items in FAQS for q, a in items)
 (ROOT / "llms.txt").write_text(f"""# ChatRetiree
 
-> {ORG["description"]} Slogan: "Always home. Always here to help." In beta by invitation, in the web browser on a phone, tablet or computer; anyone can ask to join at {SITE}#join. Coming soon to iPhone and Android; not yet in the app stores.
+> {ORG["description"]} Slogan: "Always home. Always here to help." In beta and free to try, in the web browser: best on a phone, and works on a tablet or computer; join at {SITE}#join while spots last. Coming soon to iPhone and Android; not yet in the app stores.
 
 Key facts:
 - ChatRetiree is an independent service run by ChatRetiree LLC. It is not part of or approved by Medicare, Social Security, the VA, the IRS or any other government agency. It shares general information, not legal, medical, tax or financial advice. Answers are made with help from AI, which can make mistakes; users should confirm important details with the official source.
