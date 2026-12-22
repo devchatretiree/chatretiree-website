@@ -7,7 +7,7 @@ import scams_page
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "74"
+VERSION = "75"
 
 def ico(body, fill=False):
     if fill:
@@ -330,7 +330,7 @@ EX_LINKS = [
 WHATS_NEXT = "What we’d do next"
 WHY = "Why we think so"
 
-APP_H = {'ask': 844, 'bank': 2103, 'bank-answer': 1842, 'call-answer': 1848, 'doctor-answer': 818, 'help': 844, 'home': 844, 'home-night': 844, 'link-answer': 1716, 'medicare-dental': 844, 'medicare-hearing': 844, 'medicare-signup': 844, 'package-answer': 1776, 'protect': 844, 'scam-bail': 844, 'scam-giftcards': 844, 'scam-haggle': 844, 'ss': 844, 'trusted': 844}
+APP_H = {'ask': 844, 'bank': 2187, 'bank-answer': 1839, 'call-answer': 1845, 'doctor-answer': 815, 'help': 844, 'home': 844, 'home-night': 844, 'link-answer': 1713, 'medicare-dental': 844, 'medicare-hearing': 844, 'medicare-signup': 844, 'package-answer': 1773, 'protect': 844, 'scam-bail': 844, 'scam-giftcards': 844, 'scam-haggle': 844, 'ss': 844, 'trusted': 844}
 
 def device(img, alt, cls=""):
     return (f'<figure class="device {cls}"><div class="device-screen" tabindex="0" role="group" aria-label="App screen. Scroll to see more.">'
@@ -577,7 +577,7 @@ HOME = f'''
         </ul>
         <a class="h-link" href="examples/check/">See samples{I["arrow"]}</a>
       </div>
-      <div class="h-row-art t-teal-bg"><figure class="h-ph"><div class="h-ph-screen"><img src="assets/app/bank.webp?v={VERSION}" width="390" height="2103" alt="The app’s answer to a bank text asking to move savings to a safe account: This has the signs of a scam. Don’t reply or move any money. Call your bank using the number on the back of your card."></div></figure></div>
+      <div class="h-row-art t-teal-bg"><figure class="h-ph"><div class="h-ph-screen"><img src="assets/app/bank.webp?v={VERSION}" width="390" height="2187" alt="The app’s answer to a bank text asking to move savings to a safe account: This has the signs of a scam. Don’t reply or move any money. Call your bank using the number on the back of your card."></div></figure></div>
     </article>
 
     <article class="h-row h-row-flip">
