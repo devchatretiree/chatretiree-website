@@ -7,7 +7,7 @@ import scams_page
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "71"
+VERSION = "72"
 
 def ico(body, fill=False):
     if fill:
@@ -317,7 +317,7 @@ EX_LINKS = [
 WHATS_NEXT = "What we’d do next"
 WHY = "Why we think so"
 
-APP_H = {'ask': 844, 'bank': 1718, 'bank-answer': 1256, 'call-answer': 1286, 'doctor-answer': 1098, 'help': 844, 'home': 844, 'home-night': 844, 'link-answer': 1716, 'medicare-dental': 844, 'medicare-hearing': 844, 'medicare-signup': 844, 'package-answer': 1273, 'protect': 844, 'scam-bail': 844, 'scam-giftcards': 844, 'scam-haggle': 844, 'ss': 844, 'trusted': 844}
+APP_H = {'ask': 844, 'bank': 2103, 'bank-answer': 1842, 'call-answer': 1848, 'doctor-answer': 818, 'help': 844, 'home': 844, 'home-night': 844, 'link-answer': 1716, 'medicare-dental': 844, 'medicare-hearing': 844, 'medicare-signup': 844, 'package-answer': 1776, 'protect': 844, 'scam-bail': 844, 'scam-giftcards': 844, 'scam-haggle': 844, 'ss': 844, 'trusted': 844}
 
 def device(img, alt, cls=""):
     return (f'<figure class="device {cls}"><div class="device-screen" tabindex="0" role="group" aria-label="App screen. Scroll to see more.">'
@@ -342,11 +342,11 @@ CHECK_NOTE = '<p>The app looks for the warning signs scammers rely on, checks li
 # The -answer pictures are the full screens scrolled so the response comes first.
 CHECK_EX = [
   phone_ex("package", "Package text", "Someone gets this text:",
-    "package-answer", "The app answers: This has the signs of a scam. We’d stop here. Don’t reply, click or pay. If you’re unsure, check with them on a number you already have. Why I think so: It asks for a small fee. Fake delivery notices do this to collect card details. It warns that something bad will happen. It pushes you to act right away. What I’d do: Don’t reply, click links or pay. Contact the company using a phone number or website you already trust.", after=CHECK_NOTE, sample="Your package is on hold due to an unpaid $1.99 redelivery fee."),
+    "package-answer", "The app answers: This has the signs of a scam. We’d stop here. Don’t reply, click or pay. If you’re unsure, check with them on a number you already have. Here’s where the red flags are, marked in the message: It warns that something bad will happen to your account, benefits or device. It asks for a small fee. Fake delivery notices do this to collect card details. It pushes you to act right away, before you have time to check. What I’d do: Don’t reply, click links or pay. Contact the company using a phone number or website you already trust. Then it shows how to report it, and says to talk it over with someone you trust.", after=CHECK_NOTE, sample="Your package is on hold due to an unpaid $1.99 redelivery fee."),
   phone_ex("bank", "Bank text", "Someone adds a picture of this text:",
-    "bank-answer", "The app answers: This has the signs of a scam. We’d stop here. Don’t reply, click or pay. If you’re unsure, check with them on a number you already have. Why I think so: It asks you to move money to a so-called safe account. Real banks never ask you to do this. It tells you to keep it secret. It warns that something bad will happen to your account. What I’d do: Don’t reply or move any money. Call your bank using the number on the back of your card or on your statement.", after='<p style="margin-bottom:12px">The app reads the words from the picture right on the phone, and only the words are checked.</p>' + CHECK_NOTE, sample="To protect your savings you must move your funds TODAY to a new safe account."),
+    "bank-answer", "The app answers: This has the signs of a scam. We’d stop here. Don’t reply, click or pay. If you’re unsure, check with them on a number you already have. Here’s where the red flags are, marked in the message: It warns that something bad will happen to your account, benefits or device. It asks you to move money to a so-called safe account. Real banks never ask you to do this. It tells you to keep it secret. Scammers do this so no one can warn you. What I’d do: Don’t reply or move any money. Call your bank using the number on the back of your card or on your statement. Then it shows how to report it, and says to talk it over with someone you trust.", after='<p style="margin-bottom:12px">The app reads the words from the picture right on the phone, and only the words are checked.</p>' + CHECK_NOTE, sample="To protect your savings you must move your funds TODAY to a new safe account."),
   phone_ex("call", "Phone call", "Someone tells us about a call:",
-    "call-answer", "The app answers: This has the signs of a scam. We’d stop here. Don’t reply, click or pay. If you’re unsure, check with them on a number you already have. Why I think so: It asks for payment with gift cards. Only scammers ask to be paid this way. It tells you to keep it secret. It describes a family emergency that needs money fast. What I’d do: Don’t send money. Hang up and call your family member, or another relative, on a number you already have.", after=CHECK_NOTE, sample="He said he was in jail … and to pay with gift cards."),
+    "call-answer", "The app answers: This has the signs of a scam. We’d stop here. Don’t reply, click or pay. If you’re unsure, check with them on a number you already have. Here’s where the red flags are, marked in the message: It describes a family emergency that needs money fast. This is a common way to cause panic. It asks for payment with gift cards. Only scammers ask to be paid this way. It tells you to keep it secret. Scammers do this so no one can warn you. What I’d do: Don’t send money. Hang up and call your family member, or another relative, on a number you already have. Then it shows how to report it, and says to talk it over with someone you trust.", after=CHECK_NOTE, sample="He said he was in jail … and to pay with gift cards."),
   phone_ex("link", "Web link", "Someone pastes in this link:",
     "link-answer", "The app answers: This link may be dangerous. It’s on Google’s list of websites that may be harmful. We’d stop here and not open it. Advisory provided by Google. Google works to keep its list accurate and up to date, but can’t promise it is complete or free of mistakes. Here’s where the red flags are: Google lists this web address as a possible risk: sites that may try to steal passwords or card numbers. The warning is about this link only. What I’d do: Don’t open the link or enter any details. If you already did, change that password and call your bank using the number on your card. Report it to the FTC. Talk it over with someone you trust.",
     after='<p style="margin-bottom:12px">This sample link doesn’t go anywhere. We show it as if it were on Google’s list, so you can see what the app says when a link is.</p>' + CHECK_NOTE, sample="new-medicare-card.example/login"),
@@ -564,7 +564,7 @@ HOME = f'''
         </ul>
         <a class="h-link" href="examples/check/">See samples{I["arrow"]}</a>
       </div>
-      <div class="h-row-art t-teal-bg"><figure class="h-ph"><div class="h-ph-screen"><img src="assets/app/bank.webp?v={VERSION}" width="390" height="1597" alt="The app’s answer to a bank text asking to move savings to a safe account: This has the signs of a scam. Don’t reply or move any money. Call your bank using the number on the back of your card."></div></figure></div>
+      <div class="h-row-art t-teal-bg"><figure class="h-ph"><div class="h-ph-screen"><img src="assets/app/bank.webp?v={VERSION}" width="390" height="2103" alt="The app’s answer to a bank text asking to move savings to a safe account: This has the signs of a scam. Don’t reply or move any money. Call your bank using the number on the back of your card."></div></figure></div>
     </article>
 
     <article class="h-row h-row-flip">
