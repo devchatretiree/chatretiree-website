@@ -7,7 +7,7 @@ import scams_page
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "68"
+VERSION = "69"
 
 def ico(body, fill=False):
     if fill:
@@ -283,7 +283,7 @@ def example(eid, chip, label, shown, button, answer, thinking="Looking at it wit
   </div>
 </article>"""
 
-NOTE = f'<p class="ex-note">{I["info"]}<span>These are real screens from the ChatRetiree app, using sample messages and questions.</span></p>'
+NOTE = f'<p class="ex-note">{I["info"]}<span>These are sample screens from the ChatRetiree app, using sample messages and questions.</span></p>'
 
 def ex_page(slug, title, lead, chips_title, examples, current):
     others = [x for x in EX_LINKS if x[0] != current]
@@ -317,7 +317,7 @@ EX_LINKS = [
 WHATS_NEXT = "What we’d do next"
 WHY = "Why we think so"
 
-APP_H = {'ask': 844, 'bank': 1718, 'bank-answer': 1256, 'call-answer': 1286, 'doctor-answer': 1098, 'help': 844, 'home': 844, 'home-night': 844, 'medicare-dental': 844, 'medicare-hearing': 844, 'medicare-signup': 844, 'package-answer': 1273, 'protect': 844, 'scam-bail': 844, 'scam-giftcards': 844, 'scam-haggle': 844, 'ss': 844, 'trusted': 844}
+APP_H = {'ask': 844, 'bank': 1718, 'bank-answer': 1256, 'call-answer': 1286, 'doctor-answer': 1098, 'help': 844, 'home': 844, 'home-night': 844, 'link-answer': 1716, 'medicare-dental': 844, 'medicare-hearing': 844, 'medicare-signup': 844, 'package-answer': 1273, 'protect': 844, 'scam-bail': 844, 'scam-giftcards': 844, 'scam-haggle': 844, 'ss': 844, 'trusted': 844}
 
 def device(img, alt, cls=""):
     return (f'<figure class="device {cls}"><div class="device-screen" tabindex="0" role="group" aria-label="App screen. Scroll to see more.">'
@@ -347,6 +347,9 @@ CHECK_EX = [
     "bank-answer", "The app answers: This has the signs of a scam. We’d stop here. Don’t reply, click or pay. If you’re unsure, check with them on a number you already have. Why I think so: It asks you to move money to a so-called safe account. Real banks never ask you to do this. It tells you to keep it secret. It warns that something bad will happen to your account. What I’d do: Don’t reply or move any money. Call your bank using the number on the back of your card or on your statement.", after='<p style="margin-bottom:12px">The app reads the words from the picture right on the phone, and only the words are checked.</p>' + CHECK_NOTE, sample="To protect your savings you must move your funds TODAY to a new safe account."),
   phone_ex("call", "Phone call", "Someone tells us about a call:",
     "call-answer", "The app answers: This has the signs of a scam. We’d stop here. Don’t reply, click or pay. If you’re unsure, check with them on a number you already have. Why I think so: It asks for payment with gift cards. Only scammers ask to be paid this way. It tells you to keep it secret. It describes a family emergency that needs money fast. What I’d do: Don’t send money. Hang up and call your family member, or another relative, on a number you already have.", after=CHECK_NOTE, sample="He said he was in jail … and to pay with gift cards."),
+  phone_ex("link", "Web link", "Someone pastes in this link:",
+    "link-answer", "The app answers: This link may be dangerous. It’s on Google’s list of websites that may be harmful. We’d stop here and not open it. Advisory provided by Google. Google works to keep its list accurate and up to date, but can’t promise it is complete or free of mistakes. Here’s where the red flags are: Google lists this web address as a possible risk: sites that may try to steal passwords or card numbers. The warning is about this link only. What I’d do: Don’t open the link or enter any details. If you already did, change that password and call your bank using the number on your card. Report it to the FTC. Talk it over with someone you trust.",
+    after='<p style="margin-bottom:12px">This sample link doesn’t go anywhere. We show it as if it were on Google’s list, so you can see what the app says when a link is.</p>' + CHECK_NOTE, sample="new-medicare-card.example/login"),
   phone_ex("doctor", "Doctor’s office", "Someone gets this message:",
     "doctor-answer", "The app answers: I’m not sure about this one. It could be real, or it could be a scam. I can’t tell from the message alone, so it’s worth one quick check first. Why I think so: It asks you to respond, but doesn’t say anything we can check. Scammers sometimes start this way too. What I’d do: Before you respond, contact them yourself using a phone number or website you already have, not one from the message.", after=CHECK_NOTE, sample="Hi, this is Dr. Patel’s office calling about your recent test results."),
 ]
@@ -559,7 +562,7 @@ HOME = f'''
           <li>{I["tick"]}<span>Shows you when it looks like a scam the FTC, FBI, IRS, Social Security or HHS has warned about</span></li>
           <li>{I["tick"]}<span>Never calls anything “safe.” When we can’t tell, we say so</span></li>
         </ul>
-        <a class="h-link" href="examples/check/">See four real samples{I["arrow"]}</a>
+        <a class="h-link" href="examples/check/">See samples{I["arrow"]}</a>
       </div>
       <div class="h-row-art t-teal-bg"><figure class="h-ph"><div class="h-ph-screen"><img src="assets/app/bank.webp?v={VERSION}" width="390" height="1597" alt="The app’s answer to a bank text asking to move savings to a safe account: This has the signs of a scam. Don’t reply or move any money. Call your bank using the number on the back of your card."></div></figure></div>
     </article>
@@ -784,7 +787,7 @@ GETAPP = f'''
       {contact_form("notify", "Tell me when it’s ready", "btn h-btn-light")}
     </div>
     <p class="app-more">Already invited to try it? <a href="{APP_SIGN_IN}" rel="nofollow">Sign in here</a> with the email your invitation went to.</p>
-    <p class="app-more">Until then, you can <a href="../#help">see what the app does</a> with real screens from the app.</p>
+    <p class="app-more">Until then, you can <a href="../#help">see what the app does</a> with sample screens from the app.</p>
   </div>
 </section>
 '''
@@ -997,7 +1000,7 @@ FAQS = [
      + ext("https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams", "How to recognize and avoid phishing scams") + ". Our guide <a href=\"../guides/is-this-text-a-scam/\">Is this text a scam?</a> walks through it step by step.</p>"),
     ("How does ChatRetiree check a message?",
      "<p>ChatRetiree looks for the warning signs scammers rely on, checks any links against Google’s list of known dangerous websites without opening them, and looks at what the message asks you to do. If the message looks like a scam the FTC, the FBI, the IRS, Social Security or the U.S. Department of Health and Human Services has warned about, it shows you that official warning too.</p>"
-     "<p>In a few seconds you see what it found and what to do next. <a href=\"../examples/check/\">See samples of real checks</a>.</p>"),
+     "<p>In a few seconds you see what it found and what to do next. <a href=\"../examples/check/\">See sample checks</a>.</p>"),
     ("Will ChatRetiree tell me a message is safe?",
      "<p>No. ChatRetiree never calls a message “safe,” because no check can promise that.</p>"
      "<p>When we can’t tell, we say so, and we suggest going straight to the source, like calling your bank using the number on the back of your card.</p>"),
@@ -1105,7 +1108,7 @@ GUIDES = [
       f"<p>You can report it to the Federal Trade Commission at {REPORT}. Reports help the FTC spot scams and warn others. Then delete the text.</p>"),
      ("How can ChatRetiree help?",
       "<p>In the ChatRetiree app, you paste the text, add a picture of your screen, or just say what it says. ChatRetiree looks for these warning signs, checks any links against Google’s list of known dangerous websites without opening them, and shows any official scam warning the message looks like. It never calls a message “safe.” When it can’t tell, it says so. "
-      "<a href=\"../../examples/check/\">See samples of real checks</a>.</p>"),
+      "<a href=\"../../examples/check/\">See sample checks</a>.</p>"),
    ],
    "sources": [("https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams", "FTC: How to recognize and avoid phishing scams"),
                ("https://consumer.ftc.gov/articles/how-avoid-scam", "FTC: How to avoid a scam"),
@@ -1269,7 +1272,7 @@ GUIDES = [
       f"<p>Then report it to the FTC at {REPORT}. Never pay anyone who calls offering to get your money back. <a href=\"../what-to-do-after-a-scam/\">See everything to do after a scam</a>.</p>"),
      ("How can ChatRetiree help?",
       "<p>Take a picture of the pop-up or paste the message into ChatRetiree. It looks for these warning signs and tells you plainly what it found and what to do next, without opening any link in the message. "
-      "<a href=\"../../examples/check/\">See samples of real checks</a>.</p>"),
+      "<a href=\"../../examples/check/\">See sample checks</a>.</p>"),
    ],
    "sources": [("https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams", "FTC: How to spot, avoid and report tech support scams"),
                ("https://consumer.ftc.gov/consumer-alerts/2025/04/seemingly-urgent-security-messages-could-lead-tech-support-scams", "FTC: Seemingly urgent security messages could lead to tech support scams"),
@@ -1378,7 +1381,7 @@ def orgs_body():
     <div class="a-prose">
       <p>It works like a knowledgeable friend in one simple chat. Someone can paste a text or email that feels off, or describe a call, and get a calm second look before they act. They can ask about Medicare, Social Security, taxes and other benefits in their own words and get plain answers. And if a scam already happened, it walks them through the next steps.</p>
       <p>It never calls anything “safe.” When it can’t tell, it says so and points to another way to check. The person always decides what to do.</p>
-      <p><a class="h-link" href="../#help">See real screens from the app{I["arrow"]}</a></p>
+      <p><a class="h-link" href="../#help">See sample screens from the app{I["arrow"]}</a></p>
     </div>
   </div>
 </section>
@@ -1470,8 +1473,8 @@ def guide_ld(g):
               {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE + "guides/"},
               {"@type": "ListItem", "position": 3, "name": g["title"], "item": url}]}]
 
-page("examples/check", "Is This Text a Scam? Sample Message Checks", "See how ChatRetiree checks a text, email or phone call that feels off, with real answers from the app to sample messages.",
-     ex_page("check", "Check a message that feels off", "Paste a text or email, add a picture of your screen, or just tell us what happened. Here’s what ChatRetiree says back.", "Tap an example to see what ChatRetiree says", CHECK_EX, "check"))
+page("examples/check", "Is This Text a Scam? Sample Message Checks", "See how ChatRetiree checks a text, email, link or phone call that feels off, with the app’s answers to sample messages.",
+     ex_page("check", "Check a message that feels off", "Paste a text or email, add a picture of your screen, or just tell us what happened. Here’s what ChatRetiree says back.", "Tap a sample to see what ChatRetiree says", CHECK_EX, "check"))
 page("examples/medicare", "Medicare Questions Answered in Plain Words", "Sample Medicare questions, like whether Medicare pays for hearing aids or dental care, with ChatRetiree’s answers from the official Medicare guides.",
      ex_page("medicare", "Medicare questions", "Ask in your own words. Answers come only from official Medicare guides, explained in plain language.", "Tap a question to see the answer", MEDICARE_EX, "medicare"))
 page("examples/scams", "Ask About a Scam: Sample Questions", "Sample questions about common scams, like gift card and bail scams, answered from official FTC, FBI, IRS, Social Security and HHS warnings.",
@@ -1530,7 +1533,7 @@ Key facts:
 - Contact: the form at {SITE}contact/
 
 ## Main pages
-- [Home]({SITE}): What ChatRetiree does, with real screens from the app.
+- [Home]({SITE}): What ChatRetiree does, with sample screens from the app.
 {_section("about")}{_section("faq")}{_section("scams-going-around")}{_section("guides")}{_section("app")}{_section("organizations")}{_section("contact")}
 ## Samples from the app
 {_section("examples/")}
