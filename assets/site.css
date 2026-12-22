@@ -400,7 +400,10 @@ a.card h3{color:var(--ink)}
 
 /* Coming soon and partners */
 .h-end{padding:24px 0 96px}
-#join{scroll-margin-top:96px}
+#join,#try{scroll-margin-top:96px}
+#join .join-note{font-size:18px}
+#join .join-link{color:#FFFFFF}
+@media (max-width:699px){.on-computer{display:none}}
 .h-end-grid{display:grid;gap:20px}
 @media (min-width:860px){.h-end-grid{grid-template-columns:1fr 1fr}}
 .h-end-card{border-radius:32px;padding:36px 28px;border:1px solid var(--line);background:var(--surface);min-width:0}
