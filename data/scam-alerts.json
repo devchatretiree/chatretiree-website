@@ -121,26 +121,6 @@
    ]
   },
   {
-   "source": "ftc",
-   "publisher": "Federal Trade Commission",
-   "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/family-dollar-shoppers-you-may-be-eligible-receive-money",
-   "title": "Family Dollar shoppers: You may be eligible to receive money",
-   "publishedOn": "2026-12-03",
-   "about": "Settlement payments for Family Dollar shoppers",
-   "summary": "Family Dollar has agreed to a settlement after being charged with overcharging customers at the register. Eligible shoppers who bought items between January 1, 2023, and October 1, 2026, can submit a claim to receive a five dollar store gift card. You can file a claim through the official settlement website or by calling the provided phone number. The program is limited to one gift card per customer and four per household.",
-   "signs": [
-    "Offers of a five dollar gift card for past purchases at Family Dollar.",
-    "Requests to submit a claim to receive settlement money."
-   ],
-   "tips": [
-    "File your claim before the May 31, 2027 deadline, noting that funds may run out sooner."
-   ],
-   "categories": [
-    "Online shopping",
-    "Unusual payment requests"
-   ]
-  },
-  {
    "source": "ic3",
    "publisher": "FBI Internet Crime Complaint Center",
    "url": "https://www.ic3.gov/PSA/2026/PSA261201",
@@ -356,50 +336,6 @@
   {
    "source": "ftc",
    "publisher": "Federal Trade Commission",
-   "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/ftc-says-progress-residential-charged-renters-hidden-fees",
-   "title": "FTC says Progress Residential charged renters hidden fees",
-   "publishedOn": "2026-11-06",
-   "about": "Hidden fees and unfair rental practices",
-   "summary": "Some property managers may advertise a monthly rent price that does not include all mandatory costs. These hidden charges, such as fees for smart home features or utility maintenance, can add up over time. Additionally, some landlords may unfairly keep security deposits for normal wear and tear or pre-existing damage. It is important to confirm all costs in writing before signing a lease and to document the condition of a home when moving in and out.",
-   "signs": [
-    "Mandatory fees that are not included in the advertised monthly rental price.",
-    "Fees buried in footnotes, hyperlinks, or fine print.",
-    "Withholding security deposits for normal wear and tear or damage that was already present."
-   ],
-   "tips": [
-    "Take photos of the unit as soon as you move in and again when you move out to document its condition.",
-    "Request a pre-moveout inspection to identify potential deductions from your security deposit.",
-    "Ask the landlord for an itemized list of any deductions taken from your security deposit refund.",
-    "Report deceptive rental practices to the FTC."
-   ],
-   "categories": [
-    "Other"
-   ]
-  },
-  {
-   "source": "ftc",
-   "publisher": "Federal Trade Commission",
-   "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/booking-holiday-travel-hidden-fees-can-cost-you",
-   "title": "Booking holiday travel? Hidden fees can cost you",
-   "publishedOn": "2026-11-03",
-   "about": "Hidden fees on travel booking apps",
-   "summary": "Some travel apps and websites add extra charges to your bill that are hard to see. These companies may pre-select add-on services that increase the final price without you realizing it. They often hide these costs below the main buttons on your screen, hoping you will not notice them before you pay. Always check your final total carefully before you confirm any travel purchase.",
-   "signs": [
-    "The final price at checkout is higher than the price you saw earlier.",
-    "There are pre-selected add-on charges or services that you did not choose.",
-    "Important details or extra costs are hidden below the main 'Book' or 'Swipe to Book Flight' buttons."
-   ],
-   "tips": [
-    "Review every checkbox and toggle to deselect any options you did not choose.",
-    "Report hidden fees to the FTC."
-   ],
-   "categories": [
-    "Online shopping"
-   ]
-  },
-  {
-   "source": "ftc",
-   "publisher": "Federal Trade Commission",
    "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/tell-ftc-about-imposter-ads-online",
    "title": "Tell the FTC about imposter ads online",
    "publishedOn": "2026-11-02",
@@ -544,28 +480,6 @@
   {
    "source": "ftc",
    "publisher": "Federal Trade Commission",
-   "url": "https://consumer.ftc.gov/consumer-alerts/2026/10/did-someone-share-explicit-image-your-child-online-take-these-steps",
-   "title": "Did someone share an explicit image of your child online? Take these steps",
-   "publishedOn": "2026-10-06",
-   "about": "Sharing explicit images of children online",
-   "summary": "Sharing or possessing explicit images of children, including AI-generated deepfakes, is a serious crime. If this happens to your child, you should report the person responsible to law enforcement immediately. You should also contact online platforms to request the removal of the images. Taking these steps quickly helps protect your child and limits further harm.",
-   "signs": [
-    "The presence of explicit images of a child online.",
-    "The use of AI-generated deepfakes to create explicit images of a child."
-   ],
-   "tips": [
-    "Contact your local police department to report the perpetrator.",
-    "Report the incident to the National Center for Missing and Exploited Children’s CyberTipline.",
-    "Use the platform's report option to request the removal of the image.",
-    "Use the Take It Down service to create a digital fingerprint of the image to help stop it from spreading."
-   ],
-   "categories": [
-    "Identity theft"
-   ]
-  },
-  {
-   "source": "ftc",
-   "publisher": "Federal Trade Commission",
    "url": "https://consumer.ftc.gov/consumer-alerts/2026/09/what-know-ahead-open-enrollment-avoid-health-insurance-scams",
    "title": "What to know ahead of Open Enrollment to avoid health insurance scams",
    "publishedOn": "2026-09-28",
@@ -611,28 +525,6 @@
     "Pretending to be the government",
     "Unusual payment requests",
     "Pretending to be a company"
-   ]
-  },
-  {
-   "source": "ftc",
-   "publisher": "Federal Trade Commission",
-   "url": "https://consumer.ftc.gov/consumer-alerts/2026/09/how-report-platform-doesnt-take-down-your-intimate-images",
-   "title": "How to report a platform that doesn't take down your intimate images",
-   "publishedOn": "2026-09-23",
-   "about": "Reporting platforms that keep intimate images online",
-   "summary": "If an online platform fails to remove intimate photos or videos shared without your consent within 48 hours, you can report them. This process helps hold platforms accountable for following the Take It Down Act. You can provide details about the platform and where the image was posted to the FTC. Resources are also available to help stop the spread of these images and connect you with support organizations.",
-   "signs": [
-    "A platform fails to respond to your request to remove intimate images within 48 hours.",
-    "Intimate photos or videos are shared online without your consent."
-   ],
-   "tips": [
-    "Report the platform to the FTC if they do not take down the images or respond within 48 hours.",
-    "Provide the name of the platform and details about where the image was posted.",
-    "Use available resources to help stop the images from spreading and to connect with support organizations.",
-    "Report the person who posted the images to law enforcement."
-   ],
-   "categories": [
-    "Identity theft"
    ]
   }
  ]
