@@ -7,7 +7,7 @@ import scams_page
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "71"
+VERSION = "72"
 
 def ico(body, fill=False):
     if fill:
