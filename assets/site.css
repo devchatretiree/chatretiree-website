@@ -1039,10 +1039,9 @@ html{scroll-padding-top:96px}
 /* The one-minute overview video on Home. It loads and plays only when someone presses play. */
 .h-video{padding:64px 0 56px;scroll-margin-top:72px}
 .h-video .wrap{max-width:992px}
-.h-video h2,.h-video-sub{text-align:center}
-.h-video-sub{margin:12px 0 28px;color:var(--ink2);font-size:20px}
+.h-video h2{text-align:center;margin-bottom:28px}
 .h-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:20px;background:#C3DAEC;box-shadow:0 18px 50px rgba(30,35,70,.18)}
-.h-video-go{display:flex;justify-content:center;margin:28px 0 12px}
-.h-video-words p{margin:0 0 14px;color:var(--ink2)}
-.h-video-credit{margin-top:14px;font-size:16px;color:var(--ink2)}
+.h-video-go{display:flex;justify-content:center;margin:28px 0 0}
+.h-video .wrap{position:relative}
+.a-music{margin-top:20px;font-size:16px;color:var(--ink2)}
 @media (max-width:699px){.h-video{padding:44px 0 40px}.h-video video{border-radius:14px}}

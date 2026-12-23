@@ -7,7 +7,7 @@ import scams_page
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "79"
+VERSION = "80"
 
 def ico(body, fill=False):
     if fill:
@@ -489,19 +489,15 @@ HOME = f'''
 <section class="h-video" id="video" aria-labelledby="video-h">
   <div class="wrap">
     <h2 id="video-h">See how it works in one minute</h2>
-    <p class="h-video-sub">Music and words on the screen, no talking.</p>
     <video controls playsinline preload="none" width="1280" height="720" poster="assets/video/overview.webp?v={VERSION}" aria-label="One-minute overview of ChatRetiree" aria-describedby="video-words"><source src="assets/video/overview.mp4?v={VERSION}" type="video/mp4"><a href="assets/video/overview.mp4">Watch the video</a></video>
     <div class="h-video-go"><a class="btn btn-primary" href="#join">Join the beta{I["arrow"]}</a></div>
-    <details class="sg-more h-video-words"><summary>Read what the video shows</summary>
-      <div id="video-words">
-        <p>You’ve spent a lifetime figuring things out. Now fake texts and fine print arrive every day. “I started ChatRetiree for my parents.” Kevin</p>
-        <p>One simple place to ask what’s on your mind. Got a text that seems off? Paste it in. The app looks at a sample text about a package on hold and says, “This has the signs of a scam.” See the red flags, one by one, and what to do next.</p>
-        <p>Ask about Medicare or Social Security. Taxes and veterans benefits, too. Someone asks, “Does Medicare pay for hearing aids?” The app answers that Original Medicare does not cover hearing aids or exams for fitting them, and shows the official guide behind the answer, Medicare &amp; You 2026.</p>
-        <p>Always home. Always here to help. chatretiree.com. Now in beta. Try it free. Nothing to download.</p>
-        <p>ChatRetiree uses AI and can make mistakes. It’s independent, not part of any government agency. Samples shown.</p>
-      </div>
-    </details>
-    <p class="h-video-credit">Piano sounds adapted from <a href="https://archive.org/details/SalamanderGrandPianoV3" rel="noopener">Salamander Grand Piano</a> by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a>.</p>
+    <div class="sr-only" id="video-words">
+      <p>You’ve spent a lifetime figuring things out. Now fake texts and fine print arrive every day. “I started ChatRetiree for my parents.” Kevin</p>
+      <p>One simple place to ask what’s on your mind. Got a text that seems off? Paste it in. The app looks at a sample text about a package on hold and says, “This has the signs of a scam.” See the red flags, one by one, and what to do next.</p>
+      <p>Ask about Medicare or Social Security. Taxes and veterans benefits, too. Someone asks, “Does Medicare pay for hearing aids?” The app answers that Original Medicare does not cover hearing aids or exams for fitting them, and shows the official guide behind the answer, Medicare &amp; You 2026.</p>
+      <p>Always home. Always here to help. chatretiree.com. Now in beta. Try it free. Nothing to download.</p>
+      <p>ChatRetiree uses AI and can make mistakes. It’s independent, not part of any government agency. Samples shown.</p>
+    </div>
   </div>
 </section>
 
@@ -802,6 +798,7 @@ ABOUT = f'''
         <li><a href="https://cloud.google.com/web-risk" rel="noopener">Google Web Risk</a>, to check links against known harmful sites without opening them</li>
       </ul>
       <p>For questions about your own plan or benefits, we point you to the free official help that can look at your situation, like 1‑800‑MEDICARE, your local SHIP counselor, Social Security or the VA.</p>
+      <p class="a-music">Music in the video on our home page: piano sounds adapted from <a href="https://archive.org/details/SalamanderGrandPianoV3" rel="noopener">Salamander Grand Piano</a> by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a>.</p>
     </div>
   </div>
 </section>
