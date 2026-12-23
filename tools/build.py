@@ -7,7 +7,7 @@ import scams_page
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "78"
+VERSION = "79"
 
 def ico(body, fill=False):
     if fill:
@@ -471,7 +471,7 @@ HOME = f'''
       </nav>
       <p class="h-lead">One simple place for what’s on your mind: check a message before you act, get straight answers about Medicare, Social Security, taxes and other benefits, and get help if a scam already happened. In plain words, from sources you can trust.</p>
       <div class="h-actions">
-        <a class="btn h-btn-light" href="#help">See it in action{I["arrow"]}</a>
+        <a class="btn h-btn-light" href="#video">See it in action{I["arrow"]}</a>
         <a class="btn h-btn-ghost" href="organizations/">Partner with us</a>
       </div>
     </div>
@@ -483,6 +483,25 @@ HOME = f'''
         <div class="h-ph-screen"><img class="day-only" src="assets/app/home.webp?v={VERSION}" width="390" height="844" alt="The app’s home screen: What’s on your mind? Ask about Medicare, Social Security or scams, or share a message that seems off. Below it is the message bar with a plus button, a box and a microphone. Below it are example questions and sections for staying safe from scams and your benefits." fetchpriority="high"><img class="night-only" src="assets/app/home-night.webp?v={VERSION}" width="390" height="844" alt=""></div>
       </figure>
     </div>
+  </div>
+</section>
+
+<section class="h-video" id="video" aria-labelledby="video-h">
+  <div class="wrap">
+    <h2 id="video-h">See how it works in one minute</h2>
+    <p class="h-video-sub">Music and words on the screen, no talking.</p>
+    <video controls playsinline preload="none" width="1280" height="720" poster="assets/video/overview.webp?v={VERSION}" aria-label="One-minute overview of ChatRetiree" aria-describedby="video-words"><source src="assets/video/overview.mp4?v={VERSION}" type="video/mp4"><a href="assets/video/overview.mp4">Watch the video</a></video>
+    <div class="h-video-go"><a class="btn btn-primary" href="#join">Join the beta{I["arrow"]}</a></div>
+    <details class="sg-more h-video-words"><summary>Read what the video shows</summary>
+      <div id="video-words">
+        <p>You’ve spent a lifetime figuring things out. Now fake texts and fine print arrive every day. “I started ChatRetiree for my parents.” Kevin</p>
+        <p>One simple place to ask what’s on your mind. Got a text that seems off? Paste it in. The app looks at a sample text about a package on hold and says, “This has the signs of a scam.” See the red flags, one by one, and what to do next.</p>
+        <p>Ask about Medicare or Social Security. Taxes and veterans benefits, too. Someone asks, “Does Medicare pay for hearing aids?” The app answers that Original Medicare does not cover hearing aids or exams for fitting them, and shows the official guide behind the answer, Medicare &amp; You 2026.</p>
+        <p>Always home. Always here to help. chatretiree.com. Now in beta. Try it free. Nothing to download.</p>
+        <p>ChatRetiree uses AI and can make mistakes. It’s independent, not part of any government agency. Samples shown.</p>
+      </div>
+    </details>
+    <p class="h-video-credit">Piano sounds adapted from <a href="https://archive.org/details/SalamanderGrandPianoV3" rel="noopener">Salamander Grand Piano</a> by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a>.</p>
   </div>
 </section>
 
