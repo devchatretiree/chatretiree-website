@@ -700,6 +700,7 @@ HOME = f'''
 </section>
 '''
 
+# The "Why I started" note is Kevin's own, approved 2026-12-23. Don't reword or re-sign it without asking.
 ABOUT = f'''
 <section class="a-hero a-hero-photo" aria-labelledby="about-h">
   <div class="a-photo-bg" role="img" aria-label="A smiling older woman looking at her phone at home."></div>
@@ -711,9 +712,22 @@ ABOUT = f'''
   <p class="a-credit">Photo by Vitaly Gariev on <a href="https://unsplash.com/photos/elderly-woman-smiling-while-looking-at-smartphone-cHbyGVOQspk" rel="noopener">Unsplash</a></p>
 </section>
 
+<section class="a-sec a-tint" aria-labelledby="note-h">
+  <div class="wrap a-split">
+    <h2 id="note-h">Why I started <span class="wm"><b>Chat</b>Retiree</span></h2>
+    <div class="a-prose">
+      <p>I started ChatRetiree because of my parents. I’ve seen the scam texts and emails they get, and the questions they have about Medicare and Social Security. The answers are out there, but they’re spread across so many places that finding them takes a lot of searching, reading and time.</p>
+      <p>One text that might be a scam can take an hour or more out of their day. They stop what they’re doing, ask other people, and still aren’t sure. Nobody should have to carry that worry around. I wanted them to have a quick way to get a second look and a clear next step.</p>
+      <p>When the opportunity came to build something that could help, I took it. I also wanted to show that AI can be a real help in everyday life, with guardrails. ChatRetiree uses official sources, shows you where its answers come from, and tells you when it isn’t sure.</p>
+      <p>We’re just getting started. I’m excited to keep adding helpful tools and information, and to work with other organizations that care about the same thing.</p>
+      <p><strong>Kevin</strong></p>
+    </div>
+  </div>
+</section>
+
 <section class="a-sec" aria-labelledby="story-h">
   <div class="wrap a-split">
-    <h2 id="story-h">Why we started</h2>
+    <h2 id="story-h">Why it matters</h2>
     <div class="a-prose">
       <p>People who have spent a lifetime working, raising families and running households know how to figure things out. What’s changed is the amount of noise. Fake texts, look-alike emails, robocalls and fine print arrive every day, and they get more convincing every year.</p>
       <p>Meanwhile, the good answers are out there, spread across long guides and official websites that take time to find and read. One “Is this real?” moment can turn into an afternoon of wondering and worrying.</p>
@@ -1157,17 +1171,17 @@ GUIDES = [
    "answer": "If a text you didn’t ask for says there’s a problem with a package and gives you a link to tap, treat it as a scam. The Postal Service only texts you about a package if you asked for tracking first, and those texts don’t contain a link. To check on a package, go to the store’s website or your account there yourself.",
    "sections": [
      ("What do fake delivery texts say?",
-      "<p>They look like they come from USPS, UPS, FedEx, DHL or another delivery company, and they say something needs fixing. Common ones say:</p>"
+      "<p>They look like they come from USPS, FedEx, DHL or another delivery company, and they say something needs fixing. Common ones say:</p>"
       "<ul><li>You owe a little more for postage.</li>"
       "<li>You missed a delivery.</li>"
       "<li>You need to update your delivery choices.</li></ul>"
-      "<p>The link goes to a copy of a real website that asks for your personal or card details. Even if the fee is tiny, the scammer ends up with your card number, name and address. The FTC explains more in "
+      "<p>The link goes to a copy of a real website that asks for your personal or card details. If you pay, the scammer gets the money and your card number, name and address. The FTC explains more in "
       + ext("https://consumer.ftc.gov/consumer-alerts/2025/04/think-text-message-usps-it-could-be-scam", "Think that text message is from USPS? It could be a scam") + ".</p>"),
      ("Does USPS send text messages?",
       "<p>Only if you ask first. The U.S. Postal Inspection Service says USPS won’t text or email you unless you asked for updates with a tracking number, and its messages won’t contain a link. So if a “USPS” text has a link in it, treat it as a scam. There’s more on its page about "
       + ext("https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams", "package tracking text scams") + ".</p>"),
      ("I really am expecting a package. How do I check?",
-      "<ul><li>Don’t use the link in the text.</li>"
+      "<ul><li>Don’t use the link in the text, and don’t reply to it.</li>"
       "<li>Go to the website or app of the store you ordered from, and look up your order there. That’s where you’ll find the shipping and tracking information.</li>"
       "<li>If the store gave you a tracking number, type the delivery company’s website yourself, like USPS.com, and enter it there.</li></ul>"),
      ("I tapped the link. What should I do?",
