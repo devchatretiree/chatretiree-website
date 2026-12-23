@@ -7,7 +7,7 @@ import scams_page
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Bump when site.css or a script changes, so browsers fetch the new copy.
-VERSION = "79"
+VERSION = "80"
 
 def ico(body, fill=False):
     if fill:
@@ -489,7 +489,6 @@ HOME = f'''
 <section class="h-video" id="video" aria-labelledby="video-h">
   <div class="wrap">
     <h2 id="video-h">See how it works in one minute</h2>
-    <p class="h-video-sub">Music and words on the screen, no talking.</p>
     <video controls playsinline preload="none" width="1280" height="720" poster="assets/video/overview.webp?v={VERSION}" aria-label="One-minute overview of ChatRetiree" aria-describedby="video-words"><source src="assets/video/overview.mp4?v={VERSION}" type="video/mp4"><a href="assets/video/overview.mp4">Watch the video</a></video>
     <div class="h-video-go"><a class="btn btn-primary" href="#join">Join the beta{I["arrow"]}</a></div>
     <details class="sg-more h-video-words"><summary>Read what the video shows</summary>
