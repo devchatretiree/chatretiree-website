@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "alerts": [
   {
    "source": "ftc",
@@ -21,6 +21,29 @@
    ],
    "categories": [
     "Online shopping"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/take-pass-scammy-passport-websites",
+   "title": "Take a pass on scammy passport websites",
+   "publishedOn": "2026-12-21",
+   "about": "Fake websites for passport services",
+   "summary": "Some websites pretend to be the official government passport service to trick people. These sites often appear at the top of search results as paid advertisements. They may charge you extra fees for forms or appointments that are actually free. They are after your personal information and money while providing no real service.",
+   "signs": [
+    "Websites that appear as paid ads at the top of your search results.",
+    "Sites that charge fees for passport forms or to set up appointments.",
+    "Websites that claim you can renew your passport online but are not the official government site."
+   ],
+   "tips": [
+    "Type the official government address directly into your browser instead of using a search engine.",
+    "Scroll past paid ads when using a search engine to find passport services.",
+    "Report passport-related scams to the FTC."
+   ],
+   "categories": [
+    "Pretending to be the government",
+    "Pretending to be a company"
    ]
   },
   {
