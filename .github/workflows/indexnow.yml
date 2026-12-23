@@ -1,0 +1,31 @@
+# After the site changes, tells Bing and other IndexNow search engines which pages are new (tools/indexnow.py).
+# No secrets; it sends only the public addresses of our own pages.
+name: Tell search engines
+on:
+  push:
+    branches: [main]
+    paths: ["**/index.html", "index.html"]
+  # The daily warnings job pushes with the built-in token, which doesn't start "push" workflows, so follow it here.
+  workflow_run:
+    workflows: ["Scams going around"]
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+jobs:
+  send:
+    if: github.event_name == 'push' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Send the changed pages
+        env:
+          # A push: everything since the commit before it. After the daily job: since the commit that job started from.
+          BEFORE: ${{ github.event_name == 'push' && github.event.before || github.event.workflow_run.head_sha }}
+        run: python3 tools/indexnow.py "$BEFORE"

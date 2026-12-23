@@ -137,7 +137,7 @@ def ld(obj):
     """One schema.org JSON-LD block. Escapes "</" so text can never close the script tag."""
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + '</script>'
 
-ORG = {"@type": "Organization", "@id": SITE + "#org", "name": "ChatRetiree", "legalName": "ChatRetiree LLC", "url": SITE,
+ORG = {"@type": "Organization", "@id": SITE + "#org", "name": "ChatRetiree", "alternateName": "Chat Retiree", "legalName": "ChatRetiree LLC", "url": SITE,
        "logo": SITE + "assets/icon.png", "slogan": "Always home. Always here to help.",
        "description": "ChatRetiree is an independent app that helps retirees check a text, email or call before they act, and get plain-language answers about Medicare, Social Security and other benefits from official government sources.",
        "areaServed": {"@type": "Country", "name": "United States"}}
@@ -173,7 +173,7 @@ def page(path, title, description, body, current="", schema=None):
     graph = [ORG, {"@type": "WebPage", "@id": url + "#page", "url": url, "name": full_title, "description": description,
                    "inLanguage": "en-US", "isPartOf": {"@id": SITE + "#site"}, "publisher": {"@id": SITE + "#org"}}]
     if path == "":
-        graph.append({"@type": "WebSite", "@id": SITE + "#site", "url": SITE, "name": "ChatRetiree", "inLanguage": "en-US", "publisher": {"@id": SITE + "#org"}})
+        graph.append({"@type": "WebSite", "@id": SITE + "#site", "url": SITE, "name": "ChatRetiree", "alternateName": ["Chat Retiree", "chatretiree.com"], "inLanguage": "en-US", "publisher": {"@id": SITE + "#org"}})
     graph += schema or []
     json_ld = "" if path == "404" else ld({"@context": "https://schema.org", "@graph": graph})
     html = f'''<!doctype html>
@@ -737,7 +737,17 @@ ABOUT = f'''
   </div>
 </section>
 
-<section class="a-sec" aria-labelledby="src-h">
+<section class="a-sec" aria-labelledby="who-h">
+  <div class="wrap a-split">
+    <h2 id="who-h">Who’s behind <span class="wm"><b>Chat</b>Retiree</span></h2>
+    <div class="a-prose">
+      <p>ChatRetiree is run by ChatRetiree LLC, an independent company in Minnesota. We’re not part of any government agency, and we’re not insurance agents or brokers.</p>
+      <p>Our answers are made with help from AI, working from the official sources listed below. AI can make mistakes, so we show where each answer came from and you can look for yourself. We check most of those official pages for changes about once a week, and each of our <a href="../guides/">guides</a> shows the date we last reviewed it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="a-sec a-tint" aria-labelledby="src-h">
   <div class="wrap a-split">
     <h2 id="src-h">Where our answers come from</h2>
     <div class="a-prose">
@@ -1090,9 +1100,11 @@ def faq_body():
 FAQ_LD = [{"@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": _plain(a)}} for _, items in FAQS for q, a in items]}]
 
-APP_LD = [{"@type": "MobileApplication", "name": "ChatRetiree", "operatingSystem": "iOS, Android",
-           "applicationCategory": "UtilitiesApplication", "inLanguage": ["en-US", "es-US"], "publisher": {"@id": SITE + "#org"},
-           "description": ORG["description"]}]
+# Describes what people can use today: the free web app. When the store apps are live, add a MobileApplication with their store links.
+APP_LD = [{"@type": "WebApplication", "@id": SITE + "#app", "name": "ChatRetiree", "url": SITE + "app/", "operatingSystem": "Any",
+           "browserRequirements": "Works in a phone, tablet or computer web browser", "applicationCategory": "UtilitiesApplication",
+           "inLanguage": ["en-US", "es-US"], "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+           "publisher": {"@id": SITE + "#org"}, "description": ORG["description"]}]
 
 # ---------- Guides (/guides/): plain answers to what people search for ----------
 # Each guide opens with a short, direct answer (for search snippets, voice and AI answers), then question-style sections.
@@ -1136,6 +1148,47 @@ GUIDES = [
    ],
    "sources": [("https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams", "FTC: How to recognize and avoid phishing scams"),
                ("https://consumer.ftc.gov/articles/how-avoid-scam", "FTC: How to avoid a scam"),
+               ("https://reportfraud.ftc.gov/", "FTC: ReportFraud.ftc.gov"),
+               ("https://www.identitytheft.gov/", "FTC: IdentityTheft.gov")]},
+
+  {"slug": "fake-delivery-texts", "short": "USPS and package delivery texts", "reviewed": "2026-12-23",
+   "title": "Is That USPS or Package Delivery Text a Scam?",
+   "desc": "Got a text about a missed delivery, unpaid postage or a package on hold? How to tell if it’s a scam, how to check on your package, and what to do if you tapped the link.",
+   "answer": "If a text you didn’t ask for says there’s a problem with a package and gives you a link to tap, treat it as a scam. The Postal Service only texts you about a package if you asked for tracking first, and those texts don’t contain a link. To check on a package, go to the store’s website or your account there yourself.",
+   "sections": [
+     ("What do fake delivery texts say?",
+      "<p>They look like they come from USPS, UPS, FedEx, DHL or another delivery company, and they say something needs fixing. Common ones say:</p>"
+      "<ul><li>You owe a little more for postage.</li>"
+      "<li>You missed a delivery.</li>"
+      "<li>You need to update your delivery choices.</li></ul>"
+      "<p>The link goes to a copy of a real website that asks for your personal or card details. Even if the fee is tiny, the scammer ends up with your card number, name and address. The FTC explains more in "
+      + ext("https://consumer.ftc.gov/consumer-alerts/2025/04/think-text-message-usps-it-could-be-scam", "Think that text message is from USPS? It could be a scam") + ".</p>"),
+     ("Does USPS send text messages?",
+      "<p>Only if you ask first. The U.S. Postal Inspection Service says USPS won’t text or email you unless you asked for updates with a tracking number, and its messages won’t contain a link. So if a “USPS” text has a link in it, treat it as a scam. There’s more on its page about "
+      + ext("https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams", "package tracking text scams") + ".</p>"),
+     ("I really am expecting a package. How do I check?",
+      "<ul><li>Don’t use the link in the text.</li>"
+      "<li>Go to the website or app of the store you ordered from, and look up your order there. That’s where you’ll find the shipping and tracking information.</li>"
+      "<li>If the store gave you a tracking number, type the delivery company’s website yourself, like USPS.com, and enter it there.</li></ul>"),
+     ("I tapped the link. What should I do?",
+      "<ul><li><strong>If you gave a card or bank number, or even started to type one:</strong> call your bank or card company, using the number on the back of your card, and tell them what happened.</li>"
+      "<li><strong>If you typed a password:</strong> change it right away on the real website, and anywhere else you used it.</li>"
+      f"<li><strong>If you shared your Social Security number:</strong> go to {IDT} for step-by-step help.</li></ul>"
+      "<p>These texts fool careful people every day, and it’s not your fault. <a href=\"../what-to-do-after-a-scam/\">See everything to do after a scam</a>.</p>"),
+     ("How do I report a fake delivery text?",
+      "<ul><li>Forward the text to 7726, which spells SPAM. It helps your phone company block texts like it. The FTC shows how in "
+      + ext("https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages", "How to recognize and report spam text messages") + ".</li>"
+      f"<li>Report it to the FTC at {REPORT}.</li>"
+      "<li>If it pretended to be USPS, you can also report it to the Postal Inspection Service. "
+      + ext("https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams", "Its page") + " tells you where to send it and what to include.</li></ul>"
+      "<p>Then delete the text.</p>"),
+     ("How can ChatRetiree help?",
+      "<p>Paste the text into ChatRetiree, or add a picture of it. It looks for the warning signs, checks the link against Google’s list of known dangerous websites without opening it, and tells you what to do next. It never calls a message “safe.” When it can’t tell, it says so. "
+      "<a href=\"../../examples/check/\">See a sample check of a package text</a>.</p>"),
+   ],
+   "sources": [("https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams", "U.S. Postal Inspection Service: Package tracking text scams"),
+               ("https://consumer.ftc.gov/consumer-alerts/2025/04/think-text-message-usps-it-could-be-scam", "FTC: Think that text message is from USPS? It could be a scam"),
+               ("https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages", "FTC: How to recognize and report spam text messages"),
                ("https://reportfraud.ftc.gov/", "FTC: ReportFraud.ftc.gov"),
                ("https://www.identitytheft.gov/", "FTC: IdentityTheft.gov")]},
 
@@ -1518,13 +1571,13 @@ page("examples/scams", "Ask About a Scam: Sample Questions", "Sample questions a
 page("examples/trusted", "Ask Someone You Trust Before You Act", "See how ChatRetiree helps you send what you found to a family member or friend, so you can decide together.",
      ex_page("trusted", "Ask someone you trust", "Add a family member or friend in the app. After any check, one tap opens your own text or email app with a note to them, so you can decide together.", "Here’s how it looks", TRUSTED_EX, "trusted"))
 page("", "ChatRetiree: Check a Scam Text, Get Medicare and Social Security Answers",
-     "ChatRetiree is like a friend you can ask when a text, email or call doesn’t feel right, with plain answers about Medicare, Social Security and benefits from official sources. Now in beta: try it free.", HOME)
+     "ChatRetiree is like a friend you can ask when a text, email or call doesn’t feel right, with plain answers about Medicare, Social Security and benefits from official sources. Now in beta: try it free.", HOME, schema=APP_LD)
 page("privacy", "Privacy Policy", "How the ChatRetiree app handles your information.", privacy_body(), "privacy")
 page("terms", "Terms of Use", "The terms for using the ChatRetiree app and website, in plain words.", terms_body(), "terms")
-page("about", "About Us", "Why we built ChatRetiree, what we believe, and the official sources our answers come from.", ABOUT, "about")
-page("app", "Get the App", "ChatRetiree is coming soon to iPhone and Android. Find out when it’s ready.", GETAPP, "app", APP_LD)
-page("faq", "Questions and Answers", "Straight answers about ChatRetiree: how it checks a text for scams, where its Medicare and Social Security answers come from, and how it keeps your information private.", faq_body(), "faq", FAQ_LD)
-page("guides", "Guides: Scams, Social Security and Medicare in Plain Words", "Short, plain guides to common questions: is this text a scam, what to do if you’ve been scammed, fake Social Security and Medicare calls, gift card and grandparent scams, fake virus warnings, and freezing your credit.", guides_index(), "guides")
+page("about", "About Us: Who We Are and Where Our Answers Come From", "ChatRetiree is an independent Minnesota company that helps retirees check messages for scams and understand Medicare and Social Security. Why we built it, and the official sources we use.", ABOUT, "about")
+page("app", "Get the App", "ChatRetiree is coming soon to iPhone and Android. You can try the beta free now in your phone’s web browser, or ask us to tell you when the app is ready.", GETAPP, "app", APP_LD)
+page("faq", "ChatRetiree Questions and Answers", "Straight answers about ChatRetiree: how it checks a text for scams, where its Medicare and Social Security answers come from, and how it keeps your information private.", faq_body(), "faq", FAQ_LD)
+page("guides", "Guides: Scams, Social Security and Medicare in Plain Words", "Short, plain guides to common questions: is this text a scam, fake package delivery texts, what to do if you’ve been scammed, fake Social Security and Medicare calls, gift card and grandparent scams, fake virus warnings, and freezing your credit.", guides_index(), "guides")
 for _g in GUIDES:
     page(f"guides/{_g['slug']}", _g["title"], _g["desc"], guide_body(_g), "guides", guide_ld(_g))
 # "Scams going around": official warnings, refreshed daily by .github/workflows/scams-going-around.yml (tools/scams_page.py).
@@ -1547,9 +1600,15 @@ def loc(path):
     "User-agent: *\nAllow: /\n\n"
     f"Sitemap: {SITE}sitemap.xml\n", encoding="utf-8")
 
+# Only pages with a real review or update date get one: search engines stop trusting dates that change for no reason.
+_DATES = {f"guides/{g['slug']}": g.get("reviewed", GUIDES_REVIEWED) for g in GUIDES}
+_DATES[scams_page.SLUG] = scams_page._data().get("updated")
+def _lastmod(path):
+    return f"<lastmod>{_DATES[path]}</lastmod>" if _DATES.get(path) else ""
+
 (ROOT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{loc(path)}</loc></url>\n" for path, _, _ in sorted(PAGES, key=lambda x: (x[0] != "", x[0])))
+    + "".join(f"  <url><loc>{loc(path)}</loc>{_lastmod(path)}</url>\n" for path, _, _ in sorted(PAGES, key=lambda x: (x[0] != "", x[0])))
     + "</urlset>\n", encoding="utf-8")
 
 # llms.txt (llmstxt.org): a short, plain summary that AI assistants can read when someone asks about ChatRetiree.
