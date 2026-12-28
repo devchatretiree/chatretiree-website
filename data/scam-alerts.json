@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-28",
  "alerts": [
   {
    "source": "ftc",
@@ -140,6 +140,29 @@
    "categories": [
     "Jobs and money-making",
     "Identity theft"
+   ]
+  },
+  {
+   "source": "ftc",
+   "publisher": "Federal Trade Commission",
+   "url": "https://consumer.ftc.gov/consumer-alerts/2026/12/scammers-impersonate-real-charities-crowdfunding-sites",
+   "title": "Scammers impersonate real charities on crowdfunding sites",
+   "publishedOn": "2026-12-09",
+   "about": "Fake charity requests on crowdfunding sites",
+   "summary": "Scammers create fake fundraising pages on crowdfunding websites to trick people into donating money. They often copy the pages of real charities or pretend to be individuals raising money for a good cause. Instead of helping a charity, your money goes directly to the scammer. These requests often appear on social media feeds.",
+   "signs": [
+    "Requests that ask you to pay only by cash, gift card, wiring money, or cryptocurrency.",
+    "A fundraising page that looks like a real charity but is actually a copycat page.",
+    "Posts on social media that tug at your heartstrings to get you to donate quickly."
+   ],
+   "tips": [
+    "Find out who is behind the request and look up the charity yourself.",
+    "Slow down and do not assume a request is legitimate just because a friend shared it.",
+    "Report the scam to the FTC, your state attorney general, and the crowdfunding platform."
+   ],
+   "categories": [
+    "Charity",
+    "Pretending to be a company"
    ]
   },
   {
@@ -520,56 +543,6 @@
    "categories": [
     "Pretending to be a company",
     "Identity theft"
-   ]
-  },
-  {
-   "source": "ftc",
-   "publisher": "Federal Trade Commission",
-   "url": "https://consumer.ftc.gov/consumer-alerts/2026/09/what-know-ahead-open-enrollment-avoid-health-insurance-scams",
-   "title": "What to know ahead of Open Enrollment to avoid health insurance scams",
-   "publishedOn": "2026-09-28",
-   "about": "Fake health insurance websites and ads",
-   "summary": "Scammers create fake websites that look like official government pages to trick you during Open Enrollment. They pay to have these fake sites appear at the top of your search results. If you click these links, you might pay for a plan that is not real insurance or have your personal information stolen. Always be careful when searching for health plans online.",
-   "signs": [
-    "Search results that have small labels saying Ad or Sponsored next to them.",
-    "Websites that use official-looking logos but do not end in .gov."
-   ],
-   "tips": [
-    "Type the name of the official website directly into your browser instead of clicking search results.",
-    "Look for the .gov ending on any website you visit.",
-    "Scroll past paid ads in your search results.",
-    "Get help comparing plans from your State Health Insurance Assistance Program or local Senior Medicare Patrol.",
-    "Report suspected scams to the FTC or your state attorney general."
-   ],
-   "categories": [
-    "Medicare and health",
-    "Pretending to be a company",
-    "Identity theft"
-   ]
-  },
-  {
-   "source": "ssa_oig",
-   "publisher": "Social Security Administration, Office of the Inspector General",
-   "url": "https://oig.ssa.gov/scam-alerts/2026-09-28-think-before-you-scan-beware-of-qr-code-phishing/",
-   "title": "Think Before You Scan - Beware of QR Code Phishing",
-   "publishedOn": "2026-09-28",
-   "about": "Scammers using barcodes and QR codes for payment",
-   "summary": "Scammers call or text pretending to be police officers or federal agents. They claim you owe a debt or that a family member has been arrested and needs bail money. They may even use voice cloning to sound like your relative. Instead of asking for cash, they send a barcode or QR code and tell you to load money onto it at a retail store.",
-   "signs": [
-    "Someone claiming to be a police officer, sheriff's deputy, or federal agent.",
-    "A request to load money onto a barcode or QR code at a retail store.",
-    "A claim that a family member has been arrested and needs bail money."
-   ],
-   "tips": [
-    "Hang up or ignore the message if someone tells you to load money onto a barcode or QR code.",
-    "Pause and take time to think, as scammers create urgency to stop you from talking to others.",
-    "Never trust a call transfer; hang up and call the agency directly using a number from their official website.",
-    "Report scams involving the Social Security Administration to the SSA OIG or the FTC."
-   ],
-   "categories": [
-    "Pretending to be the government",
-    "Unusual payment requests",
-    "Pretending to be a company"
    ]
   }
  ]
